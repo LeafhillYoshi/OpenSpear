@@ -13,6 +13,7 @@
 - Never create another Ghidra instance.
 - Subagents can be deployed to read Ghidra exports INSIDE GhidraExport/ to get data from them. Nowhere else.
 - An incomplete but evidence-supported analysis is preferable to a complete but speculative reconstruction.
+- Agents are not allowed to commit or push changes with git.
 
 ## Analysis and evidence ##
 
