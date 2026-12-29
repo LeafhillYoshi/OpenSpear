@@ -28,6 +28,15 @@
 - Reference the relevant Ghidra address, assembly instructions, cross-references or exported material whenever applicable.
 - Never remove or omit contradictory evidence merely because it conflicts with the current reconstruction.
 
+## Inventory accuracy ##
+- Never assume a directory is empty without explicitly listing its contents.
+- Directory existence does not establish that its contents have been inspected.
+- Verify the existence and contents of every directory relevant to the assigned task.
+- Distinguish between an empty directory, an inaccessible directory and a directory that has not been inspected.
+- Never report files as missing without verifying their absence.
+- If an inventory result is incomplete or ambiguous, repeat the inspection before drawing conclusions.
+- Verify reported filenames and paths against actual command output.
+
 ## Behavioural equivalence (1:1 reconstruction)
 
 - 1:1 reconstruction means reproducing the original function's observable behaviour, not its original source-code structure or formatting.
