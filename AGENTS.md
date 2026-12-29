@@ -16,6 +16,7 @@
 - A failed inspection is not evidence of absence.
 - Agents must never create Git commits or push changes to any remote repository.
 - This restriction applies to Git commands, OpenCode integrations and any other tools capable of committing or pushing changes.
+- When a required file's absolute path is already established, use that path directly. Do not repeatedly search for it using glob or workspace indexing tools. If a search tool fails, verify accessibility using direct filesystem operations before concluding that a file is missing.
 
 ## Analysis and evidence ##
 
@@ -68,11 +69,13 @@
 
 - Only modify files necessary for the currently authorized task.
 - Never overwrite existing work without explicit authorization.
+- Agent is not an file manager. Create documents at the root of the project unless explicitly defined otherwise.
 - Never modify, move, rename or delete files inside GhidraExport/.
 - All analysis documents and generated files must be stored outside GhidraExport/.
 - Do not modify GameData files unless explicitly instructed.
 - Do not perform bulk changes across multiple functions.
 - If the task requires changes outside its original scope, stop and request authorization.
+- ALWAYS report if creating the file with the exact location.
 
 ## Agent delegation ##
 

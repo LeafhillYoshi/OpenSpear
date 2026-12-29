@@ -1,0 +1,5 @@
+Name,Path,XML Start Line,XML End Line,Attributes JSON
+KERNEL32.DLL,,32845,32845,"{""NAME"": ""KERNEL32.DLL"", ""PATH"": """"}"
+USER32.DLL,,32846,32846,"{""NAME"": ""USER32.DLL"", ""PATH"": """"}"
+ADVAPI32.DLL,,32847,32847,"{""NAME"": ""ADVAPI32.DLL"", ""PATH"": """"}"
+VERSION.DLL,,32848,32848,"{""NAME"": ""VERSION.DLL"", ""PATH"": """"}"

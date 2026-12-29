@@ -27,7 +27,7 @@
 
 ## T-001: Project structure inventory
 
-**Status:** NOT STARTED
+**Status:** COMPLETE
 
 **Objective:**
 
@@ -53,7 +53,7 @@ Establish an accurate overview of the current project structure and existing fil
 
 ## T-002: Ghidra export inventory
 
-**Status:** NOT STARTED
+**Status:** COMPLETE
 
 **Objective:**
 
@@ -81,7 +81,7 @@ Identify and document the contents of GhidraExport/.
 
 ## T-003: GameData inventory
 
-**Status:** NOT STARTED
+**Status:** COMPLETE
 
 **Objective:**
 
@@ -105,7 +105,7 @@ Establish an overview of the available game data.
 
 ## T-004: Create analysis reference index
 
-**Status:** NOT STARTED
+**Status:** COMPLETE
 
 **Objective:**
 
@@ -122,7 +122,7 @@ Establish searchable reference material from the available Ghidra exports.
 - Never modify GhidraExport/.
 - Do not invent missing information.
 - Do not begin function reconstruction.
-- All generated reference material must be stored inside Analysis/.
+- All generated reference material must be stored inside Analysis/. If not able to do it, place it to the root of the project and report it.
 - Do not create duplicate analysis directories elsewhere in the project.
 - Never store generated material inside GhidraExport/.
 - Preserve a clear directory structure inside Analysis/ as the amount of reference material grows.

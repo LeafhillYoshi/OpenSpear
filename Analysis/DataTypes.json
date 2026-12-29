@@ -1,0 +1,5966 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "/home/jani/Ghidra-projects/AI Projects/OpenSpear/GhidraExport/ROGUESPEAR.xml",
+    "file_name": "ROGUESPEAR.xml",
+    "size_bytes": 2282560,
+    "line_count_lf": 32850,
+    "sha256": "c60cc84f84168cb8f2ec7185139a423232a37a839140add5250a87694828acde",
+    "expected_sha256_supplied": "c60cc84f84168cb8f2ec7185139a423232a37a839140add5250a87694828acde",
+    "sha256_match": true,
+    "parser": "Python xml.parsers.expat",
+    "external_entity_resolution": "disabled"
+  },
+  "summary": {
+    "top_level_record_count": 126,
+    "record_counts": {
+      "ENUM": 1,
+      "FUNCTION_DEF": 2,
+      "STRUCTURE": 39,
+      "TYPE_DEF": 80,
+      "UNION": 4
+    },
+    "component_record_count": 300,
+    "member_count": 255,
+    "enum_entry_count": 37,
+    "parameter_count": 4,
+    "unknown_direct_child_record_types": []
+  },
+  "records": [
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_CONTEXT",
+        "NAMESPACE": "/excpt.h",
+        "SIZE": "0x2cc"
+      },
+      "xml_start_line": 328,
+      "xml_end_line": 354,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ContextFlags",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 329,
+          "xml_end_line": 329,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Dr0",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 330,
+          "xml_end_line": 330,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Dr1",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 331,
+          "xml_end_line": 331,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Dr2",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 332,
+          "xml_end_line": 332,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Dr3",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 333,
+          "xml_end_line": 333,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Dr6",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 334,
+          "xml_end_line": 334,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Dr7",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 335,
+          "xml_end_line": 335,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "FLOATING_SAVE_AREA",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "FloatSave",
+            "SIZE": "0x70"
+          },
+          "xml_start_line": 336,
+          "xml_end_line": 336,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8c",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SegGs",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 337,
+          "xml_end_line": 337,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x90",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SegFs",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 338,
+          "xml_end_line": 338,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x94",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SegEs",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 339,
+          "xml_end_line": 339,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x98",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SegDs",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 340,
+          "xml_end_line": 340,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x9c",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Edi",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 341,
+          "xml_end_line": 341,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Esi",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 342,
+          "xml_end_line": 342,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Ebx",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 343,
+          "xml_end_line": 343,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa8",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Edx",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 344,
+          "xml_end_line": 344,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xac",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Ecx",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 345,
+          "xml_end_line": 345,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xb0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Eax",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 346,
+          "xml_end_line": 346,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xb4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Ebp",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 347,
+          "xml_end_line": 347,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xb8",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Eip",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 348,
+          "xml_end_line": 348,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xbc",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SegCs",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 349,
+          "xml_end_line": 349,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "EFlags",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 350,
+          "xml_end_line": 350,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Esp",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 351,
+          "xml_end_line": 351,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc8",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SegSs",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 352,
+          "xml_end_line": 352,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xcc",
+            "DATATYPE": "BYTE[512]",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ExtendedRegisters",
+            "SIZE": "0x200"
+          },
+          "xml_start_line": 353,
+          "xml_end_line": 353,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_cpinfo",
+        "NAMESPACE": "/winnls.h",
+        "SIZE": "0x14"
+      },
+      "xml_start_line": 355,
+      "xml_end_line": 359,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "UINT",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "MaxCharSize",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 356,
+          "xml_end_line": 356,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "BYTE[2]",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "DefaultChar",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 357,
+          "xml_end_line": 357,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x6",
+            "DATATYPE": "BYTE[12]",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "LeadByte",
+            "SIZE": "0xc"
+          },
+          "xml_start_line": 358,
+          "xml_end_line": 358,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_EXCEPTION_POINTERS",
+        "NAMESPACE": "/excpt.h",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 360,
+      "xml_end_line": 363,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "PEXCEPTION_RECORD",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "ExceptionRecord",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 361,
+          "xml_end_line": 361,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "PCONTEXT",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "ContextRecord",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 362,
+          "xml_end_line": 362,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_EXCEPTION_RECORD",
+        "NAMESPACE": "/excpt.h",
+        "SIZE": "0x50"
+      },
+      "xml_start_line": 364,
+      "xml_end_line": 371,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ExceptionCode",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 365,
+          "xml_end_line": 365,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ExceptionFlags",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 366,
+          "xml_end_line": 366,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "_EXCEPTION_RECORD *",
+            "DATATYPE_NAMESPACE": "/excpt.h",
+            "NAME": "ExceptionRecord",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 367,
+          "xml_end_line": 367,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "PVOID",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "ExceptionAddress",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 368,
+          "xml_end_line": 368,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "NumberParameters",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 369,
+          "xml_end_line": 369,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "ULONG_PTR[15]",
+            "DATATYPE_NAMESPACE": "/basetsd.h",
+            "NAME": "ExceptionInformation",
+            "SIZE": "0x3c"
+          },
+          "xml_start_line": 370,
+          "xml_end_line": 370,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_FILETIME",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 372,
+      "xml_end_line": 375,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwLowDateTime",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 373,
+          "xml_end_line": 373,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwHighDateTime",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 374,
+          "xml_end_line": 374,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_FLOATING_SAVE_AREA",
+        "NAMESPACE": "/winnt.h",
+        "SIZE": "0x70"
+      },
+      "xml_start_line": 376,
+      "xml_end_line": 386,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ControlWord",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 377,
+          "xml_end_line": 377,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "StatusWord",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 378,
+          "xml_end_line": 378,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "TagWord",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 379,
+          "xml_end_line": 379,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ErrorOffset",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 380,
+          "xml_end_line": 380,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ErrorSelector",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 381,
+          "xml_end_line": 381,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "DataOffset",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 382,
+          "xml_end_line": 382,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "DataSelector",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 383,
+          "xml_end_line": 383,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "BYTE[80]",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "RegisterArea",
+            "SIZE": "0x50"
+          },
+          "xml_start_line": 384,
+          "xml_end_line": 384,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x6c",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Cr0NpxState",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 385,
+          "xml_end_line": 385,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_LIST_ENTRY",
+        "NAMESPACE": "/winnt.h",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 387,
+      "xml_end_line": 390,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "_LIST_ENTRY *",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "Flink",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 388,
+          "xml_end_line": 388,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "_LIST_ENTRY *",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "Blink",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 389,
+          "xml_end_line": 389,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_OSVERSIONINFOA",
+        "NAMESPACE": "/winnt.h",
+        "SIZE": "0x94"
+      },
+      "xml_start_line": 391,
+      "xml_end_line": 398,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwOSVersionInfoSize",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 392,
+          "xml_end_line": 392,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwMajorVersion",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 393,
+          "xml_end_line": 393,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwMinorVersion",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 394,
+          "xml_end_line": 394,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwBuildNumber",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 395,
+          "xml_end_line": 395,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwPlatformId",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 396,
+          "xml_end_line": 396,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "CHAR[128]",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "szCSDVersion",
+            "SIZE": "0x80"
+          },
+          "xml_start_line": 397,
+          "xml_end_line": 397,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_OVERLAPPED",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0x14"
+      },
+      "xml_start_line": 399,
+      "xml_end_line": 404,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "ULONG_PTR",
+            "DATATYPE_NAMESPACE": "/basetsd.h",
+            "NAME": "Internal",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 400,
+          "xml_end_line": 400,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "ULONG_PTR",
+            "DATATYPE_NAMESPACE": "/basetsd.h",
+            "NAME": "InternalHigh",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 401,
+          "xml_end_line": 401,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "_union_518",
+            "DATATYPE_NAMESPACE": "/winbase.h",
+            "NAME": "u",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 402,
+          "xml_end_line": 402,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "HANDLE",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "hEvent",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 403,
+          "xml_end_line": 403,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_RTL_CRITICAL_SECTION",
+        "NAMESPACE": "/winnt.h",
+        "SIZE": "0x18"
+      },
+      "xml_start_line": 405,
+      "xml_end_line": 412,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "PRTL_CRITICAL_SECTION_DEBUG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "DebugInfo",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 406,
+          "xml_end_line": 406,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "LockCount",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 407,
+          "xml_end_line": 407,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "RecursionCount",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 408,
+          "xml_end_line": 408,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "HANDLE",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "OwningThread",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 409,
+          "xml_end_line": 409,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "HANDLE",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "LockSemaphore",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 410,
+          "xml_end_line": 410,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "ULONG_PTR",
+            "DATATYPE_NAMESPACE": "/basetsd.h",
+            "NAME": "SpinCount",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 411,
+          "xml_end_line": 411,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_RTL_CRITICAL_SECTION_DEBUG",
+        "NAMESPACE": "/winnt.h",
+        "SIZE": "0x20"
+      },
+      "xml_start_line": 413,
+      "xml_end_line": 423,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Type",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 414,
+          "xml_end_line": 414,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "CreatorBackTraceIndex",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 415,
+          "xml_end_line": 415,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "_RTL_CRITICAL_SECTION *",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "CriticalSection",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 416,
+          "xml_end_line": 416,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "LIST_ENTRY",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "ProcessLocksList",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 417,
+          "xml_end_line": 417,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "EntryCount",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 418,
+          "xml_end_line": 418,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ContentionCount",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 419,
+          "xml_end_line": 419,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Flags",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 420,
+          "xml_end_line": 420,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "CreatorBackTraceIndexHigh",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 421,
+          "xml_end_line": 421,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1e",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "SpareWORD",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 422,
+          "xml_end_line": 422,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_SECURITY_ATTRIBUTES",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0xc"
+      },
+      "xml_start_line": 424,
+      "xml_end_line": 428,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "nLength",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 425,
+          "xml_end_line": 425,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "LPVOID",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "lpSecurityDescriptor",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 426,
+          "xml_end_line": 426,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "BOOL",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "bInheritHandle",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 427,
+          "xml_end_line": 427,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_STARTUPINFOA",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0x44"
+      },
+      "xml_start_line": 429,
+      "xml_end_line": 448,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "cb",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 430,
+          "xml_end_line": 430,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "LPSTR",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "lpReserved",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 431,
+          "xml_end_line": 431,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "LPSTR",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "lpDesktop",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 432,
+          "xml_end_line": 432,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "LPSTR",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "lpTitle",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 433,
+          "xml_end_line": 433,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwX",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 434,
+          "xml_end_line": 434,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwY",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 435,
+          "xml_end_line": 435,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwXSize",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 436,
+          "xml_end_line": 436,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwYSize",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 437,
+          "xml_end_line": 437,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x20",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwXCountChars",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 438,
+          "xml_end_line": 438,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x24",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwYCountChars",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 439,
+          "xml_end_line": 439,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x28",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwFillAttribute",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 440,
+          "xml_end_line": 440,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2c",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwFlags",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 441,
+          "xml_end_line": 441,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x30",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wShowWindow",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 442,
+          "xml_end_line": 442,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x32",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "cbReserved2",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 443,
+          "xml_end_line": 443,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x34",
+            "DATATYPE": "LPBYTE",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "lpReserved2",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 444,
+          "xml_end_line": 444,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x38",
+            "DATATYPE": "HANDLE",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "hStdInput",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 445,
+          "xml_end_line": 445,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x3c",
+            "DATATYPE": "HANDLE",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "hStdOutput",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 446,
+          "xml_end_line": 446,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x40",
+            "DATATYPE": "HANDLE",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "hStdError",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 447,
+          "xml_end_line": 447,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_struct_519",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 449,
+      "xml_end_line": 452,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "Offset",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 450,
+          "xml_end_line": 450,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "OffsetHigh",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 451,
+          "xml_end_line": 451,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_SYSTEMTIME",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0x10"
+      },
+      "xml_start_line": 453,
+      "xml_end_line": 462,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wYear",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 454,
+          "xml_end_line": 454,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wMonth",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 455,
+          "xml_end_line": 455,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wDayOfWeek",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 456,
+          "xml_end_line": 456,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x6",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wDay",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 457,
+          "xml_end_line": 457,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wHour",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 458,
+          "xml_end_line": 458,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wMinute",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 459,
+          "xml_end_line": 459,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wSecond",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 460,
+          "xml_end_line": 460,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xe",
+            "DATATYPE": "WORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wMilliseconds",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 461,
+          "xml_end_line": 461,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_TIME_ZONE_INFORMATION",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0xac"
+      },
+      "xml_start_line": 463,
+      "xml_end_line": 471,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "Bias",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 464,
+          "xml_end_line": 464,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "WCHAR[32]",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "StandardName",
+            "SIZE": "0x40"
+          },
+          "xml_start_line": 465,
+          "xml_end_line": 465,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x44",
+            "DATATYPE": "SYSTEMTIME",
+            "DATATYPE_NAMESPACE": "/winbase.h",
+            "NAME": "StandardDate",
+            "SIZE": "0x10"
+          },
+          "xml_start_line": 466,
+          "xml_end_line": 466,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x54",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "StandardBias",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 467,
+          "xml_end_line": 467,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x58",
+            "DATATYPE": "WCHAR[32]",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "DaylightName",
+            "SIZE": "0x40"
+          },
+          "xml_start_line": 468,
+          "xml_end_line": 468,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x98",
+            "DATATYPE": "SYSTEMTIME",
+            "DATATYPE_NAMESPACE": "/winbase.h",
+            "NAME": "DaylightDate",
+            "SIZE": "0x10"
+          },
+          "xml_start_line": 469,
+          "xml_end_line": 469,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa8",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "DaylightBias",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 470,
+          "xml_end_line": 470,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "UNION",
+      "attributes": {
+        "NAME": "_union_518",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 472,
+      "xml_end_line": 475,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "_struct_519",
+            "DATATYPE_NAMESPACE": "/winbase.h",
+            "NAME": "s",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 473,
+          "xml_end_line": 473,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "PVOID",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "Pointer",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 474,
+          "xml_end_line": 474,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "_WIN32_FIND_DATAA",
+        "NAMESPACE": "/winbase.h",
+        "SIZE": "0x140"
+      },
+      "xml_start_line": 476,
+      "xml_end_line": 487,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwFileAttributes",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 477,
+          "xml_end_line": 477,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "FILETIME",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ftCreationTime",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 478,
+          "xml_end_line": 478,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "FILETIME",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ftLastAccessTime",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 479,
+          "xml_end_line": 479,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "FILETIME",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "ftLastWriteTime",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 480,
+          "xml_end_line": 480,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "nFileSizeHigh",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 481,
+          "xml_end_line": 481,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x20",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "nFileSizeLow",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 482,
+          "xml_end_line": 482,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x24",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwReserved0",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 483,
+          "xml_end_line": 483,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x28",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "dwReserved1",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 484,
+          "xml_end_line": 484,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2c",
+            "DATATYPE": "CHAR[260]",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "cFileName",
+            "SIZE": "0x104"
+          },
+          "xml_start_line": 485,
+          "xml_end_line": 485,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x130",
+            "DATATYPE": "CHAR[14]",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "cAlternateFileName",
+            "SIZE": "0xe"
+          },
+          "xml_start_line": 486,
+          "xml_end_line": 486,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "ACCESS_MASK",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "DWORD",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 488,
+      "xml_end_line": 488,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "ATOM",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "WORD",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 489,
+      "xml_end_line": 489,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "BOOL",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "int",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 490,
+      "xml_end_line": 490,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "BYTE",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "uchar",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 491,
+      "xml_end_line": 491,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "CHAR",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "char",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 492,
+      "xml_end_line": 492,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "CONTEXT",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_CONTEXT",
+        "DATATYPE_NAMESPACE": "/excpt.h"
+      },
+      "xml_start_line": 493,
+      "xml_end_line": 493,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "DWORD",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "ulong",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 494,
+      "xml_end_line": 494,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "EXCEPTION_RECORD",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_EXCEPTION_RECORD",
+        "DATATYPE_NAMESPACE": "/excpt.h"
+      },
+      "xml_start_line": 495,
+      "xml_end_line": 495,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "FARPROC",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "FARPROC *",
+        "DATATYPE_NAMESPACE": "/WinDef.h/functions"
+      },
+      "xml_start_line": 496,
+      "xml_end_line": 496,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "FUNCTION_DEF",
+      "attributes": {
+        "NAME": "FARPROC",
+        "NAMESPACE": "/WinDef.h/functions"
+      },
+      "xml_start_line": 497,
+      "xml_end_line": 500,
+      "text": "",
+      "children": [
+        {
+          "tag": "REGULAR_CMT",
+          "attributes": {},
+          "xml_start_line": 498,
+          "xml_end_line": 498,
+          "text": "Function Signature Data Type",
+          "children": []
+        },
+        {
+          "tag": "RETURN_TYPE",
+          "attributes": {
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 499,
+          "xml_end_line": 499,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "FILETIME",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "_FILETIME",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 501,
+      "xml_end_line": 501,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "FLOATING_SAVE_AREA",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_FLOATING_SAVE_AREA",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 502,
+      "xml_end_line": 502,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HANDLE",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "void *",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 503,
+      "xml_end_line": 503,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HBRUSH",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HBRUSH__ *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 504,
+      "xml_end_line": 504,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "HBRUSH__",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 505,
+      "xml_end_line": 507,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "unused",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 506,
+          "xml_end_line": 506,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HCURSOR",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HICON",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 508,
+      "xml_end_line": 508,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HICON",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HICON__ *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 509,
+      "xml_end_line": 509,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "HICON__",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 510,
+      "xml_end_line": 512,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "unused",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 511,
+          "xml_end_line": 511,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HINSTANCE",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HINSTANCE__ *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 513,
+      "xml_end_line": 513,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "HINSTANCE__",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 514,
+      "xml_end_line": 516,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "unused",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 515,
+          "xml_end_line": 515,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HKEY",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HKEY__ *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 517,
+      "xml_end_line": 517,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "HKEY__",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 518,
+      "xml_end_line": 520,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "unused",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 519,
+          "xml_end_line": 519,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HMENU",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HMENU__ *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 521,
+      "xml_end_line": 521,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "HMENU__",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 522,
+      "xml_end_line": 524,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "unused",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 523,
+          "xml_end_line": 523,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HMODULE",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HINSTANCE",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 525,
+      "xml_end_line": 525,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "HWND",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HWND__ *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 526,
+      "xml_end_line": 526,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "HWND__",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 527,
+      "xml_end_line": 529,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "unused",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 528,
+          "xml_end_line": 528,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_BASE_RELOCATION",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 530,
+      "xml_end_line": 533,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "VirtualAddress",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 531,
+          "xml_end_line": 531,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfBlock",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 532,
+          "xml_end_line": 532,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_DATA_DIRECTORY",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 534,
+      "xml_end_line": 537,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "ImageBaseOffset32",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "VirtualAddress",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 535,
+          "xml_end_line": 535,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Size",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 536,
+          "xml_end_line": 536,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_DOS_HEADER",
+        "NAMESPACE": "/DOS",
+        "SIZE": "0x80"
+      },
+      "xml_start_line": 538,
+      "xml_end_line": 599,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "char[2]",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_magic",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 539,
+          "xml_end_line": 541,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 540,
+              "xml_end_line": 540,
+              "text": "Magic number",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_cblp",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 542,
+          "xml_end_line": 544,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 543,
+              "xml_end_line": 543,
+              "text": "Bytes of last page",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_cp",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 545,
+          "xml_end_line": 547,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 546,
+              "xml_end_line": 546,
+              "text": "Pages in file",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x6",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_crlc",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 548,
+          "xml_end_line": 550,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 549,
+              "xml_end_line": 549,
+              "text": "Relocations",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_cparhdr",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 551,
+          "xml_end_line": 553,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 552,
+              "xml_end_line": 552,
+              "text": "Size of header in paragraphs",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_minalloc",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 554,
+          "xml_end_line": 556,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 555,
+              "xml_end_line": 555,
+              "text": "Minimum extra paragraphs needed",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_maxalloc",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 557,
+          "xml_end_line": 559,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 558,
+              "xml_end_line": 558,
+              "text": "Maximum extra paragraphs needed",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xe",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_ss",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 560,
+          "xml_end_line": 562,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 561,
+              "xml_end_line": 561,
+              "text": "Initial (relative) SS value",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_sp",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 563,
+          "xml_end_line": 565,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 564,
+              "xml_end_line": 564,
+              "text": "Initial SP value",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x12",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_csum",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 566,
+          "xml_end_line": 568,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 567,
+              "xml_end_line": 567,
+              "text": "Checksum",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_ip",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 569,
+          "xml_end_line": 571,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 570,
+              "xml_end_line": 570,
+              "text": "Initial IP value",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x16",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_cs",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 572,
+          "xml_end_line": 574,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 573,
+              "xml_end_line": 573,
+              "text": "Initial (relative) CS value",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_lfarlc",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 575,
+          "xml_end_line": 577,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 576,
+              "xml_end_line": 576,
+              "text": "File address of relocation table",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1a",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_ovno",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 578,
+          "xml_end_line": 580,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 579,
+              "xml_end_line": 579,
+              "text": "Overlay number",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "word[4]",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_res[4]",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 581,
+          "xml_end_line": 583,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 582,
+              "xml_end_line": 582,
+              "text": "Reserved words",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x24",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_oemid",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 584,
+          "xml_end_line": 586,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 585,
+              "xml_end_line": 585,
+              "text": "OEM identifier (for e_oeminfo)",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x26",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_oeminfo",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 587,
+          "xml_end_line": 589,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 588,
+              "xml_end_line": 588,
+              "text": "OEM information; e_oemid specific",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x28",
+            "DATATYPE": "word[10]",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_res2[10]",
+            "SIZE": "0x14"
+          },
+          "xml_start_line": 590,
+          "xml_end_line": 592,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 591,
+              "xml_end_line": 591,
+              "text": "Reserved words",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x3c",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_lfanew",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 593,
+          "xml_end_line": 595,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 594,
+              "xml_end_line": 594,
+              "text": "File address of new exe header",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x40",
+            "DATATYPE": "byte[64]",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "e_program",
+            "SIZE": "0x40"
+          },
+          "xml_start_line": 596,
+          "xml_end_line": 598,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 597,
+              "xml_end_line": 597,
+              "text": "Actual DOS program",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_FILE_HEADER",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x14"
+      },
+      "xml_start_line": 600,
+      "xml_end_line": 610,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Machine",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 601,
+          "xml_end_line": 603,
+          "text": "",
+          "children": [
+            {
+              "tag": "REGULAR_CMT",
+              "attributes": {},
+              "xml_start_line": 602,
+              "xml_end_line": 602,
+              "text": "332",
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfSections",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 604,
+          "xml_end_line": 604,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "TimeDateStamp",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 605,
+          "xml_end_line": 605,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "PointerToSymbolTable",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 606,
+          "xml_end_line": 606,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfSymbols",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 607,
+          "xml_end_line": 607,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfOptionalHeader",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 608,
+          "xml_end_line": 608,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x12",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Characteristics",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 609,
+          "xml_end_line": 609,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_NT_HEADERS32",
+        "NAMESPACE": "/PE",
+        "SIZE": "0xf8"
+      },
+      "xml_start_line": 611,
+      "xml_end_line": 615,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "char[4]",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Signature",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 612,
+          "xml_end_line": 612,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "IMAGE_FILE_HEADER",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "FileHeader",
+            "SIZE": "0x14"
+          },
+          "xml_start_line": 613,
+          "xml_end_line": 613,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "IMAGE_OPTIONAL_HEADER32",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "OptionalHeader",
+            "SIZE": "0xe0"
+          },
+          "xml_start_line": 614,
+          "xml_end_line": 614,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_OPTIONAL_HEADER32",
+        "NAMESPACE": "/PE",
+        "SIZE": "0xe0"
+      },
+      "xml_start_line": 616,
+      "xml_end_line": 648,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Magic",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 617,
+          "xml_end_line": 617,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2",
+            "DATATYPE": "byte",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MajorLinkerVersion",
+            "SIZE": "0x1"
+          },
+          "xml_start_line": 618,
+          "xml_end_line": 618,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x3",
+            "DATATYPE": "byte",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MinorLinkerVersion",
+            "SIZE": "0x1"
+          },
+          "xml_start_line": 619,
+          "xml_end_line": 619,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfCode",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 620,
+          "xml_end_line": 620,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfInitializedData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 621,
+          "xml_end_line": 621,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfUninitializedData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 622,
+          "xml_end_line": 622,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "ImageBaseOffset32",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "AddressOfEntryPoint",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 623,
+          "xml_end_line": 623,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "ImageBaseOffset32",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "BaseOfCode",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 624,
+          "xml_end_line": 624,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "ImageBaseOffset32",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "BaseOfData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 625,
+          "xml_end_line": 625,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "pointer32",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "ImageBase",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 626,
+          "xml_end_line": 626,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x20",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SectionAlignment",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 627,
+          "xml_end_line": 627,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x24",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "FileAlignment",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 628,
+          "xml_end_line": 628,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x28",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MajorOperatingSystemVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 629,
+          "xml_end_line": 629,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2a",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MinorOperatingSystemVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 630,
+          "xml_end_line": 630,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2c",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MajorImageVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 631,
+          "xml_end_line": 631,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x2e",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MinorImageVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 632,
+          "xml_end_line": 632,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x30",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MajorSubsystemVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 633,
+          "xml_end_line": 633,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x32",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MinorSubsystemVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 634,
+          "xml_end_line": 634,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x34",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Win32VersionValue",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 635,
+          "xml_end_line": 635,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x38",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfImage",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 636,
+          "xml_end_line": 636,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x3c",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfHeaders",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 637,
+          "xml_end_line": 637,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x40",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "CheckSum",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 638,
+          "xml_end_line": 638,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x44",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Subsystem",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 639,
+          "xml_end_line": 639,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x46",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "DllCharacteristics",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 640,
+          "xml_end_line": 640,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x48",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfStackReserve",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 641,
+          "xml_end_line": 641,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4c",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfStackCommit",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 642,
+          "xml_end_line": 642,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x50",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfHeapReserve",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 643,
+          "xml_end_line": 643,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x54",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfHeapCommit",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 644,
+          "xml_end_line": 644,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x58",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "LoaderFlags",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 645,
+          "xml_end_line": 645,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x5c",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfRvaAndSizes",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 646,
+          "xml_end_line": 646,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x60",
+            "DATATYPE": "IMAGE_DATA_DIRECTORY[16]",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "DataDirectory",
+            "SIZE": "0x80"
+          },
+          "xml_start_line": 647,
+          "xml_end_line": 647,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DATA_ENTRY",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x10"
+      },
+      "xml_start_line": 649,
+      "xml_end_line": 654,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "OffsetToData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 650,
+          "xml_end_line": 650,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Size",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 651,
+          "xml_end_line": 651,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "CodePage",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 652,
+          "xml_end_line": 652,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Reserved",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 653,
+          "xml_end_line": 653,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DIRECTORY",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x10"
+      },
+      "xml_start_line": 655,
+      "xml_end_line": 662,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Characteristics",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 656,
+          "xml_end_line": 656,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "TimeDateStamp",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 657,
+          "xml_end_line": 657,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MajorVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 658,
+          "xml_end_line": 658,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xa",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "MinorVersion",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 659,
+          "xml_end_line": 659,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfNamedEntries",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 660,
+          "xml_end_line": 660,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xe",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfIdEntries",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 661,
+          "xml_end_line": 661,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 663,
+      "xml_end_line": 666,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "IMAGE_RESOURCE_DIRECTORY_ENTRY_NameUnion",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "NameUnion",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 664,
+          "xml_end_line": 664,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryUnion",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "DirectoryUnion",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 665,
+          "xml_end_line": 665,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryStruct",
+        "NAMESPACE": "/",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 667,
+      "xml_end_line": 670,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword:31",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "OffsetToDirectory",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 668,
+          "xml_end_line": 668,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x3",
+            "DATATYPE": "dword:1",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "DataIsDirectory",
+            "SIZE": "0x1"
+          },
+          "xml_start_line": 669,
+          "xml_end_line": 669,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "UNION",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryUnion",
+        "NAMESPACE": "/",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 671,
+      "xml_end_line": 674,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "OffsetToData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 672,
+          "xml_end_line": 672,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryStruct",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryStruct",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 673,
+          "xml_end_line": 673,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY_NameStruct",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 675,
+      "xml_end_line": 678,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword:31",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NameOffset",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 676,
+          "xml_end_line": 676,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x3",
+            "DATATYPE": "dword:1",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NameIsString",
+            "SIZE": "0x1"
+          },
+          "xml_start_line": 677,
+          "xml_end_line": 677,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "UNION",
+      "attributes": {
+        "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY_NameUnion",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 679,
+      "xml_end_line": 683,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "IMAGE_RESOURCE_DIRECTORY_ENTRY_NameStruct",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "IMAGE_RESOURCE_DIRECTORY_ENTRY_NameStruct",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 680,
+          "xml_end_line": 680,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Name",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 681,
+          "xml_end_line": 681,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Id",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 682,
+          "xml_end_line": 682,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "IMAGE_SECTION_HEADER",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x28"
+      },
+      "xml_start_line": 684,
+      "xml_end_line": 695,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "char[8]",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "Name",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 685,
+          "xml_end_line": 685,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "Misc",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "Misc",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 686,
+          "xml_end_line": 686,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "ImageBaseOffset32",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "VirtualAddress",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 687,
+          "xml_end_line": 687,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "SizeOfRawData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 688,
+          "xml_end_line": 688,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "PointerToRawData",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 689,
+          "xml_end_line": 689,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "PointerToRelocations",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 690,
+          "xml_end_line": 690,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "PointerToLinenumbers",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 691,
+          "xml_end_line": 691,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x20",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfRelocations",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 692,
+          "xml_end_line": 692,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x22",
+            "DATATYPE": "word",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "NumberOfLinenumbers",
+            "SIZE": "0x2"
+          },
+          "xml_start_line": 693,
+          "xml_end_line": 693,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x24",
+            "DATATYPE": "SectionFlags",
+            "DATATYPE_NAMESPACE": "/PE",
+            "NAME": "Characteristics",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 694,
+          "xml_end_line": 694,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "ImageBaseOffset32",
+        "NAMESPACE": "/",
+        "DATATYPE": "pointer32",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 696,
+      "xml_end_line": 696,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "INT",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "int",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 697,
+      "xml_end_line": 697,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LCID",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "DWORD",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 698,
+      "xml_end_line": 698,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LCTYPE",
+        "NAMESPACE": "/winnls.h",
+        "DATATYPE": "DWORD",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 699,
+      "xml_end_line": 699,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LIST_ENTRY",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_LIST_ENTRY",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 700,
+      "xml_end_line": 700,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LONG",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "long",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 701,
+      "xml_end_line": 701,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LONG_PTR",
+        "NAMESPACE": "/basetsd.h",
+        "DATATYPE": "long",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 702,
+      "xml_end_line": 702,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPARAM",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "LONG_PTR",
+        "DATATYPE_NAMESPACE": "/basetsd.h"
+      },
+      "xml_start_line": 703,
+      "xml_end_line": 703,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPBOOL",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "BOOL *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 704,
+      "xml_end_line": 704,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPBYTE",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "BYTE *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 705,
+      "xml_end_line": 705,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCH",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "CHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 706,
+      "xml_end_line": 706,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCONTEXT",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "PCONTEXT",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 707,
+      "xml_end_line": 707,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCPINFO",
+        "NAMESPACE": "/winnls.h",
+        "DATATYPE": "_cpinfo *",
+        "DATATYPE_NAMESPACE": "/winnls.h"
+      },
+      "xml_start_line": 708,
+      "xml_end_line": 708,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCRITICAL_SECTION",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "PRTL_CRITICAL_SECTION",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 709,
+      "xml_end_line": 709,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCSTR",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "CHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 710,
+      "xml_end_line": 710,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCVOID",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "void *",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 711,
+      "xml_end_line": 711,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPCWSTR",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "WCHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 712,
+      "xml_end_line": 712,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPDWORD",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "DWORD *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 713,
+      "xml_end_line": 713,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPFILETIME",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "_FILETIME *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 714,
+      "xml_end_line": 714,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPMSG",
+        "NAMESPACE": "/winuser.h",
+        "DATATYPE": "tagMSG *",
+        "DATATYPE_NAMESPACE": "/winuser.h"
+      },
+      "xml_start_line": 715,
+      "xml_end_line": 715,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPOSVERSIONINFOA",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_OSVERSIONINFOA *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 716,
+      "xml_end_line": 716,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPOVERLAPPED",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_OVERLAPPED *",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 717,
+      "xml_end_line": 717,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPSECURITY_ATTRIBUTES",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_SECURITY_ATTRIBUTES *",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 718,
+      "xml_end_line": 718,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPSTARTUPINFOA",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_STARTUPINFOA *",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 719,
+      "xml_end_line": 719,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPSTR",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "CHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 720,
+      "xml_end_line": 720,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPSYSTEMTIME",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_SYSTEMTIME *",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 721,
+      "xml_end_line": 721,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPTIME_ZONE_INFORMATION",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_TIME_ZONE_INFORMATION *",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 722,
+      "xml_end_line": 722,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPVOID",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "void *",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 723,
+      "xml_end_line": 723,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPWCH",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "WCHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 724,
+      "xml_end_line": 724,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPWIN32_FIND_DATAA",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_WIN32_FIND_DATAA *",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 725,
+      "xml_end_line": 725,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPWORD",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "WORD *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 726,
+      "xml_end_line": 726,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LPWSTR",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "WCHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 727,
+      "xml_end_line": 727,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LRESULT",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "LONG_PTR",
+        "DATATYPE_NAMESPACE": "/basetsd.h"
+      },
+      "xml_start_line": 728,
+      "xml_end_line": 728,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "LSTATUS",
+        "NAMESPACE": "/winreg.h",
+        "DATATYPE": "LONG",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 729,
+      "xml_end_line": 729,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "UNION",
+      "attributes": {
+        "NAME": "Misc",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 730,
+      "xml_end_line": 733,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "PhysicalAddress",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 731,
+          "xml_end_line": 731,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "dword",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "VirtualSize",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 732,
+          "xml_end_line": 732,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "MSG",
+        "NAMESPACE": "/winuser.h",
+        "DATATYPE": "tagMSG",
+        "DATATYPE_NAMESPACE": "/winuser.h"
+      },
+      "xml_start_line": 734,
+      "xml_end_line": 734,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PCNZCH",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "CHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 735,
+      "xml_end_line": 735,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PCNZWCH",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "WCHAR *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 736,
+      "xml_end_line": 736,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PCONTEXT",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "CONTEXT *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 737,
+      "xml_end_line": 737,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PEXCEPTION_RECORD",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "EXCEPTION_RECORD *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 738,
+      "xml_end_line": 738,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PFILETIME",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "_FILETIME *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 739,
+      "xml_end_line": 739,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PHKEY",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "HKEY *",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 740,
+      "xml_end_line": 740,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PLONG",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "LONG *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 741,
+      "xml_end_line": 741,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "POINT",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "tagPOINT",
+        "DATATYPE_NAMESPACE": "/WinDef.h"
+      },
+      "xml_start_line": 742,
+      "xml_end_line": 742,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PRTL_CRITICAL_SECTION",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_RTL_CRITICAL_SECTION *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 743,
+      "xml_end_line": 743,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PRTL_CRITICAL_SECTION_DEBUG",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "_RTL_CRITICAL_SECTION_DEBUG *",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 744,
+      "xml_end_line": 744,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PUINT",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "uint *",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 745,
+      "xml_end_line": 745,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "PVOID",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "void *",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 746,
+      "xml_end_line": 746,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "REGSAM",
+        "NAMESPACE": "/winreg.h",
+        "DATATYPE": "ACCESS_MASK",
+        "DATATYPE_NAMESPACE": "/winnt.h"
+      },
+      "xml_start_line": 747,
+      "xml_end_line": 747,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "ENUM",
+      "attributes": {
+        "NAME": "SectionFlags",
+        "NAMESPACE": "/PE",
+        "SIZE": "0x4"
+      },
+      "xml_start_line": 748,
+      "xml_end_line": 786,
+      "text": "",
+      "children": [
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_TYPE_NO_PAD",
+            "VALUE": "0x8",
+            "COMMENT": ""
+          },
+          "xml_start_line": 749,
+          "xml_end_line": 749,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_RESERVED_0001",
+            "VALUE": "0x10",
+            "COMMENT": ""
+          },
+          "xml_start_line": 750,
+          "xml_end_line": 750,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_CNT_CODE",
+            "VALUE": "0x20",
+            "COMMENT": ""
+          },
+          "xml_start_line": 751,
+          "xml_end_line": 751,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_CNT_INITIALIZED_DATA",
+            "VALUE": "0x40",
+            "COMMENT": ""
+          },
+          "xml_start_line": 752,
+          "xml_end_line": 752,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_CNT_UNINITIALIZED_DATA",
+            "VALUE": "0x80",
+            "COMMENT": ""
+          },
+          "xml_start_line": 753,
+          "xml_end_line": 753,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_LNK_OTHER",
+            "VALUE": "0x100",
+            "COMMENT": ""
+          },
+          "xml_start_line": 754,
+          "xml_end_line": 754,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_LNK_INFO",
+            "VALUE": "0x200",
+            "COMMENT": ""
+          },
+          "xml_start_line": 755,
+          "xml_end_line": 755,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_RESERVED_0040",
+            "VALUE": "0x400",
+            "COMMENT": ""
+          },
+          "xml_start_line": 756,
+          "xml_end_line": 756,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_LNK_REMOVE",
+            "VALUE": "0x800",
+            "COMMENT": ""
+          },
+          "xml_start_line": 757,
+          "xml_end_line": 757,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_LNK_COMDAT",
+            "VALUE": "0x1000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 758,
+          "xml_end_line": 758,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_GPREL",
+            "VALUE": "0x8000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 759,
+          "xml_end_line": 759,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_16BIT",
+            "VALUE": "0x20000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 760,
+          "xml_end_line": 760,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_PURGEABLE",
+            "VALUE": "0x20000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 761,
+          "xml_end_line": 761,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_LOCKED",
+            "VALUE": "0x40000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 762,
+          "xml_end_line": 762,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_PRELOAD",
+            "VALUE": "0x80000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 763,
+          "xml_end_line": 763,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_1BYTES",
+            "VALUE": "0x100000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 764,
+          "xml_end_line": 764,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_2BYTES",
+            "VALUE": "0x200000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 765,
+          "xml_end_line": 765,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_4BYTES",
+            "VALUE": "0x300000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 766,
+          "xml_end_line": 766,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_8BYTES",
+            "VALUE": "0x400000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 767,
+          "xml_end_line": 767,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_16BYTES",
+            "VALUE": "0x500000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 768,
+          "xml_end_line": 768,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_32BYTES",
+            "VALUE": "0x600000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 769,
+          "xml_end_line": 769,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_64BYTES",
+            "VALUE": "0x700000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 770,
+          "xml_end_line": 770,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_128BYTES",
+            "VALUE": "0x800000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 771,
+          "xml_end_line": 771,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_256BYTES",
+            "VALUE": "0x900000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 772,
+          "xml_end_line": 772,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_512BYTES",
+            "VALUE": "0xa00000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 773,
+          "xml_end_line": 773,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_1024BYTES",
+            "VALUE": "0xb00000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 774,
+          "xml_end_line": 774,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_2048BYTES",
+            "VALUE": "0xc00000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 775,
+          "xml_end_line": 775,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_4096BYTES",
+            "VALUE": "0xd00000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 776,
+          "xml_end_line": 776,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_ALIGN_8192BYTES",
+            "VALUE": "0xe00000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 777,
+          "xml_end_line": 777,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_LNK_NRELOC_OVFL",
+            "VALUE": "0x1000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 778,
+          "xml_end_line": 778,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_DISCARDABLE",
+            "VALUE": "0x2000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 779,
+          "xml_end_line": 779,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_NOT_CACHED",
+            "VALUE": "0x4000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 780,
+          "xml_end_line": 780,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_NOT_PAGED",
+            "VALUE": "0x8000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 781,
+          "xml_end_line": 781,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_SHARED",
+            "VALUE": "0x10000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 782,
+          "xml_end_line": 782,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_EXECUTE",
+            "VALUE": "0x20000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 783,
+          "xml_end_line": 783,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_READ",
+            "VALUE": "0x40000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 784,
+          "xml_end_line": 784,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "ENUM_ENTRY",
+          "attributes": {
+            "NAME": "IMAGE_SCN_MEM_WRITE",
+            "VALUE": "0x80000000",
+            "COMMENT": ""
+          },
+          "xml_start_line": 785,
+          "xml_end_line": 785,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "SIZE_T",
+        "NAMESPACE": "/basetsd.h",
+        "DATATYPE": "ULONG_PTR",
+        "DATATYPE_NAMESPACE": "/basetsd.h"
+      },
+      "xml_start_line": 787,
+      "xml_end_line": 787,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "size_t",
+        "NAMESPACE": "/crtdefs.h",
+        "DATATYPE": "uint",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 788,
+      "xml_end_line": 788,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "SYSTEMTIME",
+        "NAMESPACE": "/winbase.h",
+        "DATATYPE": "_SYSTEMTIME",
+        "DATATYPE_NAMESPACE": "/winbase.h"
+      },
+      "xml_start_line": 789,
+      "xml_end_line": 789,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "tagMSG",
+        "NAMESPACE": "/winuser.h",
+        "SIZE": "0x1c"
+      },
+      "xml_start_line": 790,
+      "xml_end_line": 797,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "HWND",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "hwnd",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 791,
+          "xml_end_line": 791,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "UINT",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "message",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 792,
+          "xml_end_line": 792,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "WPARAM",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "wParam",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 793,
+          "xml_end_line": 793,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "LPARAM",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "lParam",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 794,
+          "xml_end_line": 794,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "DWORD",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "time",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 795,
+          "xml_end_line": 795,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "POINT",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "pt",
+            "SIZE": "0x8"
+          },
+          "xml_start_line": 796,
+          "xml_end_line": 796,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "tagPOINT",
+        "NAMESPACE": "/WinDef.h",
+        "SIZE": "0x8"
+      },
+      "xml_start_line": 798,
+      "xml_end_line": 801,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "x",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 799,
+          "xml_end_line": 799,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "LONG",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "y",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 800,
+          "xml_end_line": 800,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "tagWNDCLASSA",
+        "NAMESPACE": "/winuser.h",
+        "SIZE": "0x28"
+      },
+      "xml_start_line": 802,
+      "xml_end_line": 813,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "UINT",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "style",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 803,
+          "xml_end_line": 803,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "WNDPROC",
+            "DATATYPE_NAMESPACE": "/winuser.h",
+            "NAME": "lpfnWndProc",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 804,
+          "xml_end_line": 804,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "cbClsExtra",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 805,
+          "xml_end_line": 805,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "cbWndExtra",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 806,
+          "xml_end_line": 806,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "HINSTANCE",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "hInstance",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 807,
+          "xml_end_line": 807,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "HICON",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "hIcon",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 808,
+          "xml_end_line": 808,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "HCURSOR",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "hCursor",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 809,
+          "xml_end_line": 809,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "HBRUSH",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "hbrBackground",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 810,
+          "xml_end_line": 810,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x20",
+            "DATATYPE": "LPCSTR",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "lpszMenuName",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 811,
+          "xml_end_line": 811,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x24",
+            "DATATYPE": "LPCSTR",
+            "DATATYPE_NAMESPACE": "/winnt.h",
+            "NAME": "lpszClassName",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 812,
+          "xml_end_line": 812,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "STRUCTURE",
+      "attributes": {
+        "NAME": "tm",
+        "NAMESPACE": "/time.h",
+        "SIZE": "0x24"
+      },
+      "xml_start_line": 814,
+      "xml_end_line": 824,
+      "text": "",
+      "children": [
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x0",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_sec",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 815,
+          "xml_end_line": 815,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x4",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_min",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 816,
+          "xml_end_line": 816,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x8",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_hour",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 817,
+          "xml_end_line": 817,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0xc",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_mday",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 818,
+          "xml_end_line": 818,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x10",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_mon",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 819,
+          "xml_end_line": 819,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x14",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_year",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 820,
+          "xml_end_line": 820,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x18",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_wday",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 821,
+          "xml_end_line": 821,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x1c",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_yday",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 822,
+          "xml_end_line": 822,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "MEMBER",
+          "attributes": {
+            "OFFSET": "0x20",
+            "DATATYPE": "int",
+            "DATATYPE_NAMESPACE": "/",
+            "NAME": "tm_isdst",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 823,
+          "xml_end_line": 823,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "UINT",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "uint",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 825,
+      "xml_end_line": 825,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "UINT_PTR",
+        "NAMESPACE": "/basetsd.h",
+        "DATATYPE": "uint",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 826,
+      "xml_end_line": 826,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "ULONG_PTR",
+        "NAMESPACE": "/basetsd.h",
+        "DATATYPE": "ulong",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 827,
+      "xml_end_line": 827,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "va_list",
+        "NAMESPACE": "/vadefs.h",
+        "DATATYPE": "char *",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 828,
+      "xml_end_line": 828,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "WCHAR",
+        "NAMESPACE": "/winnt.h",
+        "DATATYPE": "wchar_t",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 829,
+      "xml_end_line": 829,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "WNDCLASSA",
+        "NAMESPACE": "/winuser.h",
+        "DATATYPE": "tagWNDCLASSA",
+        "DATATYPE_NAMESPACE": "/winuser.h"
+      },
+      "xml_start_line": 830,
+      "xml_end_line": 830,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "WNDPROC",
+        "NAMESPACE": "/winuser.h",
+        "DATATYPE": "WNDPROC *",
+        "DATATYPE_NAMESPACE": "/winuser.h/functions"
+      },
+      "xml_start_line": 831,
+      "xml_end_line": 831,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "FUNCTION_DEF",
+      "attributes": {
+        "NAME": "WNDPROC",
+        "NAMESPACE": "/winuser.h/functions"
+      },
+      "xml_start_line": 832,
+      "xml_end_line": 839,
+      "text": "",
+      "children": [
+        {
+          "tag": "REGULAR_CMT",
+          "attributes": {},
+          "xml_start_line": 833,
+          "xml_end_line": 833,
+          "text": "Function Signature Data Type",
+          "children": []
+        },
+        {
+          "tag": "RETURN_TYPE",
+          "attributes": {
+            "DATATYPE": "LRESULT",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 834,
+          "xml_end_line": 834,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "PARAMETER",
+          "attributes": {
+            "ORDINAL": "0x0",
+            "DATATYPE": "HWND",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 835,
+          "xml_end_line": 835,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "PARAMETER",
+          "attributes": {
+            "ORDINAL": "0x1",
+            "DATATYPE": "UINT",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 836,
+          "xml_end_line": 836,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "PARAMETER",
+          "attributes": {
+            "ORDINAL": "0x2",
+            "DATATYPE": "WPARAM",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 837,
+          "xml_end_line": 837,
+          "text": "",
+          "children": []
+        },
+        {
+          "tag": "PARAMETER",
+          "attributes": {
+            "ORDINAL": "0x3",
+            "DATATYPE": "LPARAM",
+            "DATATYPE_NAMESPACE": "/WinDef.h",
+            "NAME": "",
+            "SIZE": "0x4"
+          },
+          "xml_start_line": 838,
+          "xml_end_line": 838,
+          "text": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "WORD",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "ushort",
+        "DATATYPE_NAMESPACE": "/"
+      },
+      "xml_start_line": 840,
+      "xml_end_line": 840,
+      "text": "",
+      "children": []
+    },
+    {
+      "tag": "TYPE_DEF",
+      "attributes": {
+        "NAME": "WPARAM",
+        "NAMESPACE": "/WinDef.h",
+        "DATATYPE": "UINT_PTR",
+        "DATATYPE_NAMESPACE": "/basetsd.h"
+      },
+      "xml_start_line": 841,
+      "xml_end_line": 841,
+      "text": "",
+      "children": []
+    }
+  ]
+}

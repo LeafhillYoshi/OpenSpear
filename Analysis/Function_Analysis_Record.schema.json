@@ -1,0 +1,841 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openspear:function-analysis-record:1.0.0",
+  "title": "OpenSpear Function Analysis Record",
+  "description": "Machine-readable companion to Analysis/Function_Analysis_Record_Template.md. Supports evidence-backed per-function analysis records while allowing unavailable information to remain omitted, null, UNKNOWN, or NOT_INVESTIGATED. It does not itself assert that a function has been analysed or reconstructed.",
+  "$comment": "Application-level checks not enforceable by JSON Schema: (1) function_identity.address, entry_point, and address_ranges[].start/end all use canonical 0x + 8 lowercase hex format, but JSON Schema cannot compare fields or inspect datasets. Applications must verify that function_identity.address and entry_point identify the same function as defined by the canonical index (in the current Analysis/Function_Index.csv data, Function Address equals zero-padded XML Entry Point for all 374 functions), that entry_point lies within the function's own address ranges, that each address range is owned by function_identity.address as in Analysis/Function_Address_Ranges.csv, that start <= end numerically, and that range_index ordering, uniqueness, and cross-function overlap/ambiguity rules are satisfied. (2) Relationships require application-level checks that source_reference_address is contained in the source function's canonical ranges and that target_function_address equals a canonical function entry point; inside-range targets that are not entry points must be recorded distinctly. (3) Status vocabulary alignment: evidence_status matches the Markdown template vocabulary, with the deliberate machine-readable encoding NOT_INVESTIGATED (underscore) for the template's displayed NOT INVESTIGATED; unresolved_question.status uses the same underscore encoding. reconstruction_status and validation_status enum labels match the template as written.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "function_identity",
+    "reconstruction_status",
+    "validation_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "Version of this record schema. Template and schema are versioned separately from any function reconstruction status."
+    },
+    "function_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address"],
+      "properties": {
+        "address": {
+          "$ref": "#/$defs/nullable_address",
+          "description": "Canonical function address when known; null when unavailable. Format is enforced by JSON Schema. Consistency with entry_point, address_ranges, and source XML/C records must be validated by the application because JSON Schema cannot perform cross-field or dataset checks."
+        },
+        "xml_name": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "c_symbol": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "match_status": {
+          "type": ["string", "null"],
+          "enum": ["matched", "xml-only", "c-only", "unmatched", "unknown", null]
+        },
+        "library_function": {
+          "type": ["boolean", "null"],
+          "description": "true when XML LIBRARY_FUNCTION is y, false when n, null when unavailable."
+        },
+        "status": {
+          "$ref": "#/$defs/evidence_status"
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "source_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary_source_exports": {
+          "type": "array",
+          "description": "Original Ghidra exports used for this record, with hashes where known.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file"],
+            "properties": {
+              "file": { "type": "string", "minLength": 1 },
+              "sha256": {
+                "oneOf": [
+                  { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  { "type": "null" }
+                ]
+              },
+              "notes": { "$ref": "#/$defs/nullable_string" }
+            }
+          }
+        },
+        "dataset_references": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      }
+    },
+    "entry_point": {
+      "$ref": "#/$defs/nullable_address",
+      "description": "XML entry point as a canonical address; null or omitted when unavailable. JSON Schema enforces only canonical format. Applications must verify that it matches the function's XML ENTRY_POINT / Analysis/Function_Index.csv record, corresponds to function_identity.address, and has the required containment relationship to its address_ranges where applicable."
+    },
+    "address_ranges": {
+      "type": "array",
+      "description": "Zero or more inclusive address ranges. Empty array, omission, or null status fields mean not populated. JSON Schema enforces only item structure and address format; applications must verify numeric start <= end, uniqueness and ordering, ownership by function_identity.address, overlap/ambiguity policy, and consistency with entry_point.",
+      "items": { "$ref": "#/$defs/address_range" }
+    },
+    "c_signature": {
+      "oneOf": [
+        { "$ref": "#/$defs/c_signature" },
+        { "type": "null" }
+      ],
+      "description": "C/decompiler signature and source location; null when no C representation is available."
+    },
+    "parameters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/parameter" }
+    },
+    "return_type": {
+      "oneOf": [
+        { "$ref": "#/$defs/return_type" },
+        { "type": "null" }
+      ]
+    },
+    "observed_behaviour": {
+      "type": "array",
+      "description": "Directly observed behaviour claims only. Keep inference and hypotheses in separate properties.",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "control_flow": {
+      "oneOf": [
+        { "$ref": "#/$defs/control_flow" },
+        { "type": "null" }
+      ]
+    },
+    "global_data_dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/global_data_dependency" }
+    },
+    "strings_and_constants": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/string_or_constant" }
+    },
+    "datatype_dependencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/datatype_dependency" }
+    },
+    "external_library_references": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/external_library_reference" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationship" }
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence_reference" }
+    },
+    "contradictory_evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/contradiction" }
+    },
+    "hypotheses": {
+      "type": "array",
+      "description": "Proposed explanations separated from observations; every item has status HYPOTHESIS.",
+      "items": { "$ref": "#/$defs/hypothesis" }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unresolved_question" }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/test_case" }
+    },
+    "reconstruction_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "description": "Separate from validation_status. When status is VERIFIED, at least one supporting evidence reference is required.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "NOT_STARTED",
+            "IN_PROGRESS",
+            "BLOCKED",
+            "IMPLEMENTED_UNVERIFIED",
+            "VERIFIED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "VERIFIED" }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["evidence"],
+            "properties": {
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "validation_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "description": "Separate from reconstruction_status. When status is VALIDATED, a non-empty non-whitespace method and at least one supporting evidence reference are required.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "NOT_VALIDATED",
+            "NOT_INVESTIGATED",
+            "PARTIAL",
+            "VALIDATED",
+            "FAILED",
+            "BLOCKED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "method": { "$ref": "#/$defs/nullable_string" },
+        "notes": { "$ref": "#/$defs/nullable_string" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "VALIDATED" }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["method", "evidence"],
+            "properties": {
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{8}$",
+      "description": "Program address in canonical lowercase 0x plus eight hexadecimal digits, matching Analysis/Function_Index.csv Function Address."
+    },
+    "nullable_address": {
+      "oneOf": [
+        { "$ref": "#/$defs/address" },
+        { "type": "null" }
+      ]
+    },
+    "nullable_string": {
+      "type": ["string", "null"]
+    },
+    "evidence_status": {
+      "type": "string",
+      "enum": [
+        "OBSERVED",
+        "INFERRED",
+        "HYPOTHESIS",
+        "UNKNOWN",
+        "NOT_INVESTIGATED"
+      ],
+      "description": "Explicit status distinguishing direct observations, inferences, hypotheses, unknowns, and unchecked items. Matches the Markdown template status vocabulary; deliberate naming difference: this machine-readable enum uses NOT_INVESTIGATED with an underscore, while the template's status table displays NOT INVESTIGATED with a space."
+    },
+    "observed_or_inferred_requires_evidence": {
+      "description": "Shared rule: any status-bearing object marked OBSERVED or INFERRED must provide at least one supporting evidence reference.",
+      "if": {
+        "properties": {
+          "status": { "enum": ["OBSERVED", "INFERRED"] }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["evidence"],
+        "properties": {
+          "evidence": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "evidence_reference": {
+      "type": "object",
+      "description": "Traceable reference to a source file and a concrete source location. At least one genuinely populated, non-null source_location field is required when this object is present; a source_location object containing only null values is invalid.",
+      "additionalProperties": false,
+      "required": ["source_file", "source_location"],
+      "properties": {
+        "source_file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Exact project-relative or absolute source path; whitespace-only values are invalid."
+        },
+        "source_kind": {
+          "type": ["string", "null"],
+          "enum": [
+            "analysis_dataset",
+            "ghidra_xml",
+            "ghidra_c",
+            "ghidra_disassembly",
+            "ghidra_bytes",
+            "other",
+            null
+          ]
+        },
+        "source_location": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "At least one populated, non-null source location field is required. A location object containing only null values fails validation. Whitespace-only record_key, field, or description values do not count as populated.",
+          "properties": {
+            "xml_start_line": { "type": ["integer", "null"], "minimum": 1 },
+            "xml_end_line": { "type": ["integer", "null"], "minimum": 1 },
+            "c_start_line": { "type": ["integer", "null"], "minimum": 1 },
+            "c_end_line": { "type": ["integer", "null"], "minimum": 1 },
+            "address": { "$ref": "#/$defs/nullable_address" },
+            "range_start": { "$ref": "#/$defs/nullable_address" },
+            "range_end": { "$ref": "#/$defs/nullable_address" },
+            "record_key": { "type": ["string", "null"] },
+            "field": { "type": ["string", "null"] },
+            "description": { "type": ["string", "null"] }
+          },
+          "anyOf": [
+            {
+              "required": ["xml_start_line"],
+              "properties": {
+                "xml_start_line": { "type": "integer", "minimum": 1 }
+              }
+            },
+            {
+              "required": ["xml_end_line"],
+              "properties": {
+                "xml_end_line": { "type": "integer", "minimum": 1 }
+              }
+            },
+            {
+              "required": ["c_start_line"],
+              "properties": {
+                "c_start_line": { "type": "integer", "minimum": 1 }
+              }
+            },
+            {
+              "required": ["c_end_line"],
+              "properties": {
+                "c_end_line": { "type": "integer", "minimum": 1 }
+              }
+            },
+            {
+              "required": ["address"],
+              "properties": {
+                "address": { "$ref": "#/$defs/address" }
+              }
+            },
+            {
+              "required": ["range_start"],
+              "properties": {
+                "range_start": { "$ref": "#/$defs/address" }
+              }
+            },
+            {
+              "required": ["range_end"],
+              "properties": {
+                "range_end": { "$ref": "#/$defs/address" }
+              }
+            },
+            {
+              "required": ["record_key"],
+              "properties": {
+                "record_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            {
+              "required": ["field"],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            {
+              "required": ["description"],
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "excerpt": { "$ref": "#/$defs/nullable_string" },
+        "note": { "$ref": "#/$defs/nullable_string" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "status"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "address_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "description": "Inclusive address range owned by the parent function. JSON Schema enforces canonical address format only; applications must verify numeric start <= end and ownership/consistency against the parent function record.",
+      "properties": {
+        "range_index": { "type": ["integer", "null"], "minimum": 1 },
+        "start": {
+          "$ref": "#/$defs/address",
+          "description": "Inclusive range start. Application-level validation must enforce start <= end."
+        },
+        "end": {
+          "$ref": "#/$defs/address",
+          "description": "Inclusive range end. Application-level validation must enforce start <= end."
+        },
+        "xml_source_line": { "type": ["integer", "null"], "minimum": 1 },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "c_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signature": { "$ref": "#/$defs/nullable_string" },
+        "source_file": { "$ref": "#/$defs/nullable_string" },
+        "c_start_line": { "type": ["integer", "null"], "minimum": 1 },
+        "c_end_line": { "type": ["integer", "null"], "minimum": 1 },
+        "c_body_start_line": { "type": ["integer", "null"], "minimum": 1 },
+        "c_body_end_line": { "type": ["integer", "null"], "minimum": 1 },
+        "xml_source_line": { "type": ["integer", "null"], "minimum": 1 },
+        "parse_status": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "ordinal": { "type": ["integer", "null"], "minimum": 1 },
+        "name": { "$ref": "#/$defs/nullable_string" },
+        "data_type": { "$ref": "#/$defs/nullable_string" },
+        "data_type_namespace": { "$ref": "#/$defs/nullable_string" },
+        "storage": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Register, stack slot, or other storage description when evidenced."
+        },
+        "stack_offset": { "$ref": "#/$defs/nullable_string" },
+        "size": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "return_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "data_type": { "$ref": "#/$defs/nullable_string" },
+        "data_type_namespace": { "$ref": "#/$defs/nullable_string" },
+        "size": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "control_flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "important_branches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "branch_id": { "$ref": "#/$defs/nullable_string" },
+              "location": { "$ref": "#/$defs/nullable_string" },
+              "address": { "$ref": "#/$defs/nullable_address" },
+              "condition_or_effect": { "$ref": "#/$defs/nullable_string" },
+              "status": { "$ref": "#/$defs/evidence_status" },
+              "evidence": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/evidence_reference" }
+              },
+              "notes": { "$ref": "#/$defs/nullable_string" }
+            },
+            "allOf": [
+              { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+            ]
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "global_data_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "address": { "$ref": "#/$defs/nullable_address" },
+        "symbol_name": { "$ref": "#/$defs/nullable_string" },
+        "data_type": { "$ref": "#/$defs/nullable_string" },
+        "dependency_type": {
+          "type": ["string", "null"],
+          "enum": [
+            "address_reference",
+            "possible_relationship",
+            "unknown",
+            "other",
+            null
+          ]
+        },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "string_or_constant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "kind": {
+          "type": ["string", "null"],
+          "enum": ["string", "constant", "unknown", "other", null]
+        },
+        "value": { "$ref": "#/$defs/nullable_string" },
+        "address": { "$ref": "#/$defs/nullable_address" },
+        "encoding": { "$ref": "#/$defs/nullable_string" },
+        "raw_bytes_hex": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "datatype_dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "name": { "$ref": "#/$defs/nullable_string" },
+        "namespace": { "$ref": "#/$defs/nullable_string" },
+        "kind": {
+          "type": ["string", "null"],
+          "enum": [
+            "STRUCTURE",
+            "UNION",
+            "TYPE_DEF",
+            "ENUM",
+            "FUNCTION_DEF",
+            "UNKNOWN",
+            "OTHER",
+            null
+          ]
+        },
+        "relationship": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "external_library_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "source_reference_address": { "$ref": "#/$defs/nullable_address" },
+        "library_program_name": { "$ref": "#/$defs/nullable_string" },
+        "library_label": { "$ref": "#/$defs/nullable_string" },
+        "library_address": {
+          "oneOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{8}$" },
+            { "type": "null" }
+          ],
+          "description": "Original external-library LIB_ADDR value, not a main-program address."
+        },
+        "xml_start_line": { "type": ["integer", "null"], "minimum": 1 },
+        "xml_end_line": { "type": ["integer", "null"], "minimum": 1 },
+        "reference_type": { "$ref": "#/$defs/nullable_string" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" }
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationship_type", "status"],
+      "properties": {
+        "relationship_type": {
+          "type": "string",
+          "enum": [
+            "address_reference",
+            "external_library_reference",
+            "call",
+            "possible_relationship",
+            "unresolved",
+            "other"
+          ],
+          "description": "Use call only when explicit call evidence exists; ordinary memory references are not calls. A call relationship must include non-null canonical source_reference_address and target_function_address, non-empty evidence, and status OBSERVED or INFERRED."
+        },
+        "target_function_address": { "$ref": "#/$defs/nullable_address" },
+        "target_symbol_or_name": { "$ref": "#/$defs/nullable_string" },
+        "target_address": { "$ref": "#/$defs/nullable_address" },
+        "target_match_status": { "$ref": "#/$defs/nullable_string" },
+        "target_range_position": {
+          "type": ["string", "null"],
+          "enum": [
+            "entry_point",
+            "inside_range_not_entry_point",
+            "outside_function_ranges",
+            "not_applicable",
+            "unknown",
+            null
+          ]
+        },
+        "source_reference_address": { "$ref": "#/$defs/nullable_address" },
+        "status": { "$ref": "#/$defs/evidence_status" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/observed_or_inferred_requires_evidence" },
+        {
+          "if": {
+            "properties": {
+              "relationship_type": { "const": "call" }
+            },
+            "required": ["relationship_type"]
+          },
+          "then": {
+            "required": [
+              "source_reference_address",
+              "target_function_address",
+              "evidence",
+              "status"
+            ],
+            "properties": {
+              "source_reference_address": { "$ref": "#/$defs/address" },
+              "target_function_address": { "$ref": "#/$defs/address" },
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": ["OBSERVED", "INFERRED"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "contradiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "evidence", "resolution_status"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "impact": { "$ref": "#/$defs/nullable_string" },
+        "resolution_status": {
+          "type": "string",
+          "enum": ["UNRESOLVED", "EXPLAINED", "SUPERSEDED", "UNKNOWN"]
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "status"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "status": { "const": "HYPOTHESIS" },
+        "rationale": { "$ref": "#/$defs/nullable_string" },
+        "supporting_evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "contradictory_evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "required_test": { "$ref": "#/$defs/nullable_string" },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      }
+    },
+    "unresolved_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "status"],
+      "properties": {
+        "question": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["UNKNOWN", "NOT_INVESTIGATED"],
+          "description": "Machine-readable form of the template UNKNOWN / NOT INVESTIGATED statuses. Deliberate naming difference: the schema enum uses NOT_INVESTIGATED with an underscore while the template prose displays NOT INVESTIGATED with a space."
+        },
+        "missing_information": { "$ref": "#/$defs/nullable_string" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        }
+      }
+    },
+    "test_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result_status"],
+      "properties": {
+        "test_id": { "$ref": "#/$defs/nullable_string" },
+        "description": { "$ref": "#/$defs/nullable_string" },
+        "inputs": { "$ref": "#/$defs/nullable_string" },
+        "expected_behaviour": { "$ref": "#/$defs/nullable_string" },
+        "actual_result": { "$ref": "#/$defs/nullable_string" },
+        "result_status": {
+          "type": "string",
+          "enum": ["NOT_RUN", "PASS", "FAIL", "BLOCKED", "UNKNOWN"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidence_reference" }
+        },
+        "notes": { "$ref": "#/$defs/nullable_string" }
+      }
+    }
+  }
+}

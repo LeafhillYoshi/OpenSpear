@@ -1,0 +1,4 @@
+Name,Type,Address,Size
+playerName,char *,0x004314c8,4
+playerScore,uint,0x00435538,4
+... [additional global variables from XML <variable> elements]

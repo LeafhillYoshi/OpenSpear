@@ -1,0 +1,420 @@
+Function Address,Function Symbol,XML Name,XML Entry Point,C Signature,C Start Line,C End Line,C Body Start Line,C Body End Line,XML Source Line,Library Function,Match Status,Address Range Count,Has Return Type,Has Typeinfo Comment,Has Stack Frame,Stack Variable Count,Register Variable Count
+0x004055b0,FUN_004055b0,FUN_004055b0,004055b0,"void __fastcall FUN_004055b0(undefined4 param_1,int param_2)",1045,1053,1047,1053,18540,n,matched,1,no,yes,yes,0,2
+0x00408500,,FUN_00408500,00408500,,,,,,18547,n,xml-only,3,no,no,yes,0,0
+0x0040aae2,FUN_0040aae2,FUN_0040aae2,0040aae2,void FUN_0040aae2(void),1065,1075,1067,1075,18553,n,matched,1,no,yes,yes,0,0
+0x0040bf1e,FUN_0040bf1e,FUN_0040bf1e,0040bf1e,void FUN_0040bf1e(void),1079,1088,1081,1088,18558,n,matched,1,no,yes,yes,0,0
+0x0040cce0,FUN_0040cce0,FUN_0040cce0,0040cce0,"void __fastcall FUN_0040cce0(undefined4 param_1,int param_2)",1096,1145,1098,1145,18563,n,matched,1,no,yes,yes,0,2
+0x0040d6a0,,FUN_0040d6a0,0040d6a0,,,,,,18570,n,xml-only,7,no,no,yes,1,0
+0x0040e000,FUN_0040e000,FUN_0040e000,0040e000,undefined2 FUN_0040e000(void),1159,1177,1161,1177,18582,n,matched,1,yes,yes,yes,0,0
+0x0040e1f0,FUN_0040e1f0,FUN_0040e1f0,0040e1f0,"uint __cdecl FUN_0040e1f0(int param_1,int param_2)",1181,1199,1183,1199,18588,n,matched,1,yes,yes,yes,2,0
+0x0040e230,FUN_0040e230,FUN_0040e230,0040e230,"uint __cdecl FUN_0040e230(int param_1,uint param_2,short param_3)",1203,1224,1205,1224,18597,n,matched,1,yes,yes,yes,3,0
+0x0040e280,FUN_0040e280,FUN_0040e280,0040e280,"undefined4 __cdecl FUN_0040e280(int param_1,uint param_2,int param_3,short param_4)",1228,1245,1230,1245,18607,n,matched,1,yes,yes,yes,4,0
+0x0040e2d0,FUN_0040e2d0,FUN_0040e2d0,0040e2d0,"undefined4 * __cdecl FUN_0040e2d0(int param_1,undefined4 *param_2)",1249,1295,1251,1295,18618,n,matched,1,yes,yes,yes,2,0
+0x0040e350,FUN_0040e350,FUN_0040e350,0040e350,"undefined4 * __cdecl FUN_0040e350(int param_1,undefined4 *param_2)",1299,1334,1301,1334,18627,n,matched,1,yes,yes,yes,3,0
+0x0040e3d0,FUN_0040e3d0,FUN_0040e3d0,0040e3d0,undefined4 * __cdecl FUN_0040e3d0(undefined4 *param_1),1338,1375,1340,1375,18637,n,matched,1,yes,yes,yes,1,0
+0x0040e450,FUN_0040e450,FUN_0040e450,0040e450,undefined4 * FUN_0040e450(void),1379,1415,1381,1415,18645,n,matched,1,yes,yes,yes,0,0
+0x0040e4b0,FUN_0040e4b0,FUN_0040e4b0,0040e4b0,undefined4 * __cdecl FUN_0040e4b0(undefined4 *param_1),1419,1429,1421,1429,18651,n,matched,1,yes,yes,yes,1,0
+0x0040e4d0,FUN_0040e4d0,FUN_0040e4d0,0040e4d0,undefined4 FUN_0040e4d0(void),1433,1437,1435,1437,18659,n,matched,2,yes,yes,yes,1,0
+0x0040e4f0,FUN_0040e4f0,FUN_0040e4f0,0040e4f0,undefined4 FUN_0040e4f0(void),1441,1445,1443,1445,18668,n,matched,2,yes,yes,yes,1,0
+0x0040e510,FUN_0040e510,FUN_0040e510,0040e510,undefined4 * FUN_0040e510(void),1449,1488,1451,1488,18677,n,matched,1,yes,yes,yes,3,0
+0x0040e5f0,FUN_0040e5f0,FUN_0040e5f0,0040e5f0,"void __cdecl FUN_0040e5f0(int param_1,int param_2,uint param_3,undefined4 *param_4)",1492,1521,1494,1521,18687,n,matched,12,no,yes,yes,4,0
+0x0040e680,FUN_0040e680,FUN_0040e680,0040e680,"void __cdecl FUN_0040e680(int param_1,int param_2,uint param_3,undefined4 *param_4)",1525,1543,1527,1543,18708,n,matched,6,no,yes,yes,4,0
+0x0040e6d0,FUN_0040e6d0,FUN_0040e6d0,0040e6d0,"void __cdecl FUN_0040e6d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,byte *param_4)",1547,1612,1549,1612,18723,n,matched,65,no,yes,yes,9,0
+0x0040e9a0,FUN_0040e9a0,FUN_0040e9a0,0040e9a0,"undefined4 __cdecl FUN_0040e9a0(HINSTANCE param_1,HWND param_2,LPCSTR param_3)",1616,1652,1618,1652,18802,n,matched,1,yes,yes,yes,14,0
+0x0040ea50,FUN_0040ea50,FUN_0040ea50,0040ea50,"undefined4 FUN_0040ea50(HINSTANCE param_1,undefined4 param_2,int param_3,undefined4 param_4)",1658,1762,1660,1762,18823,n,matched,1938,yes,yes,yes,16,0
+0x00412080,FUN_00412080,FUN_00412080,00412080,void __cdecl FUN_00412080(undefined4 param_1),1766,1771,1768,1771,20783,n,matched,1,no,yes,yes,1,0
+0x00412090,FUN_00412090,FUN_00412090,00412090,"int __cdecl FUN_00412090(ushort param_1,int param_2)",1775,1798,1777,1798,20790,n,matched,1,yes,yes,yes,2,0
+0x004120e0,FUN_004120e0,FUN_004120e0,004120e0,"void __cdecl FUN_004120e0(LPCSTR param_1,LPCSTR param_2,UINT param_3)",1802,1847,1804,1847,20799,n,matched,1,no,yes,yes,3,0
+0x004121e0,FUN_004121e0,FUN_004121e0,004121e0,"undefined4 __cdecl FUN_004121e0(int param_1,char *param_2,uint param_3)",1851,1906,1853,1906,20808,n,matched,1,yes,yes,yes,3,0
+0x004122a0,FUN_004122a0,FUN_004122a0,004122a0,void FUN_004122a0(void),1910,1921,1912,1921,20818,n,matched,1,no,yes,yes,0,0
+0x004122c0,FUN_004122c0,FUN_004122c0,004122c0,uint __cdecl FUN_004122c0(char *param_1),1925,2103,1927,2103,20823,n,matched,1,yes,yes,yes,2,0
+0x00412450,FUN_00412450,FUN_00412450,00412450,BOOL FUN_00412450(void),2107,2117,2109,2117,20832,n,matched,1,yes,yes,yes,0,0
+0x00412470,FUN_00412470,FUN_00412470,00412470,void FUN_00412470(void),2121,2126,2123,2126,20838,n,matched,1,no,yes,yes,0,0
+0x00412480,FUN_00412480,FUN_00412480,00412480,undefined4 __cdecl FUN_00412480(char *param_1),2130,2181,2132,2181,20843,n,matched,1,yes,yes,yes,1,0
+0x004124f0,FUN_004124f0,FUN_004124f0,004124f0,void __cdecl FUN_004124f0(byte *param_1),2185,2199,2187,2199,20851,n,matched,1,no,yes,yes,2,0
+0x00412550,FUN_00412550,FUN_00412550,00412550,"uint __cdecl FUN_00412550(byte *param_1,byte *param_2)",2203,2299,2205,2299,20859,n,matched,1,yes,yes,yes,7,0
+0x004126b0,FUN_004126b0,FUN_004126b0,004126b0,uint __cdecl FUN_004126b0(byte *param_1),2303,2336,2305,2336,20873,n,matched,1,yes,yes,yes,6,0
+0x00412780,FUN_00412780,FUN_00412780,00412780,"uint __cdecl FUN_00412780(byte *param_1,char *param_2)",2340,2378,2342,2378,20886,n,matched,1,yes,yes,yes,3,0
+0x00412800,FUN_00412800,FUN_00412800,00412800,"undefined1 __cdecl FUN_00412800(byte *param_1,int param_2)",2382,2412,2384,2412,20896,n,matched,602,yes,yes,yes,3,0
+0x00413720,FUN_00413720,FUN_00413720,00413720,void __cdecl FUN_00413720(undefined4 param_1),2418,2433,2420,2433,21507,n,matched,173,no,yes,yes,2,0
+0x00413b60,FUN_00413b60,FUN_00413b60,00413b60,"undefined4 __cdecl FUN_00413b60(int param_1,byte *param_2,int param_3)",2439,2483,2441,2483,21687,n,matched,893,yes,yes,yes,5,0
+0x00415170,FUN_00415170,FUN_00415170,00415170,void FUN_00415170(void),2487,2504,2489,2504,22591,n,matched,1,no,yes,yes,2,0
+0x004151d0,FUN_004151d0,FUN_004151d0,004151d0,"void __cdecl FUN_004151d0(LPCSTR param_1,LPCSTR param_2,UINT param_3)",2508,2560,2510,2560,22599,n,matched,1,no,yes,yes,8,0
+0x00415380,FUN_00415380,FUN_00415380,00415380,"LPVOID __cdecl FUN_00415380(char *param_1,undefined4 *param_2)",2564,2615,2566,2615,22613,n,matched,1,yes,yes,yes,4,0
+0x00415420,FUN_00415420,FUN_00415420,00415420,"void __cdecl FUN_00415420(HANDLE param_1,LPCVOID param_2)",2619,2629,2621,2629,22624,n,matched,1,no,yes,yes,2,0
+0x00415480,FUN_00415480,FUN_00415480,00415480,"bool __cdecl FUN_00415480(char *param_1,short param_2)",2633,2653,2635,2653,22632,n,matched,1,yes,yes,yes,2,0
+0x00415540,FUN_00415540,FUN_00415540,00415540,void __cdecl FUN_00415540(char *param_1),2657,2672,2659,2672,22641,n,matched,1,no,yes,yes,1,0
+0x00415590,FUN_00415590,FUN_00415590,00415590,short __cdecl FUN_00415590(char *param_1),2676,2686,2678,2686,22648,n,matched,1,yes,yes,yes,1,0
+0x004155b0,FUN_004155b0,FUN_004155b0,004155b0,"void __cdecl FUN_004155b0(char *param_1,uint param_2,int param_3,uint param_4)",2690,2710,2692,2710,22656,n,matched,1,no,yes,yes,4,0
+0x00415620,FUN_00415620,FUN_00415620,00415620,"uint __cdecl FUN_00415620(char *param_1,uint *param_2,uint *param_3,uint param_4,short param_5)",2714,2756,2716,2756,22666,n,matched,1,yes,yes,yes,5,0
+0x00415720,FUN_00415720,FUN_00415720,00415720,"void __cdecl FUN_00415720(char *param_1,int param_2)",2760,2770,2762,2770,22678,n,matched,1,no,yes,yes,2,0
+0x00415750,FUN_00415750,FUN_00415750,00415750,"void __cdecl FUN_00415750(char *param_1,int param_2,uint param_3,uint param_4)",2774,2784,2776,2784,22686,n,matched,1,no,yes,yes,4,0
+0x00415780,FUN_00415780,FUN_00415780,00415780,undefined4 __cdecl FUN_00415780(char *param_1),2788,2798,2790,2798,22696,n,matched,1,yes,yes,yes,1,0
+0x004157a0,FUN_004157a0,FUN_004157a0,004157a0,"undefined4 __cdecl FUN_004157a0(char *param_1,undefined4 param_2)",2802,2813,2804,2813,22704,n,matched,1,yes,yes,yes,2,0
+0x004157d0,FUN_004157d0,FUN_004157d0,004157d0,undefined4 __cdecl FUN_004157d0(char *param_1),2817,2827,2819,2827,22713,n,matched,1,yes,yes,yes,1,0
+0x004157f0,FUN_004157f0,FUN_004157f0,004157f0,"undefined4 __cdecl FUN_004157f0(char *param_1,undefined4 param_2)",2831,2842,2833,2842,22721,n,matched,1,yes,yes,yes,2,0
+0x00415820,FUN_00415820,FUN_00415820,00415820,"short * __cdecl FUN_00415820(char *param_1,short param_2)",2846,2882,2848,2882,22730,n,matched,1,yes,yes,yes,2,0
+0x004158b0,FUN_004158b0,FUN_004158b0,004158b0,short * __cdecl FUN_004158b0(char *param_1),2886,2918,2888,2918,22739,n,matched,1,yes,yes,yes,1,0
+0x004158f0,FUN_004158f0,FUN_004158f0,004158f0,"void __cdecl FUN_004158f0(int param_1,undefined4 param_2)",2922,2927,2924,2927,22747,n,matched,1,no,yes,yes,2,0
+0x00415900,FUN_00415900,FUN_00415900,00415900,"undefined4 __cdecl FUN_00415900(undefined4 *param_1,LONG param_2,undefined4 *param_3,LPVOID param_4)",2931,2950,2933,2950,22755,n,matched,1,yes,yes,yes,4,0
+0x00415960,FUN_00415960,FUN_00415960,00415960,"undefined4 __cdecl
+FUN_00415960(undefined4 *param_1,LONG param_2,undefined4 *param_3,LPCVOID param_4)",2954,2975,2957,2975,22766,n,matched,1,yes,yes,yes,4,0
+0x004159c0,FUN_004159c0,FUN_004159c0,004159c0,"uint __cdecl FUN_004159c0(undefined4 *param_1,int param_2,uint param_3,undefined4 *param_4)",2979,3024,2981,3024,22777,n,matched,1,yes,yes,yes,4,0
+0x00415a80,FUN_00415a80,FUN_00415a80,00415a80,"undefined4 __cdecl FUN_00415a80(undefined4 *param_1,int param_2,uint param_3,undefined4 param_4)",3028,3073,3030,3073,22788,n,matched,1,yes,yes,yes,4,0
+0x00415b30,FUN_00415b30,FUN_00415b30,00415b30,"uint __cdecl FUN_00415b30(undefined4 *param_1,int param_2,undefined4 *param_3,undefined4 *param_4)",3077,3100,3079,3100,22799,n,matched,1,yes,yes,yes,4,0
+0x00415b90,FUN_00415b90,FUN_00415b90,00415b90,ushort FUN_00415b90(void),3104,3129,3106,3129,22810,n,matched,1,yes,yes,yes,0,0
+0x00415c10,FUN_00415c10,FUN_00415c10,00415c10,HMODULE __cdecl FUN_00415c10(char *param_1),3133,3148,3135,3148,22816,n,matched,1,yes,yes,yes,1,0
+0x00415c50,FUN_00415c50,FUN_00415c50,00415c50,char * __cdecl FUN_00415c50(char *param_1),3152,3172,3154,3172,22824,n,matched,1,yes,yes,yes,1,0
+0x00415c90,FUN_00415c90,FUN_00415c90,00415c90,"char * __cdecl FUN_00415c90(char *param_1,char *param_2)",3176,3198,3178,3198,22832,n,matched,1,yes,yes,yes,2,0
+0x00415cd0,FUN_00415cd0,FUN_00415cd0,00415cd0,"FARPROC __cdecl FUN_00415cd0(HMODULE param_1,char *param_2)",3202,3217,3204,3217,22841,n,matched,1,yes,yes,yes,2,0
+0x00415d10,FUN_00415d10,FUN_00415d10,00415d10,"uint __cdecl FUN_00415d10(undefined4 *param_1,int param_2,undefined4 *param_3,LPCVOID param_4)",3221,3244,3223,3244,22850,n,matched,1,yes,yes,yes,4,0
+0x00415d70,FUN_00415d70,FUN_00415d70,00415d70,void __cdecl FUN_00415d70(char *param_1),3248,3253,3250,3253,22861,n,matched,1,no,yes,yes,1,0
+0x00415d90,FUN_00415d90,FUN_00415d90,00415d90,void __cdecl FUN_00415d90(char *param_1),3257,3273,3259,3273,22868,n,matched,1,no,yes,yes,3,0
+0x00415e00,FUN_00415e00,FUN_00415e00,00415e00,void __cdecl FUN_00415e00(char *param_1),3277,3282,3279,3282,22877,n,matched,1,no,yes,yes,1,0
+0x00415e20,FUN_00415e20,FUN_00415e20,00415e20,void __cdecl FUN_00415e20(char *param_1),3286,3302,3288,3302,22884,n,matched,1,no,yes,yes,3,0
+0x00415e90,FUN_00415e90,FUN_00415e90,00415e90,void __cdecl FUN_00415e90(char *param_1),3306,3311,3308,3311,22893,n,matched,1,no,yes,yes,1,0
+0x00415eb0,FUN_00415eb0,FUN_00415eb0,00415eb0,void __cdecl FUN_00415eb0(char *param_1),3315,3331,3317,3331,22900,n,matched,1,no,yes,yes,3,0
+0x00415f20,FUN_00415f20,FUN_00415f20,00415f20,"void __cdecl FUN_00415f20(char *param_1,char *param_2,undefined4 *param_3)",3335,3366,3337,3366,22909,n,matched,1,no,yes,yes,3,0
+0x00415fd0,FUN_00415fd0,FUN_00415fd0,00415fd0,"void __cdecl FUN_00415fd0(char *param_1,int *param_2,int param_3)",3370,3386,3372,3386,22918,n,matched,1,no,yes,yes,3,0
+0x00416040,FUN_00416040,FUN_00416040,00416040,"void __cdecl FUN_00416040(char *param_1,int param_2,undefined4 *param_3)",3390,3431,3392,3431,22927,n,matched,1,no,yes,yes,4,0
+0x00416110,FUN_00416110,FUN_00416110,00416110,"void __cdecl FUN_00416110(char *param_1,char *param_2,undefined4 *param_3)",3435,3464,3437,3464,22937,n,matched,1,no,yes,yes,3,0
+0x004161b0,FUN_004161b0,FUN_004161b0,004161b0,"void __cdecl FUN_004161b0(char *param_1,int param_2,int param_3)",3468,3493,3470,3493,22946,n,matched,1,no,yes,yes,3,0
+0x00416230,FUN_00416230,FUN_00416230,00416230,"void __cdecl FUN_00416230(char *param_1,uint param_2,int param_3,int param_4)",3497,3526,3499,3526,22955,n,matched,1,no,yes,yes,4,0
+0x004162a0,FUN_004162a0,FUN_004162a0,004162a0,"void __cdecl FUN_004162a0(char *param_1,char *param_2,undefined4 *param_3)",3530,3559,3532,3559,22965,n,matched,1,no,yes,yes,3,0
+0x00416350,FUN_00416350,FUN_00416350,00416350,"void __cdecl FUN_00416350(char *param_1,uint param_2,int param_3,int param_4)",3563,3577,3565,3577,22974,n,matched,1,no,yes,yes,4,0
+0x004163b0,FUN_004163b0,FUN_004163b0,004163b0,"void __cdecl FUN_004163b0(char *param_1,uint param_2,int param_3,int param_4)",3581,3598,3583,3598,22984,n,matched,1,no,yes,yes,4,0
+0x00416430,FUN_00416430,FUN_00416430,00416430,"void __cdecl FUN_00416430(char *param_1,uint param_2,int param_3)",3602,3607,3604,3607,22994,n,matched,1,no,yes,yes,3,0
+0x00416460,FUN_00416460,FUN_00416460,00416460,"void __cdecl FUN_00416460(char *param_1,uint param_2,int param_3)",3611,3617,3613,3617,23003,n,matched,1,no,yes,yes,3,0
+0x004164a0,FUN_004164a0,FUN_004164a0,004164a0,"void __cdecl FUN_004164a0(uint *param_1,uint *param_2,undefined4 *param_3)",3621,3651,3623,3651,23012,n,matched,1,no,yes,yes,4,0
+0x00416560,FUN_00416560,FUN_00416560,00416560,"void __cdecl FUN_00416560(char *param_1,int param_2,int param_3,uint *param_4,int param_5)",3655,3692,3657,3692,23022,n,matched,1,no,yes,yes,5,0
+0x00416610,FUN_00416610,FUN_00416610,00416610,"void __cdecl FUN_00416610(char *param_1,uint param_2,int param_3,short param_4)",3696,3731,3698,3731,23033,n,matched,1,no,yes,yes,5,0
+0x004166b0,FUN_004166b0,FUN_004166b0,004166b0,"void __cdecl FUN_004166b0(char *param_1,char *param_2,undefined4 *param_3)",3735,3764,3737,3764,23044,n,matched,1,no,yes,yes,3,0
+0x00416760,FUN_00416760,FUN_00416760,00416760,"void __cdecl FUN_00416760(char *param_1,uint param_2,int param_3,uint param_4,int param_5)",3768,3803,3770,3803,23053,n,matched,1,no,yes,yes,6,0
+0x00416810,FUN_00416810,FUN_00416810,00416810,undefined4 * __cdecl FUN_00416810(undefined4 param_1),3807,3832,3809,3832,23065,n,matched,1,yes,yes,yes,1,0
+0x00416890,FUN_00416890,FUN_00416890,00416890,undefined4 __cdecl FUN_00416890(undefined4 *param_1),3836,3864,3838,3864,23073,n,matched,1,yes,yes,yes,2,0
+0x004168f0,FUN_004168f0,FUN_004168f0,004168f0,void __cdecl FUN_004168f0(undefined4 *param_1),3868,3877,3870,3877,23082,n,matched,1,no,yes,yes,1,0
+0x00416920,FUN_00416920,FUN_00416920,00416920,void __cdecl FUN_00416920(undefined4 *param_1),3881,3908,3883,3908,23089,n,matched,1,no,yes,yes,2,0
+0x00416970,FUN_00416970,FUN_00416970,00416970,"int * __cdecl FUN_00416970(undefined4 param_1,undefined4 param_2,undefined4 param_3)",3912,3930,3914,3930,23097,n,matched,1,yes,yes,yes,3,0
+0x004169c0,FUN_004169c0,FUN_004169c0,004169c0,void __cdecl FUN_004169c0(undefined4 *param_1),3934,3940,3936,3940,23107,n,matched,1,no,yes,yes,1,0
+0x004169e0,FUN_004169e0,FUN_004169e0,004169e0,"undefined4 __cdecl FUN_004169e0(int *param_1,uint param_2,int param_3,uint param_4)",3944,3955,3946,3955,23114,n,matched,1,yes,yes,yes,4,0
+0x00416a10,FUN_00416a10,FUN_00416a10,00416a10,"undefined4 __cdecl FUN_00416a10(undefined4 *param_1,uint param_2,int param_3,int param_4)",3959,3977,3961,3977,23125,n,matched,1,yes,yes,yes,4,0
+0x00416a70,FUN_00416a70,FUN_00416a70,00416a70,"undefined4 __cdecl
+FUN_00416a70(undefined4 *param_1,uint param_2,undefined4 param_3,undefined4 param_4)",3981,4001,3984,4001,23136,n,matched,1,yes,yes,yes,4,0
+0x00416ad0,FUN_00416ad0,FUN_00416ad0,00416ad0,"bool __cdecl FUN_00416ad0(int param_1,undefined4 *param_2)",4005,4019,4007,4019,23147,n,matched,1,yes,yes,yes,2,0
+0x00416b10,FUN_00416b10,FUN_00416b10,00416b10,uint __cdecl FUN_00416b10(undefined4 *param_1),4023,4033,4025,4033,23156,n,matched,1,yes,yes,yes,1,0
+0x00416b40,FUN_00416b40,FUN_00416b40,00416b40,"void __cdecl FUN_00416b40(int param_1,undefined4 *param_2)",4037,4059,4039,4059,23164,n,matched,1,no,yes,yes,2,0
+0x00416bd0,FUN_00416bd0,FUN_00416bd0,00416bd0,"void __cdecl FUN_00416bd0(int param_1,undefined4 *param_2)",4063,4076,4065,4076,23172,n,matched,1,no,yes,yes,2,0
+0x00416c10,FUN_00416c10,FUN_00416c10,00416c10,"undefined4 * __cdecl FUN_00416c10(int *param_1,uint param_2,int param_3,uint param_4)",4080,4104,4082,4104,23180,n,matched,1,yes,yes,yes,4,0
+0x00416c80,FUN_00416c80,FUN_00416c80,00416c80,void __cdecl FUN_00416c80(int *param_1),4108,4121,4110,4121,23191,n,matched,1,no,yes,yes,1,0
+0x00416cb0,FUN_00416cb0,FUN_00416cb0,00416cb0,void __cdecl FUN_00416cb0(undefined4 *param_1),4125,4146,4127,4146,23198,n,matched,1,no,yes,yes,2,0
+0x00416cf0,FUN_00416cf0,FUN_00416cf0,00416cf0,"void __cdecl FUN_00416cf0(int *param_1,uint param_2,uint param_3)",4150,4170,4152,4170,23206,n,matched,1,no,yes,yes,3,0
+0x00416d40,FUN_00416d40,FUN_00416d40,00416d40,"undefined4 * __cdecl FUN_00416d40(undefined4 *param_1,uint param_2)",4174,4191,4176,4191,23215,n,matched,1,yes,yes,yes,2,0
+0x00416d80,FUN_00416d80,FUN_00416d80,00416d80,"undefined4 * __cdecl FUN_00416d80(undefined4 *param_1,uint param_2,int param_3,int param_4)",4195,4217,4197,4217,23224,n,matched,1,yes,yes,yes,4,0
+0x00416de0,FUN_00416de0,FUN_00416de0,00416de0,"uint __cdecl FUN_00416de0(undefined4 *param_1,uint *param_2,uint *param_3)",4221,4247,4223,4247,23235,n,matched,1,yes,yes,yes,3,0
+0x00416e50,FUN_00416e50,FUN_00416e50,00416e50,"undefined4 * __cdecl FUN_00416e50(undefined4 *param_1,uint param_2)",4251,4272,4253,4272,23245,n,matched,1,yes,yes,yes,2,0
+0x00416e90,FUN_00416e90,FUN_00416e90,00416e90,"uint __cdecl FUN_00416e90(undefined4 *param_1,uint *param_2,uint *param_3)",4276,4300,4278,4300,23254,n,matched,1,yes,yes,yes,3,0
+0x00416f10,FUN_00416f10,FUN_00416f10,00416f10,"undefined4 __cdecl FUN_00416f10(undefined4 *param_1,uint *param_2,uint *param_3,uint param_4)",4304,4326,4306,4326,23264,n,matched,1,yes,yes,yes,4,0
+0x00416fa0,FUN_00416fa0,FUN_00416fa0,00416fa0,"int * __cdecl FUN_00416fa0(int *param_1,uint param_2,uint param_3,uint param_4)",4330,4358,4332,4358,23275,n,matched,1,yes,yes,yes,4,0
+0x00417010,FUN_00417010,FUN_00417010,00417010,"void __cdecl FUN_00417010(undefined4 *param_1,uint *param_2,uint *param_3,uint param_4)",4362,4401,4364,4401,23286,n,matched,1,no,yes,yes,6,0
+0x004170b0,FUN_004170b0,FUN_004170b0,004170b0,"void __cdecl FUN_004170b0(undefined4 *param_1,uint param_2)",4405,4428,4407,4428,23298,n,matched,1,no,yes,yes,2,0
+0x004170f0,FUN_004170f0,FUN_004170f0,004170f0,"void __cdecl
+FUN_004170f0(char *param_1,uint param_2,undefined4 *param_3,uint param_4,uint param_5,
+            undefined4 param_6)",4432,4481,4436,4481,23306,n,matched,1,no,yes,yes,7,0
+0x00417200,FUN_00417200,FUN_00417200,00417200,void __cdecl FUN_00417200(char *param_1),4485,4490,4487,4490,23319,n,matched,1,no,yes,yes,1,0
+0x00417210,FUN_00417210,FUN_00417210,00417210,"void __cdecl FUN_00417210(char *param_1,uint param_2,uint param_3)",4494,4499,4496,4499,23326,n,matched,1,no,yes,yes,3,0
+0x00417230,FUN_00417230,FUN_00417230,00417230,"void __cdecl
+FUN_00417230(char *param_1,int param_2,int param_3,int param_4,uint param_5,uint param_6,
+            short param_7)",4503,4531,4507,4531,23335,n,matched,1,no,yes,yes,8,0
+0x004172d0,FUN_004172d0,FUN_004172d0,004172d0,"void __cdecl
+FUN_004172d0(char *param_1,ushort *param_2,int param_3,int param_4,uint param_5,uint param_6)",4535,4570,4538,4570,23349,n,matched,1,no,yes,yes,6,0
+0x00417390,FUN_00417390,FUN_00417390,00417390,"void __cdecl FUN_00417390(undefined4 param_1,undefined4 param_2,undefined4 param_3)",4574,4586,4576,4586,23361,n,matched,1,no,yes,yes,3,0
+0x004173c0,FUN_004173c0,FUN_004173c0,004173c0,void __cdecl FUN_004173c0(undefined *param_1),4590,4595,4592,4595,23370,n,matched,1,no,yes,yes,1,0
+0x004173d0,FUN_004173d0,FUN_004173d0,004173d0,"void __cdecl FUN_004173d0(uint *param_1,uint param_2,int param_3)",4599,4607,4601,4607,23377,n,matched,1,no,yes,yes,3,0
+0x004173f0,FUN_004173f0,FUN_004173f0,004173f0,"void __cdecl FUN_004173f0(uint *param_1,uint *param_2)",4611,4619,4613,4619,23386,n,matched,1,no,yes,yes,2,0
+0x00417410,FUN_00417410,FUN_00417410,00417410,"uint __cdecl FUN_00417410(uint *param_1,uint param_2,int param_3,uint param_4)",4623,4646,4625,4646,23394,n,matched,1,yes,yes,yes,4,0
+0x00417470,FUN_00417470,FUN_00417470,00417470,"uint __cdecl FUN_00417470(uint *param_1,uint param_2)",4650,4660,4652,4660,23405,n,matched,1,yes,yes,yes,2,0
+0x00417490,FUN_00417490,FUN_00417490,00417490,"bool __cdecl FUN_00417490(uint *param_1,uint param_2)",4664,4668,4666,4668,23414,n,matched,1,yes,yes,yes,2,0
+0x004174a0,FUN_004174a0,FUN_004174a0,004174a0,"uint __cdecl FUN_004174a0(uint *param_1,uint param_2)",4672,4682,4674,4682,23423,n,matched,1,yes,yes,yes,2,0
+0x004174c0,FUN_004174c0,FUN_004174c0,004174c0,"uint __cdecl FUN_004174c0(int param_1,uint param_2)",4686,4696,4688,4696,23432,n,matched,1,yes,yes,yes,2,0
+0x004174e0,FUN_004174e0,FUN_004174e0,004174e0,int __cdecl FUN_004174e0(int *param_1),4700,4704,4702,4704,23441,n,matched,1,yes,yes,yes,1,0
+0x004174f0,FUN_004174f0,FUN_004174f0,004174f0,"uint __cdecl FUN_004174f0(uint *param_1,uint param_2)",4708,4718,4710,4718,23449,n,matched,1,yes,yes,yes,2,0
+0x00417510,FUN_00417510,FUN_00417510,00417510,"uint __cdecl FUN_00417510(int *param_1,uint param_2)",4722,4732,4724,4732,23458,n,matched,1,yes,yes,yes,2,0
+0x00417530,FUN_00417530,FUN_00417530,00417530,"uint __cdecl FUN_00417530(int *param_1,uint param_2)",4736,4746,4738,4746,23467,n,matched,1,yes,yes,yes,2,0
+0x00417550,FUN_00417550,FUN_00417550,00417550,"uint __cdecl FUN_00417550(int *param_1,uint param_2)",4750,4760,4752,4760,23476,n,matched,1,yes,yes,yes,2,0
+0x00417570,FUN_00417570,FUN_00417570,00417570,"undefined4 __cdecl FUN_00417570(int *param_1,int param_2,int param_3,int param_4)",4764,4776,4766,4776,23485,n,matched,1,yes,yes,yes,4,0
+0x004175b0,FUN_004175b0,FUN_004175b0,004175b0,"undefined4 __cdecl FUN_004175b0(int *param_1,int *param_2)",4780,4792,4782,4792,23496,n,matched,1,yes,yes,yes,2,0
+0x004175f0,FUN_004175f0,FUN_004175f0,004175f0,"uint __cdecl FUN_004175f0(uint *param_1,int *param_2,uint *param_3)",4796,4806,4798,4806,23505,n,matched,1,yes,yes,yes,3,0
+0x00417630,FUN_00417630,FUN_00417630,00417630,"undefined4 __cdecl FUN_00417630(uint *param_1,uint param_2,uint param_3)",4810,4828,4812,4828,23515,n,matched,1,yes,yes,yes,3,0
+0x00417660,FUN_00417660,FUN_00417660,00417660,"undefined4 __cdecl FUN_00417660(uint param_1,uint param_2,uint param_3,uint param_4)",4832,4845,4834,4845,23525,n,matched,1,yes,yes,yes,4,0
+0x004176a0,FUN_004176a0,FUN_004176a0,004176a0,"undefined4
+FUN_004176a0(undefined1 param_1,undefined4 param_2,undefined4 param_3,byte *param_4,
+            undefined4 *param_5)",4849,4863,4853,4863,23536,n,matched,2,yes,yes,yes,5,0
+0x004176cf,FUN_004176cf,FUN_004176cf,004176cf,"uint __cdecl
+FUN_004176cf(char param_1,undefined4 param_2,undefined4 param_3,byte *param_4,undefined4 *param_5)",4867,4875,4870,4875,23549,n,matched,40,yes,yes,yes,6,0
+0x004177f0,FUN_004177f0,FUN_004177f0,004177f0,"undefined4 __cdecl FUN_004177f0(char *param_1,int *param_2,short param_3)",4879,4913,4881,4913,23601,n,matched,103,yes,yes,yes,10,0
+0x00417b22,FUN_00417b22,FUN_00417b22,00417b22,"uint __cdecl FUN_00417b22(char *param_1,byte *param_2,undefined4 *param_3,short param_4)",4917,4945,4919,4945,23720,n,matched,89,yes,yes,yes,9,0
+0x00417ddf,FUN_00417ddf,FUN_00417ddf,00417ddf,"undefined4 __cdecl
+FUN_00417ddf(char *param_1,int param_2,undefined4 *param_3,uint param_4,undefined4 *param_5,
+            short param_6)",4951,5008,4955,5008,23824,n,matched,228,yes,yes,yes,15,0
+0x00418501,FUN_00418501,FUN_00418501,00418501,"undefined4 __cdecl FUN_00418501(byte *param_1,ushort param_2)",5014,5030,5016,5030,24073,n,matched,170,yes,yes,yes,4,0
+0x004189b0,FUN_004189b0,FUN_004189b0,004189b0,int __cdecl FUN_004189b0(int *param_1),5036,5053,5038,5053,24253,n,matched,1,yes,yes,yes,1,0
+0x004189f3,FUN_004189f3,FUN_004189f3,004189f3,bool FUN_004189f3(void),5057,5067,5059,5067,24261,n,matched,1,yes,yes,yes,1,0
+0x00418a1c,FUN_00418a1c,FUN_00418a1c,00418a1c,HANDLE FUN_00418a1c(void),5071,5080,5073,5080,24269,n,matched,1,yes,yes,yes,2,0
+0x00418a68,FUN_00418a68,FUN_00418a68,00418a68,bool FUN_00418a68(void),5084,5105,5086,5105,24278,n,matched,1,yes,yes,yes,3,0
+0x00418adc,FUN_00418adc,FUN_00418adc,00418adc,undefined4 FUN_00418adc(void),5109,5126,5111,5126,24288,n,matched,1,yes,yes,yes,0,0
+0x00418b48,FUN_00418b48,FUN_00418b48,00418b48,"undefined8 __fastcall FUN_00418b48(undefined4 param_1,undefined4 param_2)",5133,5137,5135,5137,24294,n,matched,1,yes,yes,yes,1,2
+0x00418b65,FUN_00418b65,FUN_00418b65,00418b65,"undefined4 __fastcall
+FUN_00418b65(undefined4 param_1,undefined4 param_2,uint *param_3,uint *param_4)",5141,5162,5144,5162,24304,n,matched,1,yes,yes,yes,6,2
+0x00418be2,FUN_00418be2,FUN_00418be2,00418be2,"int __cdecl FUN_00418be2(uint *param_1,int *param_2)",5166,5185,5168,5185,24319,n,matched,1,yes,yes,yes,5,0
+0x00418c3a,FUN_00418c3a,FUN_00418c3a,00418c3a,"undefined4 __cdecl FUN_00418c3a(undefined4 param_1,undefined4 *param_2,uint param_3,uint *param_4)",5189,5201,5191,5201,24331,n,matched,1,yes,yes,yes,5,0
+0x00418c8f,FUN_00418c8f,FUN_00418c8f,00418c8f,"undefined4 __cdecl FUN_00418c8f(undefined4 *param_1,uint param_2,int *param_3)",5205,5228,5207,5228,24343,n,matched,1,yes,yes,yes,4,0
+0x00418d10,FUN_00418d10,FUN_00418d10,00418d10,"void __cdecl FUN_00418d10(undefined4 *param_1,undefined4 *param_2)",5232,5237,5234,5237,24354,n,matched,16,no,yes,yes,2,0
+0x00418d89,FUN_00418d89,FUN_00418d89,00418d89,int __cdecl FUN_00418d89(int *param_1),5241,5246,5243,5246,24377,n,matched,73,yes,yes,yes,1,0
+0x00418f70,,_strncpy,00418f70,,,,,,24457,y,xml-only,1,yes,yes,yes,3,0
+0x00419070,FUN_00419070,FUN_00419070,00419070,void __cdecl FUN_00419070(undefined *param_1),5362,5382,5364,5382,24471,n,matched,1,no,yes,yes,2,0
+0x004190e0,FUN_004190e0,FUN_004190e0,004190e0,void __cdecl FUN_004190e0(uint param_1),5386,5391,5388,5391,24479,n,matched,1,no,yes,yes,1,0
+0x00419100,FUN_00419100,FUN_00419100,00419100,"int * __cdecl FUN_00419100(uint param_1,int param_2)",5395,5422,5397,5422,24486,n,matched,1,yes,yes,yes,2,0
+0x00419150,FUN_00419150,FUN_00419150,00419150,int * __cdecl FUN_00419150(int param_1),5426,5443,5428,5443,24495,n,matched,1,yes,yes,yes,1,0
+0x004191b0,FUN_004191b0,FUN_004191b0,004191b0,int __cdecl FUN_004191b0(byte *param_1),5447,5491,5449,5491,24503,n,matched,1,yes,yes,yes,1,0
+0x00419260,FUN_00419260,FUN_00419260,00419260,uint __cdecl FUN_00419260(uint param_1),5495,5520,5497,5520,24511,n,matched,1,yes,yes,yes,1,0
+0x004192f0,FUN_004192f0,FUN_004192f0,004192f0,uint __cdecl FUN_004192f0(uint param_1),5524,5572,5526,5572,24519,n,matched,1,yes,yes,yes,2,0
+0x004193f0,FUN_004193f0,FUN_004193f0,004193f0,"int __cdecl FUN_004193f0(undefined1 *param_1,char *param_2,uint param_3)",5576,5597,5578,5597,24528,n,matched,1,yes,yes,yes,7,0
+0x00419650,FUN_00419650,FUN_00419650,00419650,void __cdecl FUN_00419650(int *param_1),5603,5649,5605,5649,24542,n,matched,1,no,yes,yes,11,0
+0x00419780,,_strrchr,00419780,,,,,,24559,y,xml-only,1,yes,yes,yes,2,0
+0x004197c0,,_strchr,004197c0,,,,,,24572,y,xml-only,2,yes,yes,yes,2,0
+0x00419b20,FUN_00419b20,FUN_00419b20,00419b20,void FUN_00419b20(void),5768,5777,5770,5777,24586,n,matched,1,no,yes,yes,0,0
+0x00419b50,FUN_00419b50,FUN_00419b50,00419b50,void __cdecl FUN_00419b50(UINT param_1),5781,5786,5783,5786,24591,n,matched,1,no,yes,yes,1,0
+0x00419b70,,__exit,00419b70,,,,,,24598,y,xml-only,1,yes,yes,yes,1,0
+0x00419b90,FUN_00419b90,FUN_00419b90,00419b90,"void __cdecl FUN_00419b90(UINT param_1,int param_2,int param_3)",5806,5844,5808,5844,24610,n,matched,1,no,yes,yes,3,0
+0x00419c50,FUN_00419c50,FUN_00419c50,00419c50,void FUN_00419c50(void),5848,5853,5850,5853,24619,n,matched,1,no,yes,yes,0,0
+0x00419c60,FUN_00419c60,FUN_00419c60,00419c60,void FUN_00419c60(void),5857,5862,5859,5862,24624,n,matched,1,no,yes,yes,0,0
+0x00419c70,FUN_00419c70,FUN_00419c70,00419c70,"void __cdecl FUN_00419c70(undefined4 *param_1,undefined4 *param_2)",5866,5875,5868,5875,24629,n,matched,1,no,yes,yes,2,0
+0x00419c90,,_strncmp,00419c90,,,,,,24637,y,xml-only,1,yes,yes,yes,3,0
+0x00419cd0,FUN_00419cd0,FUN_00419cd0,00419cd0,void __cdecl FUN_00419cd0(undefined1 param_1),5934,5947,5936,5947,24651,n,matched,1,no,yes,yes,4,0
+0x00419f70,FUN_00419f70,FUN_00419f70,00419f70,undefined1 * __cdecl FUN_00419f70(int *param_1),5951,6000,5953,6000,24661,n,matched,1,yes,yes,yes,1,0
+0x0041a060,FUN_0041a060,FUN_0041a060,0041a060,"char * __cdecl FUN_0041a060(char *param_1,int param_2)",6004,6010,6006,6010,24669,n,matched,1,yes,yes,yes,2,0
+0x0041a0a0,FUN_0041a0a0,FUN_0041a0a0,0041a0a0,tm * __cdecl FUN_0041a0a0(int *param_1),6014,6091,6016,6091,24678,n,matched,1,yes,yes,yes,1,0
+0x0041a2f0,FUN_0041a2f0,FUN_0041a2f0,0041a2f0,"uint __cdecl FUN_0041a2f0(int param_1,uint param_2)",6095,6121,6097,6121,24686,n,matched,1,yes,yes,yes,3,0
+0x0041a490,FUN_0041a490,FUN_0041a490,0041a490,"void __cdecl FUN_0041a490(byte *param_1,byte *param_2,byte *param_3,byte *param_4,byte *param_5)",6125,6226,6127,6226,24696,n,matched,1,no,yes,yes,6,0
+0x0041a610,FUN_0041a610,FUN_0041a610,0041a610,int __cdecl FUN_0041a610(short *param_1),6230,6242,6232,6242,24708,n,matched,1,yes,yes,yes,1,0
+0x0041a630,FUN_0041a630,FUN_0041a630,0041a630,"void __cdecl FUN_0041a630(byte *param_1,byte *param_2,byte *param_3,byte *param_4,byte *param_5)",6246,6307,6248,6307,24716,n,matched,1,no,yes,yes,5,0
+0x0041a6d0,FUN_0041a6d0,FUN_0041a6d0,0041a6d0,undefined4 __cdecl FUN_0041a6d0(uint param_1),6311,6329,6313,6329,24727,n,matched,1,yes,yes,yes,1,0
+0x0041a740,FUN_0041a740,FUN_0041a740,0041a740,undefined4 __cdecl FUN_0041a740(uint param_1),6333,6366,6335,6366,24735,n,matched,1,yes,yes,yes,1,0
+0x0041a7d0,FUN_0041a7d0,FUN_0041a7d0,0041a7d0,"void __cdecl FUN_0041a7d0(LPCSTR param_1,uint param_2,undefined4 param_3)",6370,6375,6372,6375,24743,n,matched,1,no,yes,yes,3,0
+0x0041a7f0,FUN_0041a7f0,FUN_0041a7f0,0041a7f0,"uint __cdecl FUN_0041a7f0(LPCSTR param_1,uint param_2,uint param_3,undefined4 param_4)",6379,6550,6381,6550,24752,n,matched,1,yes,yes,yes,9,0
+0x0041ab90,,entry,0041ab90,,,,,,24768,n,xml-only,2,no,yes,yes,8,0
+0x0041ad40,,__amsg_exit,0041ad40,,,,,,24783,y,xml-only,1,yes,yes,yes,1,0
+0x0041ad70,,_strlen,0041ad70,,,,,,24795,y,xml-only,1,yes,yes,yes,1,0
+0x0041adf0,,_strstr,0041adf0,,,,,,24807,y,xml-only,1,yes,yes,yes,2,0
+0x0041ae70,FUN_0041ae70,FUN_0041ae70,0041ae70,"undefined4 * __cdecl FUN_0041ae70(undefined4 *param_1,undefined4 *param_2,uint param_3)",6818,7119,6820,7119,24820,n,matched,21,yes,yes,yes,3,0
+0x0041b1b0,,_memset,0041b1b0,,,,,,24850,y,xml-only,1,yes,yes,yes,3,0
+0x0041b208,,__global_unwind2,0041b208,,,,,,24864,y,xml-only,1,no,yes,yes,1,0
+0x0041b24a,,__local_unwind2,0041b24a,,,,,,24875,y,xml-only,1,no,yes,yes,3,0
+0x0041b2de,FUN_0041b2de,FUN_0041b2de,0041b2de,void FUN_0041b2de(void),7227,7237,7229,7237,24888,n,matched,1,no,yes,yes,0,0
+0x0041b3bd,FUN_0041b3bd,FUN_0041b3bd,0041b3bd,void FUN_0041b3bd(int param_1),7241,7246,7243,7246,24893,n,matched,1,no,yes,yes,1,0
+0x0041b3e0,FUN_0041b3e0,FUN_0041b3e0,0041b3e0,undefined4 FUN_0041b3e0(void),7250,7265,7252,7265,24900,n,matched,1,yes,yes,yes,0,0
+0x0041b420,FUN_0041b420,FUN_0041b420,0041b420,void FUN_0041b420(void),7269,7277,7271,7277,24906,n,matched,1,no,yes,yes,0,0
+0x0041b450,FUN_0041b450,FUN_0041b450,0041b450,void __cdecl FUN_0041b450(int param_1),7281,7303,7283,7303,24911,n,matched,1,no,yes,yes,1,0
+0x0041b4d0,FUN_0041b4d0,FUN_0041b4d0,0041b4d0,void __cdecl FUN_0041b4d0(int param_1),7307,7312,7309,7312,24918,n,matched,1,no,yes,yes,1,0
+0x0041b4f0,FUN_0041b4f0,FUN_0041b4f0,0041b4f0,void __cdecl FUN_0041b4f0(uint param_1),7316,7325,7318,7325,24925,n,matched,1,no,yes,yes,1,0
+0x0041b530,FUN_0041b530,FUN_0041b530,0041b530,"void __cdecl FUN_0041b530(int param_1,int param_2)",7329,7338,7331,7338,24932,n,matched,1,no,yes,yes,2,0
+0x0041b560,FUN_0041b560,FUN_0041b560,0041b560,void __cdecl FUN_0041b560(uint param_1),7342,7351,7344,7351,24940,n,matched,1,no,yes,yes,1,0
+0x0041b5a0,FUN_0041b5a0,FUN_0041b5a0,0041b5a0,"void __cdecl FUN_0041b5a0(int param_1,int param_2)",7355,7364,7357,7364,24947,n,matched,1,no,yes,yes,2,0
+0x0041b5d0,FUN_0041b5d0,FUN_0041b5d0,0041b5d0,undefined ** FUN_0041b5d0(void),7368,7440,7370,7440,24955,n,matched,1,yes,yes,yes,0,0
+0x0041b740,FUN_0041b740,FUN_0041b740,0041b740,void __cdecl FUN_0041b740(undefined **param_1),7444,7459,7446,7459,24961,n,matched,1,no,yes,yes,1,0
+0x0041b7a0,FUN_0041b7a0,FUN_0041b7a0,0041b7a0,void __cdecl FUN_0041b7a0(int param_1),7463,7515,7465,7515,24968,n,matched,1,no,yes,yes,1,0
+0x0041b870,FUN_0041b870,FUN_0041b870,0041b870,"int __cdecl FUN_0041b870(undefined *param_1,undefined4 *param_2,uint *param_3)",7519,7542,7521,7542,24975,n,matched,1,yes,yes,yes,3,0
+0x0041b8d0,FUN_0041b8d0,FUN_0041b8d0,0041b8d0,"void __cdecl FUN_0041b8d0(int param_1,int param_2,byte *param_3)",7546,7561,7548,7561,24985,n,matched,1,no,yes,yes,3,0
+0x0041b930,FUN_0041b930,FUN_0041b930,0041b930,int * __cdecl FUN_0041b930(uint param_1),7565,7677,7567,7677,24994,n,matched,1,yes,yes,yes,2,0
+0x0041bb70,FUN_0041bb70,FUN_0041bb70,0041bb70,"int __cdecl FUN_0041bb70(int *param_1,uint param_2,uint param_3)",7681,7786,7683,7786,25003,n,matched,1,yes,yes,yes,3,0
+0x0041bcf0,FUN_0041bcf0,FUN_0041bcf0,0041bcf0,"undefined4 __cdecl FUN_0041bcf0(int param_1,int *param_2,byte *param_3,uint param_4)",7790,7838,7792,7838,25013,n,matched,1,yes,yes,yes,4,0
+0x0041bdc0,FUN_0041bdc0,FUN_0041bdc0,0041bdc0,undefined4 __cdecl FUN_0041bdc0(undefined4 param_1),7842,7854,7844,7854,25024,n,matched,1,yes,yes,yes,1,0
+0x0041be20,FUN_0041be20,FUN_0041be20,0041be20,"int __cdecl
+FUN_0041be20(LCID param_1,DWORD param_2,char *param_3,LPWSTR param_4,LPWSTR param_5,int param_6,
+            UINT param_7)",7858,7941,7862,7941,25032,n,matched,1,yes,yes,yes,7,0
+0x0041c040,FUN_0041c040,FUN_0041c040,0041c040,"int __cdecl FUN_0041c040(char *param_1,int param_2)",7945,7959,7947,7959,25046,n,matched,1,yes,yes,yes,2,0
+0x0041c070,FUN_0041c070,FUN_0041c070,0041c070,"uint __cdecl FUN_0041c070(uint param_1,int *param_2)",7963,8032,7965,8032,25055,n,matched,1,yes,yes,yes,2,0
+0x0041c1a0,FUN_0041c1a0,FUN_0041c1a0,0041c1a0,"int __cdecl FUN_0041c1a0(int *param_1,char *param_2,uint *param_3)",8036,8465,8038,8465,25064,n,matched,1,yes,yes,yes,24,0
+0x0041cb30,FUN_0041cb30,FUN_0041cb30,0041cb30,"void __cdecl FUN_0041cb30(uint param_1,int *param_2,int *param_3)",8469,8491,8471,8491,25095,n,matched,1,no,yes,yes,3,0
+0x0041cb80,FUN_0041cb80,FUN_0041cb80,0041cb80,"void __cdecl FUN_0041cb80(uint param_1,int param_2,int *param_3,int *param_4)",8495,8506,8497,8506,25104,n,matched,1,no,yes,yes,4,0
+0x0041cbc0,FUN_0041cbc0,FUN_0041cbc0,0041cbc0,"void __cdecl FUN_0041cbc0(char *param_1,int param_2,int *param_3,int *param_4)",8510,8527,8512,8527,25114,n,matched,1,no,yes,yes,4,0
+0x0041cc00,FUN_0041cc00,FUN_0041cc00,0041cc00,undefined4 __cdecl FUN_0041cc00(int *param_1),8531,8539,8533,8539,25124,n,matched,1,yes,yes,yes,1,0
+0x0041cc20,FUN_0041cc20,FUN_0041cc20,0041cc20,undefined8 __cdecl FUN_0041cc20(int *param_1),8543,8551,8545,8551,25132,n,matched,1,yes,yes,yes,1,0
+0x0041cc40,FUN_0041cc40,FUN_0041cc40,0041cc40,undefined4 __cdecl FUN_0041cc40(undefined4 *param_1),8555,8565,8557,8565,25140,n,matched,1,yes,yes,yes,1,0
+0x0041cd20,FUN_0041cd20,FUN_0041cd20,0041cd20,"int __cdecl
+FUN_0041cd20(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7)",8569,8607,8572,8607,25148,n,matched,1,yes,yes,yes,12,0
+0x0041ce10,FUN_0041ce10,FUN_0041ce10,0041ce10,"int __cdecl FUN_0041ce10(uint param_1,char *param_2,uint param_3)",8611,8629,8613,8629,25167,n,matched,1,yes,yes,yes,3,0
+0x0041ce90,FUN_0041ce90,FUN_0041ce90,0041ce90,"int __cdecl FUN_0041ce90(uint param_1,char *param_2,uint param_3)",8633,8723,8635,8723,25177,n,matched,1,yes,yes,yes,11,0
+0x0041d2c0,FUN_0041d2c0,FUN_0041d2c0,0041d2c0,void __cdecl FUN_0041d2c0(undefined *param_1),8727,8760,8729,8760,25195,n,matched,1,no,yes,yes,1,0
+0x0041d340,FUN_0041d340,FUN_0041d340,0041d340,DWORD * FUN_0041d340(void),8764,8771,8766,8771,25202,n,matched,1,yes,yes,yes,0,0
+0x0041d350,FUN_0041d350,FUN_0041d350,0041d350,DWORD * FUN_0041d350(void),8775,8782,8777,8782,25208,n,matched,1,yes,yes,yes,0,0
+0x0041d360,FUN_0041d360,FUN_0041d360,0041d360,"DWORD __cdecl FUN_0041d360(uint param_1,LONG param_2,DWORD param_3)",8786,8804,8788,8804,25214,n,matched,1,yes,yes,yes,3,0
+0x0041d3e0,FUN_0041d3e0,FUN_0041d3e0,0041d3e0,"DWORD __cdecl FUN_0041d3e0(uint param_1,LONG param_2,DWORD param_3)",8808,8836,8810,8836,25224,n,matched,1,yes,yes,yes,3,0
+0x0041d7d0,FUN_0041d7d0,FUN_0041d7d0,0041d7d0,undefined4 FUN_0041d7d0(void),8840,8863,8842,8863,25234,n,matched,1,yes,yes,yes,0,0
+0x0041d830,FUN_0041d830,FUN_0041d830,0041d830,void __cdecl FUN_0041d830(int param_1),8867,8873,8869,8873,25240,n,matched,1,no,yes,yes,1,0
+0x0041d850,FUN_0041d850,FUN_0041d850,0041d850,DWORD * FUN_0041d850(void),8877,8904,8879,8904,25247,n,matched,1,yes,yes,yes,0,0
+0x0041d8d0,FUN_0041d8d0,FUN_0041d8d0,0041d8d0,void FUN_0041d8d0(void),8908,8920,8910,8920,25253,n,matched,1,no,yes,yes,0,0
+0x0041d910,FUN_0041d910,FUN_0041d910,0041d910,void FUN_0041d910(void),8924,9076,8926,9076,25258,n,matched,1,no,yes,yes,1,0
+0x0041dbf0,,__isindst,0041dbf0,,,,,,25265,y,xml-only,1,yes,yes,yes,1,0
+0x0041dc20,FUN_0041dc20,FUN_0041dc20,0041dc20,bool __cdecl FUN_0041dc20(int *param_1),9099,9193,9101,9193,25277,n,matched,1,yes,yes,yes,1,0
+0x0041de90,FUN_0041de90,FUN_0041de90,0041de90,"void __cdecl
+FUN_0041de90(int param_1,int param_2,uint param_3,int param_4,int param_5,int param_6,int param_7,
+            int param_8,int param_9,int param_10,int param_11)",9197,9259,9201,9259,25285,n,matched,1,no,yes,yes,11,0
+0x0041e030,FUN_0041e030,FUN_0041e030,0041e030,int * __cdecl FUN_0041e030(int *param_1),9263,9334,9265,9334,25302,n,matched,1,yes,yes,yes,1,0
+0x0041e370,FUN_0041e370,FUN_0041e370,0041e370,undefined4 * FUN_0041e370(void),9338,9385,9340,9385,25310,n,matched,1,yes,yes,yes,0,0
+0x0041e450,FUN_0041e450,FUN_0041e450,0041e450,"BOOL __thiscall
+FUN_0041e450(void *this,DWORD param_1,LPCWSTR param_2,int param_3,LPWORD param_4,UINT param_5,
+            LCID param_6)",9389,9457,9393,9457,25316,n,matched,1,yes,yes,yes,7,1
+0x0041e5e0,FUN_0041e5e0,FUN_0041e5e0,0041e5e0,"BOOL __cdecl
+FUN_0041e5e0(DWORD param_1,LPCSTR param_2,int param_3,LPWORD param_4,UINT param_5,LCID param_6)",9461,9512,9464,9512,25331,n,matched,1,yes,yes,yes,7,0
+0x0041e710,FUN_0041e710,FUN_0041e710,0041e710,undefined4 __cdecl FUN_0041e710(int param_1),9518,9635,9520,9635,25345,n,matched,1,yes,yes,yes,5,0
+0x0041e930,FUN_0041e930,FUN_0041e930,0041e930,int __cdecl FUN_0041e930(int param_1),9639,9665,9641,9665,25357,n,matched,1,yes,yes,yes,1,0
+0x0041e980,FUN_0041e980,FUN_0041e980,0041e980,undefined4 __cdecl FUN_0041e980(undefined4 param_1),9669,9684,9671,9684,25365,n,matched,1,yes,yes,yes,1,0
+0x0041e9e0,FUN_0041e9e0,FUN_0041e9e0,0041e9e0,void FUN_0041e9e0(void),9690,9708,9692,9708,25373,n,matched,1,no,yes,yes,0,0
+0x0041ea10,FUN_0041ea10,FUN_0041ea10,0041ea10,void FUN_0041ea10(void),9712,9717,9714,9717,25378,n,matched,1,no,yes,yes,0,0
+0x0041ea20,FUN_0041ea20,FUN_0041ea20,0041ea20,"byte * __cdecl FUN_0041ea20(byte *param_1,byte *param_2,size_t param_3)",9721,9787,9723,9787,25383,n,matched,1,yes,yes,yes,3,0
+0x0041ead0,FUN_0041ead0,FUN_0041ead0,0041ead0,"byte * __cdecl FUN_0041ead0(byte *param_1,byte *param_2)",9791,9813,9793,9813,25393,n,matched,1,yes,yes,yes,2,0
+0x0041eb60,FUN_0041eb60,FUN_0041eb60,0041eb60,uint FUN_0041eb60(void),9817,9881,9819,9881,25402,n,matched,1,yes,yes,yes,2,0
+0x0041ecd0,FUN_0041ecd0,FUN_0041ecd0,0041ecd0,"undefined4 __cdecl FUN_0041ecd0(uint param_1,HANDLE param_2)",9885,9920,9887,9920,25411,n,matched,1,yes,yes,yes,2,0
+0x0041ed80,FUN_0041ed80,FUN_0041ed80,0041ed80,undefined4 __cdecl FUN_0041ed80(uint param_1),9924,9959,9926,9959,25420,n,matched,1,yes,yes,yes,1,0
+0x0041ee20,FUN_0041ee20,FUN_0041ee20,0041ee20,undefined4 __cdecl FUN_0041ee20(uint param_1),9963,9977,9965,9977,25428,n,matched,1,yes,yes,yes,1,0
+0x0041ee70,FUN_0041ee70,FUN_0041ee70,0041ee70,void __cdecl FUN_0041ee70(uint param_1),9981,9999,9983,9999,25436,n,matched,1,no,yes,yes,1,0
+0x0041eee0,FUN_0041eee0,FUN_0041eee0,0041eee0,void __cdecl FUN_0041eee0(uint param_1),10003,10010,10005,10010,25443,n,matched,1,no,yes,yes,1,0
+0x0041ef10,FUN_0041ef10,FUN_0041ef10,0041ef10,void FUN_0041ef10(void),10014,10126,10016,10126,25450,n,matched,1,no,yes,yes,4,0
+0x0041f120,FUN_0041f120,FUN_0041f120,0041f120,int __cdecl FUN_0041f120(char param_1),10130,10201,10132,10201,25460,n,matched,1,yes,yes,yes,2,0
+0x0041f270,FUN_0041f270,FUN_0041f270,0041f270,"int __cdecl FUN_0041f270(uint param_1,char *param_2,DWORD param_3)",10205,10336,10207,10336,25469,n,matched,1,yes,yes,yes,6,0
+0x0041f6f0,FUN_0041f6f0,FUN_0041f6f0,0041f6f0,void __cdecl FUN_0041f6f0(uint param_1),10340,10345,10342,10345,25482,n,matched,1,no,yes,yes,1,0
+0x0041f710,FUN_0041f710,FUN_0041f710,0041f710,"undefined4 __cdecl FUN_0041f710(uint param_1,uint param_2,byte param_3)",10349,10366,10351,10366,25489,n,matched,1,yes,yes,yes,3,0
+0x0041f750,FUN_0041f750,FUN_0041f750,0041f750,void FUN_0041f750(void),10370,10463,10372,10463,25499,n,matched,1,no,yes,yes,1,0
+0x0041f840,FUN_0041f840,FUN_0041f840,0041f840,void FUN_0041f840(void),10469,10492,10471,10492,25506,n,matched,1,no,yes,yes,2,0
+0x0041f8e0,FUN_0041f8e0,FUN_0041f8e0,0041f8e0,"void __cdecl FUN_0041f8e0(byte *param_1,undefined4 *param_2,byte *param_3,int *param_4,int *param_5)",10496,10653,10498,10653,25514,n,matched,1,no,yes,yes,5,0
+0x0041faf0,FUN_0041faf0,FUN_0041faf0,0041faf0,LPSTR FUN_0041faf0(void),10657,10751,10659,10751,25525,n,matched,1,yes,yes,yes,0,0
+0x0041fc50,FUN_0041fc50,FUN_0041fc50,0041fc50,void FUN_0041fc50(void),10755,10766,10757,10766,25531,n,matched,1,no,yes,yes,0,0
+0x0041fc90,FUN_0041fc90,FUN_0041fc90,0041fc90,void __cdecl FUN_0041fc90(int param_1),10770,10959,10772,10959,25536,n,matched,1,no,yes,yes,4,0
+0x0041ff20,FUN_0041ff20,FUN_0041ff20,0041ff20,uint __cdecl FUN_0041ff20(char *param_1),10963,11064,10965,11064,25546,n,matched,1,yes,yes,yes,1,0
+0x004202a0,FUN_004202a0,FUN_004202a0,004202a0,void __cdecl FUN_004202a0(undefined4 *param_1),11068,11117,11070,11117,25554,n,matched,1,no,yes,yes,1,0
+0x004204e0,FUN_004204e0,FUN_004204e0,004204e0,"uint __cdecl FUN_004204e0(char *param_1,int param_2)",11121,11190,11123,11190,25561,n,matched,1,yes,yes,yes,4,0
+0x004208d0,FUN_004208d0,FUN_004208d0,004208d0,uint __cdecl FUN_004208d0(int param_1),11194,11235,11196,11235,25572,n,matched,1,yes,yes,yes,1,0
+0x00420a20,FUN_00420a20,FUN_00420a20,00420a20,void __cdecl FUN_00420a20(char *param_1),11239,11267,11241,11267,25580,n,matched,1,no,yes,yes,1,0
+0x00420a60,FUN_00420a60,FUN_00420a60,00420a60,void __cdecl FUN_00420a60(int param_1),11271,11284,11273,11284,25587,n,matched,1,no,yes,yes,1,0
+0x00420da0,,_strcspn,00420da0,,,,,,25594,y,xml-only,1,yes,yes,yes,2,0
+0x00420de0,,_strpbrk,00420de0,,,,,,25607,y,xml-only,1,yes,yes,yes,2,0
+0x00420e20,FUN_00420e20,FUN_00420e20,00420e20,void __cdecl FUN_00420e20(int *param_1),11415,11436,11417,11436,25620,n,matched,1,no,yes,yes,1,0
+0x00420e80,FUN_00420e80,FUN_00420e80,00420e80,byte __cdecl FUN_00420e80(uint param_1),11440,11447,11442,11447,25627,n,matched,1,yes,yes,yes,1,0
+0x00420eb0,FUN_00420eb0,FUN_00420eb0,00420eb0,"int __cdecl FUN_00420eb0(LPSTR param_1,WCHAR param_2)",11451,11470,11453,11470,25635,n,matched,1,yes,yes,yes,2,0
+0x00420f20,FUN_00420f20,FUN_00420f20,00420f20,"int __cdecl FUN_00420f20(LPSTR param_1,WCHAR param_2)",11474,11502,11476,11502,25644,n,matched,1,yes,yes,yes,2,0
+0x00420fa0,,__aulldiv,00420fa0,,,,,,25653,y,xml-only,1,yes,yes,yes,4,0
+0x00421010,,__aullrem,00421010,,,,,,25668,y,xml-only,1,yes,yes,yes,4,0
+0x004210a0,FUN_004210a0,FUN_004210a0,004210a0,"int __cdecl FUN_004210a0(int *param_1,int param_2)",11613,11748,11615,11748,25683,n,matched,1,yes,yes,yes,2,0
+0x00421420,FUN_00421420,FUN_00421420,00421420,"int * __cdecl FUN_00421420(int param_1,int param_2)",11752,11806,11754,11806,25692,n,matched,1,yes,yes,yes,2,0
+0x00421570,FUN_00421570,FUN_00421570,00421570,"uint __cdecl FUN_00421570(LPSTR param_1,LPCWSTR param_2,uint param_3)",11810,11829,11812,11829,25701,n,matched,1,yes,yes,yes,3,0
+0x004215f0,FUN_004215f0,FUN_004215f0,004215f0,"uint __cdecl FUN_004215f0(LPSTR param_1,LPCWSTR param_2,uint param_3)",11833,11931,11835,11931,25711,n,matched,1,yes,yes,yes,4,0
+0x004217e0,FUN_004217e0,FUN_004217e0,004217e0,"int __cdecl FUN_004217e0(short *param_1,int param_2)",11935,11954,11937,11954,25722,n,matched,1,yes,yes,yes,2,0
+0x00421820,FUN_00421820,FUN_00421820,00421820,int __cdecl FUN_00421820(byte *param_1),11958,12006,11960,12006,25731,n,matched,1,yes,yes,yes,1,0
+0x004218b0,FUN_004218b0,FUN_004218b0,004218b0,"undefined4 * __cdecl FUN_004218b0(undefined4 *param_1,undefined4 *param_2,uint param_3)",12010,12311,12012,12311,25739,n,matched,21,yes,yes,yes,3,0
+0x00421bf0,FUN_00421bf0,FUN_00421bf0,00421bf0,"int __cdecl FUN_00421bf0(uint param_1,int param_2)",12315,12336,12317,12336,25769,n,matched,1,yes,yes,yes,2,0
+0x00421c60,FUN_00421c60,FUN_00421c60,00421c60,"int __cdecl FUN_00421c60(undefined4 param_1,undefined4 param_2,undefined4 param_3)",12340,12368,12342,12368,25778,n,matched,1,yes,yes,yes,3,0
+0x00421cf0,FUN_00421cf0,FUN_00421cf0,00421cf0,"undefined4 __cdecl FUN_00421cf0(int param_1,LCID param_2,LCTYPE param_3,char *param_4)",12372,12439,12374,12439,25788,n,matched,1,yes,yes,yes,6,0
+0x00421ea0,FUN_00421ea0,FUN_00421ea0,00421ea0,"int __cdecl FUN_00421ea0(LCID param_1,LCTYPE param_2,LPWSTR param_3,int param_4,UINT param_5)",12443,12500,12445,12500,25801,n,matched,1,yes,yes,yes,5,0
+0x00421fd0,FUN_00421fd0,FUN_00421fd0,00421fd0,"int __cdecl FUN_00421fd0(LCID param_1,LCTYPE param_2,LPSTR param_3,int param_4,UINT param_5)",12504,12561,12506,12561,25813,n,matched,1,yes,yes,yes,5,0
+0x00422110,FUN_00422110,FUN_00422110,00422110,"uint __cdecl FUN_00422110(byte *param_1,byte *param_2)",12567,12640,12569,12640,25825,n,matched,1,yes,yes,yes,3,0
+0x004221e0,FUN_004221e0,FUN_004221e0,004221e0,void FUN_004221e0(void),12644,12649,12646,12649,25835,n,matched,1,no,yes,yes,0,0
+0x004221f0,FUN_004221f0,FUN_004221f0,004221f0,"int __cdecl FUN_004221f0(byte *param_1,byte *param_2,LPWSTR param_3)",12653,12666,12655,12666,25840,n,matched,1,yes,yes,yes,3,0
+0x00422230,FUN_00422230,FUN_00422230,00422230,undefined4 FUN_00422230(void),12670,12697,12672,12697,25850,n,matched,1,yes,yes,yes,0,0
+0x004222b0,FUN_004222b0,FUN_004222b0,004222b0,"int __cdecl
+FUN_004222b0(LCID param_1,DWORD param_2,byte *param_3,LPWSTR param_4,byte *param_5,int param_6,
+            UINT param_7)",12701,12814,12705,12814,25856,n,matched,1,yes,yes,yes,12,0
+0x00422580,FUN_00422580,FUN_00422580,00422580,"undefined4 __cdecl FUN_00422580(byte *param_1,int param_2)",12818,12951,12820,12951,25875,n,matched,1,yes,yes,yes,3,0
+0x00422790,FUN_00422790,FUN_00422790,00422790,"int __cdecl FUN_00422790(byte *param_1,LPWSTR param_2)",12955,12977,12957,12977,25885,n,matched,1,yes,yes,yes,2,0
+0x00422810,FUN_00422810,FUN_00422810,00422810,undefined4 * __cdecl FUN_00422810(int *param_1),12981,13017,12983,13017,25894,n,matched,1,yes,yes,yes,1,0
+0x00422880,FUN_00422880,FUN_00422880,00422880,"int * __cdecl FUN_00422880(int *param_1,uint param_2)",13021,13128,13023,13128,25902,n,matched,1,yes,yes,yes,4,0
+0x00422a30,FUN_00422a30,FUN_00422a30,00422a30,"byte * __cdecl FUN_00422a30(byte *param_1,uint param_2)",13132,13166,13134,13166,25913,n,matched,1,yes,yes,yes,2,0
+0x00422b00,FUN_00422b00,FUN_00422b00,00422b00,char * __cdecl FUN_00422b00(char *param_1),13170,13217,13172,13217,25922,n,matched,1,yes,yes,yes,1,0
+0x00422b50,,KERNEL32.DLL::RtlUnwind,00422b50,,,,,,25930,n,xml-only,1,yes,yes,yes,4,0
+0x00422b60,FUN_00422b60,FUN_00422b60,00422b60,char * __cdecl FUN_00422b60(char *param_1),13232,13328,13234,13328,25941,n,matched,1,yes,yes,yes,2,0
+0x00423000,FUN_00423000,FUN_00423000,00423000,uint FUN_00423000(void),13332,13355,13334,13355,25950,n,matched,34,yes,yes,yes,2,0
+0x00423130,FUN_00423130,FUN_00423130,00423130,"LSTATUS __cdecl FUN_00423130(HKEY param_1,undefined2 *param_2)",13359,13392,13361,13392,25992,n,matched,38,yes,yes,yes,6,0
+0x004232e0,FUN_004232e0,FUN_004232e0,004232e0,undefined2 __cdecl FUN_004232e0(byte *param_1),13396,13416,13398,13416,26042,n,matched,24,yes,yes,yes,1,0
+0x004233c0,FUN_004233c0,FUN_004233c0,004233c0,"LSTATUS __cdecl FUN_004233c0(HKEY param_1,HKEY param_2,LPBYTE param_3,LPDWORD param_4)",13420,13436,13422,13436,26073,n,matched,34,yes,yes,yes,4,0
+0x00423500,FUN_00423500,FUN_00423500,00423500,undefined4 __cdecl FUN_00423500(undefined4 *param_1),13440,13449,13442,13449,26117,n,matched,1,yes,yes,yes,4,0
+0x00423530,FUN_00423530,FUN_00423530,00423530,"uint __cdecl
+FUN_00423530(undefined4 *param_1,undefined4 param_2,uint param_3,undefined4 *param_4,uint *param_5,
+            uint *param_6,uint *param_7)",13453,13612,13457,13612,26128,n,matched,1,yes,yes,yes,25,0
+0x00423a00,FUN_00423a00,FUN_00423a00,00423a00,"uint __cdecl
+FUN_00423a00(undefined4 *param_1,uint param_2,undefined4 *param_3,uint *param_4,undefined4 *param_5)",13616,13644,13619,13644,26160,n,matched,1,yes,yes,yes,13,0
+0x00423ac0,FUN_00423ac0,FUN_00423ac0,00423ac0,"void __cdecl FUN_00423ac0(undefined4 *param_1,undefined4 *param_2)",13648,13665,13650,13665,26180,n,matched,1,no,yes,yes,5,0
+0x00423b00,FUN_00423b00,FUN_00423b00,00423b00,"uint __cdecl FUN_00423b00(int param_1,undefined4 *param_2)",13669,13687,13671,13687,26191,n,matched,1,yes,yes,yes,3,0
+0x00423b50,FUN_00423b50,FUN_00423b50,00423b50,"void __cdecl
+FUN_00423b50(undefined4 *param_1,undefined4 param_2,uint param_3,undefined4 *param_4,uint *param_5,
+            uint *param_6)",13691,13698,13695,13698,26201,n,matched,1,no,yes,yes,6,0
+0x00423b80,FUN_00423b80,FUN_00423b80,00423b80,"void __cdecl
+FUN_00423b80(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,uint *param_4,uint *param_5)",13702,13708,13705,13708,26213,n,matched,1,no,yes,yes,5,0
+0x00423bb0,FUN_00423bb0,FUN_00423bb0,00423bb0,"void __cdecl
+FUN_00423bb0(undefined4 *param_1,undefined4 *param_2,uint *param_3,uint *param_4,uint *param_5)",13712,13718,13715,13718,26224,n,matched,1,no,yes,yes,5,0
+0x00423be0,FUN_00423be0,FUN_00423be0,00423be0,"void __cdecl FUN_00423be0(undefined4 *param_1,undefined4 *param_2,uint *param_3,uint *param_4)",13722,13727,13724,13727,26235,n,matched,1,no,yes,yes,4,0
+0x00423c10,FUN_00423c10,FUN_00423c10,00423c10,"void __cdecl FUN_00423c10(undefined4 *param_1,undefined4 *param_2,uint *param_3,uint *param_4)",13731,13736,13733,13736,26245,n,matched,1,no,yes,yes,4,0
+0x00423c40,FUN_00423c40,FUN_00423c40,00423c40,"void __cdecl FUN_00423c40(undefined4 *param_1,undefined4 *param_2,uint *param_3,uint *param_4)",13740,13745,13742,13745,26255,n,matched,1,no,yes,yes,4,0
+0x00423c70,FUN_00423c70,FUN_00423c70,00423c70,"void __cdecl FUN_00423c70(undefined4 *param_1,int *param_2)",13749,13756,13751,13756,26265,n,matched,1,no,yes,yes,3,0
+0x00423c90,FUN_00423c90,FUN_00423c90,00423c90,"bool __cdecl FUN_00423c90(undefined4 *param_1,undefined4 *param_2,int *param_3)",13760,13766,13762,13766,26274,n,matched,1,yes,yes,yes,3,0
+0x00423ce0,FUN_00423ce0,FUN_00423ce0,00423ce0,"uint __cdecl
+FUN_00423ce0(undefined4 *param_1,uint param_2,uint param_3,uint param_4,undefined4 *param_5)",13770,13792,13773,13792,26284,n,matched,1,yes,yes,yes,5,0
+0x00423d40,FUN_00423d40,FUN_00423d40,00423d40,"uint __cdecl
+FUN_00423d40(undefined4 *param_1,uint param_2,uint param_3,uint param_4,uint param_5,
+            undefined4 *param_6)",13796,13812,13800,13812,26296,n,matched,1,yes,yes,yes,6,0
+0x00423da0,FUN_00423da0,FUN_00423da0,00423da0,"uint __cdecl
+FUN_00423da0(undefined4 *param_1,byte *param_2,uint param_3,uint param_4,undefined4 *param_5)",13816,13864,13819,13864,26309,n,matched,1,yes,yes,yes,8,0
+0x00423e50,FUN_00423e50,FUN_00423e50,00423e50,"bool __cdecl FUN_00423e50(undefined4 *param_1,int param_2,byte *param_3)",13868,13902,13870,13902,26324,n,matched,1,yes,yes,yes,8,0
+0x00423ee0,FUN_00423ee0,FUN_00423ee0,00423ee0,uint __cdecl FUN_00423ee0(int param_1),13906,13919,13908,13919,26339,n,matched,1,yes,yes,yes,1,0
+0x00423f00,FUN_00423f00,FUN_00423f00,00423f00,HMODULE __cdecl FUN_00423f00(char *param_1),13923,13938,13925,13938,26347,n,matched,10,yes,yes,yes,3,0
+0x00423f8a,FUN_00423f8a,FUN_00423f8a,00423f8a,HMODULE __cdecl FUN_00423f8a(char *param_1),13942,13957,13944,13957,26366,n,matched,10,yes,yes,yes,3,0
+0x00424014,FUN_00424014,FUN_00424014,00424014,"FARPROC __cdecl FUN_00424014(HMODULE param_1,char *param_2)",13961,13976,13963,13976,26385,n,matched,14,yes,yes,yes,4,0
+0x004240b6,FUN_004240b6,FUN_004240b6,004240b6,"FARPROC __cdecl FUN_004240b6(char *param_1,char *param_2)",13980,13995,13982,13995,26409,n,matched,12,yes,yes,yes,4,0
+0x00424149,FUN_00424149,FUN_00424149,00424149,bool FUN_00424149(void),13999,14039,14001,14039,26431,n,matched,1,yes,yes,yes,2,0
+0x004242cc,FUN_004242cc,FUN_004242cc,004242cc,bool __cdecl FUN_004242cc(int *param_1),14043,14061,14045,14061,26440,n,matched,1,yes,yes,yes,2,0
+0x0042434e,FUN_0042434e,FUN_0042434e,0042434e,bool FUN_0042434e(void),14065,14072,14067,14072,26449,n,matched,1,yes,yes,yes,1,0
+0x00424370,FUN_00424370,FUN_00424370,00424370,"undefined1 * __cdecl FUN_00424370(undefined1 *param_1,undefined1 *param_2)",14076,14091,14078,14091,26457,n,matched,1,yes,yes,yes,3,0
+0x004243d0,FUN_004243d0,FUN_004243d0,004243d0,undefined1 * __cdecl FUN_004243d0(char *param_1),14095,14107,14097,14107,26467,n,matched,1,yes,yes,yes,2,0
+0x0042440c,FUN_0042440c,FUN_0042440c,0042440c,"uint __cdecl FUN_0042440c(char *param_1,byte *param_2)",14111,14126,14113,14126,26476,n,matched,1,yes,yes,yes,4,0
+0x00424456,FUN_00424456,FUN_00424456,00424456,"undefined1 * __cdecl FUN_00424456(undefined1 *param_1,undefined1 *param_2)",14130,14145,14132,14145,26487,n,matched,1,yes,yes,yes,3,0
+0x004244b6,FUN_004244b6,FUN_004244b6,004244b6,undefined1 * __cdecl FUN_004244b6(char *param_1),14149,14161,14151,14161,26497,n,matched,1,yes,yes,yes,2,0
+0x004244f2,FUN_004244f2,FUN_004244f2,004244f2,"char * __cdecl FUN_004244f2(char *param_1,char *param_2)",14165,14180,14167,14180,26506,n,matched,1,yes,yes,yes,4,0
+0x0042453c,FUN_0042453c,FUN_0042453c,0042453c,"uint __cdecl FUN_0042453c(byte *param_1,char *param_2)",14184,14213,14186,14213,26517,n,matched,1,yes,yes,yes,6,0
+0x00424610,FUN_00424610,FUN_00424610,00424610,"void __cdecl
+FUN_00424610(char param_1,undefined4 param_2,undefined4 param_3,int param_4,int param_5,uint param_6
+            )",14217,14249,14221,14249,26530,n,matched,41,no,yes,yes,11,0
+0x004247bd,FUN_004247bd,FUN_004247bd,004247bd,"void __cdecl
+FUN_004247bd(undefined4 param_1,undefined4 param_2,undefined4 param_3,byte *param_4,byte *param_5,
+            undefined2 param_6)",14253,14287,14257,14287,26587,n,matched,156,no,yes,yes,16,0
+0x00424c56,FUN_00424c56,FUN_00424c56,00424c56,"void __cdecl
+FUN_00424c56(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+            undefined4 *param_5,uint param_6,undefined4 param_7,undefined4 *param_8,uint param_9,
+            uint param_10)",14291,14361,14296,14361,26764,n,matched,178,no,yes,yes,27,0
+0x00425326,FUN_00425326,FUN_00425326,00425326,"void __cdecl
+FUN_00425326(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,int param_5
+            ,uint param_6,undefined4 param_7,uint param_8)",14365,14392,14369,14392,26974,n,matched,397,no,yes,yes,18,0
+0x00425e1d,FUN_00425e1d,FUN_00425e1d,00425e1d,uint FUN_00425e1d(void),14396,14424,14398,14424,27394,n,matched,171,yes,yes,yes,1,0
+0x0042635d,FUN_0042635d,FUN_0042635d,0042635d,"void __cdecl FUN_0042635d(uint *param_1,int *param_2)",14428,14451,14430,14451,27572,n,matched,25,no,yes,yes,6,0
+0x004264a8,FUN_004264a8,FUN_004264a8,004264a8,uint FUN_004264a8(void),14455,14495,14457,14495,27608,n,matched,310,yes,yes,yes,2,0
+0x00426de6,FUN_00426de6,FUN_00426de6,00426de6,void __cdecl FUN_00426de6(undefined1 *param_1),14499,14516,14501,14516,27926,n,matched,97,no,yes,yes,2,0
+0x004270ad,FUN_004270ad,FUN_004270ad,004270ad,void __cdecl FUN_004270ad(undefined2 param_1),14520,14535,14522,14535,28030,n,matched,224,no,yes,yes,7,0
+0x004276d0,FUN_004276d0,FUN_004276d0,004276d0,"void __cdecl FUN_004276d0(undefined2 param_1,char *param_2)",14539,14556,14541,14556,28266,n,matched,264,no,yes,yes,8,0
+0x00427dc0,FUN_00427dc0,FUN_00427dc0,00427dc0,"undefined4 __cdecl FUN_00427dc0(int param_1,undefined4 param_2,int *param_3)",14560,14607,14562,14607,28543,n,matched,1,yes,yes,yes,9,0
+0x00427f10,FUN_00427f10,FUN_00427f10,00427f10,uint __cdecl FUN_00427f10(uint *param_1),14611,14634,14613,14634,28559,n,matched,60,yes,yes,yes,4,0
+0x0042810b,FUN_0042810b,FUN_0042810b,0042810b,undefined2 __cdecl FUN_0042810b(uint *param_1),14638,14661,14640,14661,28629,n,matched,117,yes,yes,yes,4,0
+0x00428475,FUN_00428475,FUN_00428475,00428475,uint __cdecl FUN_00428475(int *param_1),14665,14687,14667,14687,28756,n,matched,341,yes,yes,yes,4,0
+0x00428d73,FUN_00428d73,FUN_00428d73,00428d73,undefined2 __cdecl FUN_00428d73(int param_1),14691,14716,14693,14716,29107,n,matched,299,yes,yes,yes,4,0
+0x00429510,FUN_00429510,FUN_00429510,00429510,"uint __cdecl
+FUN_00429510(undefined4 param_1,undefined4 *param_2,uint param_3,undefined4 *param_4,uint param_5)",14720,14762,14723,14762,29416,n,matched,1,yes,yes,yes,7,0
+0x0042959f,FUN_0042959f,FUN_0042959f,0042959f,bool __cdecl FUN_0042959f(uint *param_1),14766,14839,14768,14839,29430,n,matched,370,yes,yes,yes,19,0
+0x0042a111,FUN_0042a111,FUN_0042a111,0042a111,undefined2 __cdecl FUN_0042a111(uint *param_1),14846,14928,14848,14928,29825,n,matched,452,yes,yes,yes,14,0
+0x0042ae87,FUN_0042ae87,FUN_0042ae87,0042ae87,bool __cdecl FUN_0042ae87(int *param_1),14932,14956,14934,14956,30297,n,matched,283,yes,yes,yes,5,0
+0x0042b5f4,FUN_0042b5f4,FUN_0042b5f4,0042b5f4,void FUN_0042b5f4(void),14960,14979,14962,14979,30591,n,matched,230,no,yes,yes,3,0
+0x0042be27,FUN_0042be27,FUN_0042be27,0042be27,undefined4 __cdecl FUN_0042be27(undefined4 *param_1),14983,14988,14985,14988,30829,n,matched,208,yes,yes,yes,1,0
+0x0042c350,FUN_0042c350,FUN_0042c350,0042c350,undefined4 FUN_0042c350(undefined4 *param_1),14992,15005,14994,15005,31044,n,matched,140,yes,yes,yes,3,0
+0x0042c6de,FUN_0042c6de,FUN_0042c6de,0042c6de,bool __cdecl FUN_0042c6de(uint *param_1),15011,15061,15013,15061,31193,n,matched,354,yes,yes,yes,11,0
+0x0042d170,FUN_0042d170,FUN_0042d170,0042d170,"undefined8 __fastcall FUN_0042d170(undefined4 param_1,undefined4 param_2)",15067,15076,15069,15076,31564,n,matched,12,yes,yes,yes,1,2
+0x0042d1ed,FUN_0042d1ed,FUN_0042d1ed,0042d1ed,"undefined8 __fastcall
+FUN_0042d1ed(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 *param_4)",15082,15143,15085,15143,31585,n,matched,53,yes,yes,yes,9,2
+0x0042d413,FUN_0042d413,FUN_0042d413,0042d413,"undefined8 __fastcall FUN_0042d413(undefined4 param_1,uint param_2,undefined4 *param_3)",15147,15210,15149,15210,31655,n,matched,368,yes,yes,yes,8,2
+0x0042dec0,FUN_0042dec0,FUN_0042dec0,0042dec0,uint __cdecl FUN_0042dec0(int *param_1),15216,15251,15218,15251,32039,n,matched,394,yes,yes,yes,3,0
+0x0042e913,FUN_0042e913,FUN_0042e913,0042e913,uint FUN_0042e913(void),15255,15267,15257,15267,32442,n,matched,1,yes,yes,yes,1,0

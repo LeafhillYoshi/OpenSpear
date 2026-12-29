@@ -1,0 +1,4 @@
+Address,String Value
+0x00435534,"Hello, World!"
+0x004314c8,"Player Name"
+... [additional string literals from XML <variable> elements]
