@@ -16,6 +16,7 @@ extern "C" std::uint32_t FUN_00417660(std::uint32_t param_1,
                                      std::uint32_t param_4);
 extern "C" std::uint32_t FUN_004174f0(std::uint32_t *param_1,
                                      std::uint32_t param_2);
+extern "C" char *FUN_0041a060(char *param_1, std::int32_t param_2);
 
 namespace {
 
@@ -121,6 +122,33 @@ constexpr PointerTestCase kTests004174f0[] = {
     {"T-10", 0xDEADBEEFu, 0xCAFEBABEu, 0xDEADBEEFu},
 };
 
+struct TwoByteOutputTestCase {
+    const char* id;
+    std::int32_t param_2;
+    unsigned char expected_byte_0;
+    unsigned char expected_byte_1;
+};
+
+// Expected results are statically derived from the Ghidra C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 6004-6010) and exported assembly
+// (GhidraExport/ROGUESPEAR.txt lines 94358-94378; 0x0041a060-0x0041a093).
+constexpr TwoByteOutputTestCase kTests0041a060[] = {
+    {"T-01", 0, 0x30u, 0x30u},
+    {"T-02", 5, 0x30u, 0x35u},
+    {"T-03", 9, 0x30u, 0x39u},
+    {"T-04", 10, 0x31u, 0x30u},
+    {"T-05", 42, 0x34u, 0x32u},
+    {"T-06", 59, 0x35u, 0x39u},
+    {"T-07", 99, 0x39u, 0x39u},
+    {"T-08", 100, 0x3Au, 0x30u},
+    {"T-09", 255, 0x49u, 0x35u},
+    {"T-10", -1, 0x30u, 0x2Fu},
+    {"T-11", -10, 0x2Fu, 0x30u},
+    {"T-12", -15, 0x2Fu, 0x2Bu},
+    {"T-13", INT32_MIN, 0x64u, 0x28u},
+    {"T-14", INT32_MAX, 0xFCu, 0x37u},
+};
+
 }  // namespace
 
 int main() {
@@ -207,9 +235,108 @@ int main() {
 
     std::printf("FUN_004174f0 summary: %zu passed, %zu failed, %zu total\n",
                 passed004174f0, failed004174f0, total004174f0);
+
+    std::size_t passed0041a060 = 0;
+    std::size_t failed0041a060 = 0;
+    const std::size_t total0041a060 =
+        (sizeof(kTests0041a060) / sizeof(kTests0041a060[0])) + 2;
+
+    std::printf("FUN_0041a060 tests:\n");
+    for (const TwoByteOutputTestCase& test : kTests0041a060) {
+        unsigned char buffer[4] = {0xA5u, 0x5Au, 0xC3u, 0xDDu};
+        char* const expected_return =
+            reinterpret_cast<char*>(&buffer[3]);
+        const char* const actual_return =
+            FUN_0041a060(reinterpret_cast<char*>(&buffer[1]), test.param_2);
+        const bool ok = buffer[0] == 0xA5u &&
+                        buffer[1] == test.expected_byte_0 &&
+                        buffer[2] == test.expected_byte_1 &&
+                        buffer[3] == 0xDDu &&
+                        actual_return == expected_return;
+        if (ok) {
+            ++passed0041a060;
+        } else {
+            ++failed0041a060;
+        }
+        std::printf(
+            "%s %s p2=%lld expected=0x%02X,0x%02X actual=0x%02X,0x%02X "
+            "guard_bytes=%s return_offset=%td\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<long long>(test.param_2),
+            static_cast<unsigned int>(test.expected_byte_0),
+            static_cast<unsigned int>(test.expected_byte_1),
+            static_cast<unsigned int>(buffer[1]),
+            static_cast<unsigned int>(buffer[2]),
+            (buffer[0] == 0xA5u && buffer[3] == 0xDDu) ? "unchanged"
+                                                        : "modified",
+            actual_return - reinterpret_cast<char*>(&buffer[1]));
+    }
+
+    unsigned char guard_buffer[5] = {0xA5u, 0x5Au, 0xC3u, 0xCCu, 0xDDu};
+    char* const guard_expected_return =
+        reinterpret_cast<char*>(&guard_buffer[3]);
+    const char* const guard_actual_return =
+        FUN_0041a060(reinterpret_cast<char*>(&guard_buffer[1]), 42);
+    const unsigned char guard_expected[5] =
+        {0xA5u, 0x34u, 0x32u, 0xCCu, 0xDDu};
+    bool guard_ok = true;
+    for (std::size_t i = 0; i < 5; ++i) {
+        guard_ok = guard_ok && guard_buffer[i] == guard_expected[i];
+    }
+    guard_ok = guard_ok && guard_actual_return == guard_expected_return;
+    if (guard_ok) {
+        ++passed0041a060;
+    } else {
+        ++failed0041a060;
+    }
+    std::printf(
+        "%s T-15 buffer=0x%02X,0x%02X,0x%02X,0x%02X,0x%02X "
+        "expected=0xA5,0x34,0x32,0xCC,0xDD return_offset=%td\n",
+        guard_ok ? "PASS" : "FAIL",
+        static_cast<unsigned int>(guard_buffer[0]),
+        static_cast<unsigned int>(guard_buffer[1]),
+        static_cast<unsigned int>(guard_buffer[2]),
+        static_cast<unsigned int>(guard_buffer[3]),
+        static_cast<unsigned int>(guard_buffer[4]),
+        guard_actual_return - reinterpret_cast<char*>(&guard_buffer[1]));
+
+    unsigned char chain_buffer[6] = {0xA5u, 0x5Au, 0x5Au,
+                                     0x5Au, 0x5Au, 0xDDu};
+    char* const first_chain_return =
+        FUN_0041a060(reinterpret_cast<char*>(&chain_buffer[1]), 7);
+    const bool first_chain_ok =
+        first_chain_return == reinterpret_cast<char*>(&chain_buffer[3]) &&
+        chain_buffer[1] == 0x30u && chain_buffer[2] == 0x37u;
+    char* const second_chain_return = FUN_0041a060(first_chain_return, 59);
+    const bool second_chain_ok =
+        second_chain_return == reinterpret_cast<char*>(&chain_buffer[5]) &&
+        chain_buffer[3] == 0x35u && chain_buffer[4] == 0x39u;
+    const bool chain_ok = first_chain_ok && second_chain_ok &&
+                          chain_buffer[0] == 0xA5u &&
+                          chain_buffer[5] == 0xDDu;
+    if (chain_ok) {
+        ++passed0041a060;
+    } else {
+        ++failed0041a060;
+    }
+    std::printf(
+        "%s T-16 bytes=0x%02X,0x%02X,0x%02X,0x%02X "
+        "expected=0x30,0x37,0x35,0x39 second_return_offset=%td\n",
+        chain_ok ? "PASS" : "FAIL",
+        static_cast<unsigned int>(chain_buffer[1]),
+        static_cast<unsigned int>(chain_buffer[2]),
+        static_cast<unsigned int>(chain_buffer[3]),
+        static_cast<unsigned int>(chain_buffer[4]),
+        second_chain_return - reinterpret_cast<char*>(&chain_buffer[1]));
+
+    std::printf("FUN_0041a060 summary: %zu passed, %zu failed, %zu total\n",
+                passed0041a060, failed0041a060, total0041a060);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
-                passed + passed00417660 + passed004174f0,
-                failed + failed00417660 + failed004174f0,
-                total + total00417660 + total004174f0);
-    return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0) ? 0 : 1;
+                passed + passed00417660 + passed004174f0 + passed0041a060,
+                failed + failed00417660 + failed004174f0 + failed0041a060,
+                total + total00417660 + total004174f0 + total0041a060);
+    return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
+            failed0041a060 == 0)
+               ? 0
+               : 1;
 }
