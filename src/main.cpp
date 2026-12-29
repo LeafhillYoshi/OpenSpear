@@ -14,6 +14,8 @@ extern "C" std::uint32_t FUN_00417660(std::uint32_t param_1,
                                      std::uint32_t param_2,
                                      std::uint32_t param_3,
                                      std::uint32_t param_4);
+extern "C" std::uint32_t FUN_004174f0(std::uint32_t *param_1,
+                                     std::uint32_t param_2);
 
 namespace {
 
@@ -96,6 +98,29 @@ constexpr PredicateTestCase kTests00417660[] = {
     {"T-16", 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 1u},
 };
 
+struct PointerTestCase {
+    const char* id;
+    std::uint32_t pointed_to;
+    std::uint32_t param_2;
+    std::uint32_t expected;
+};
+
+// Expected results are statically derived from the Ghidra C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 4708-4718) and exported assembly
+// (GhidraExport/ROGUESPEAR.txt lines 85526-85533; 0x004174f0-0x00417500).
+constexpr PointerTestCase kTests004174f0[] = {
+    {"T-01", 0x00000005u, 0x0000000Au, 0x0000000Au},
+    {"T-02", 0x0000000Au, 0x00000005u, 0x0000000Au},
+    {"T-03", 0x00000007u, 0x00000007u, 0x00000007u},
+    {"T-04", 0x00000000u, 0x00000000u, 0x00000000u},
+    {"T-05", 0x00000000u, 0xFFFFFFFFu, 0xFFFFFFFFu},
+    {"T-06", 0xFFFFFFFFu, 0x00000000u, 0xFFFFFFFFu},
+    {"T-07", 0x80000000u, 0x7FFFFFFFu, 0x80000000u},
+    {"T-08", 0x7FFFFFFFu, 0x80000000u, 0x80000000u},
+    {"T-09", 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu},
+    {"T-10", 0xDEADBEEFu, 0xCAFEBABEu, 0xDEADBEEFu},
+};
+
 }  // namespace
 
 int main() {
@@ -151,8 +176,40 @@ int main() {
 
     std::printf("FUN_00417660 summary: %zu passed, %zu failed, %zu total\n",
                 passed00417660, failed00417660, total00417660);
+
+    std::size_t passed004174f0 = 0;
+    std::size_t failed004174f0 = 0;
+    const std::size_t total004174f0 =
+        sizeof(kTests004174f0) / sizeof(kTests004174f0[0]);
+
+    std::printf("FUN_004174f0 tests:\n");
+    for (const PointerTestCase& test : kTests004174f0) {
+        std::uint32_t storage = test.pointed_to;
+        const std::uint32_t actual = FUN_004174f0(&storage, test.param_2);
+        const bool unchanged = storage == test.pointed_to;
+        const bool ok = actual == test.expected && unchanged;
+        if (ok) {
+            ++passed004174f0;
+        } else {
+            ++failed004174f0;
+        }
+        std::printf(
+            "%s %s *p=0x%08llX p2=0x%08llX expected=0x%08llX actual=0x%08llX "
+            "*p_after=0x%08llX unchanged=%s\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<unsigned long long>(test.pointed_to),
+            static_cast<unsigned long long>(test.param_2),
+            static_cast<unsigned long long>(test.expected),
+            static_cast<unsigned long long>(actual),
+            static_cast<unsigned long long>(storage),
+            unchanged ? "yes" : "no");
+    }
+
+    std::printf("FUN_004174f0 summary: %zu passed, %zu failed, %zu total\n",
+                passed004174f0, failed004174f0, total004174f0);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
-                passed + passed00417660, failed + failed00417660,
-                total + total00417660);
-    return (failed == 0 && failed00417660 == 0) ? 0 : 1;
+                passed + passed00417660 + passed004174f0,
+                failed + failed00417660 + failed004174f0,
+                total + total00417660 + total004174f0);
+    return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0) ? 0 : 1;
 }
