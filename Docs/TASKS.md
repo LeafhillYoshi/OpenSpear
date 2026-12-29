@@ -141,7 +141,7 @@ Establish searchable reference material from the available Ghidra exports.
 
 ## T-005: Establish function analysis template
 
-**Status:** NOT STARTED
+**Status:** COMPLETE
 
 **Objective:**
 
@@ -160,7 +160,7 @@ Create a standardized record for analysing and reconstructing individual functio
 
 ## T-006: Establish reconstruction workflow
 
-**Status:** NOT STARTED
+**Status:** COMPLETE
 
 **Objective:**
 
