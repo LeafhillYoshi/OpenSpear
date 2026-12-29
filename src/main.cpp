@@ -1,6 +1,6 @@
 // Project build/test-harness entry point.
 // This is not the original game's reconstructed entry point. It exercises the
-// single authorized reconstructed function for deterministic verification and
+// authorized reconstructed functions for deterministic native verification and
 // contains no reconstructed game engine logic.
 
 #include "stubs.h"
@@ -10,6 +10,10 @@
 #include <cstdio>
 
 extern "C" std::uint32_t FUN_0041e980(std::uint32_t param_1);
+extern "C" std::uint32_t FUN_00417660(std::uint32_t param_1,
+                                     std::uint32_t param_2,
+                                     std::uint32_t param_3,
+                                     std::uint32_t param_4);
 
 namespace {
 
@@ -61,6 +65,37 @@ constexpr TestCase kTests[] = {
     {"T-33 all bits set", 0xffffffffu, 0x00000000u},
 };
 
+struct PredicateTestCase {
+    const char* id;
+    std::uint32_t param_1;
+    std::uint32_t param_2;
+    std::uint32_t param_3;
+    std::uint32_t param_4;
+    std::uint32_t expected;
+};
+
+// Expected results are statically derived from the Ghidra C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 4832-4845) and exported assembly
+// (GhidraExport/ROGUESPEAR.txt lines 85811-85842; 0x00417660-0x0041769b).
+constexpr PredicateTestCase kTests00417660[] = {
+    {"T-01", 0x0000000Au, 0x00000014u, 0x0000000Fu, 0x00000005u, 1u},
+    {"T-02", 0x0000000Au, 0x00000014u, 0x00000019u, 0x0000000Fu, 1u},
+    {"T-03", 0x0000000Fu, 0x00000005u, 0x0000000Au, 0x00000014u, 1u},
+    {"T-04", 0x0000001Eu, 0x0000000Fu, 0x00000005u, 0x00000019u, 1u},
+    {"T-05", 0x00000000u, 0x0000000Au, 0x00000014u, 0x0000000Au, 1u},
+    {"T-06", 0x00000005u, 0x00000000u, 0x00000005u, 0x00000005u, 1u},
+    {"T-07", 0xFFFFFFFFu, 0x00000005u, 0x00000005u, 0x00000005u, 1u},
+    {"T-08", 0x0000000Au, 0x00000014u, 0x0000001Eu, 0x00000028u, 0u},
+    {"T-09", 0x0000001Eu, 0x00000014u, 0x00000005u, 0x0000000Au, 0u},
+    {"T-10", 0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u, 1u},
+    {"T-11", 0x00000007u, 0x00000007u, 0x00000007u, 0x00000007u, 1u},
+    {"T-12", 0x00000000u, 0x00000009u, 0x0000000Au, 0x00000014u, 0u},
+    {"T-13", 0x00000000u, 0x0000000Au, 0x0000000Au, 0x00000014u, 1u},
+    {"T-14", 0x80000000u, 0x7FFFFFFFu, 0x00000000u, 0x00000000u, 0u},
+    {"T-15", 0x00000000u, 0xFFFFFFFFu, 0x80000000u, 0x00000001u, 1u},
+    {"T-16", 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 1u},
+};
+
 }  // namespace
 
 int main() {
@@ -68,6 +103,7 @@ int main() {
     std::size_t failed = 0;
     const std::size_t total = sizeof(kTests) / sizeof(kTests[0]);
 
+    std::printf("FUN_0041e980 tests:\n");
     for (const TestCase& test : kTests) {
         const std::uint32_t actual = FUN_0041e980(test.input);
         const bool ok = actual == test.expected;
@@ -83,7 +119,40 @@ int main() {
                     static_cast<unsigned long long>(actual));
     }
 
-    std::printf("Summary: %zu passed, %zu failed, %zu total\n", passed, failed,
-                total);
-    return failed == 0 ? 0 : 1;
+    std::printf("FUN_0041e980 summary: %zu passed, %zu failed, %zu total\n",
+                passed, failed, total);
+
+    std::size_t passed00417660 = 0;
+    std::size_t failed00417660 = 0;
+    const std::size_t total00417660 =
+        sizeof(kTests00417660) / sizeof(kTests00417660[0]);
+
+    std::printf("FUN_00417660 tests:\n");
+    for (const PredicateTestCase& test : kTests00417660) {
+        const std::uint32_t actual = FUN_00417660(
+            test.param_1, test.param_2, test.param_3, test.param_4);
+        const bool ok = actual == test.expected;
+        if (ok) {
+            ++passed00417660;
+        } else {
+            ++failed00417660;
+        }
+        std::printf(
+            "%s %s p1=0x%08llX p2=0x%08llX p3=0x%08llX p4=0x%08llX "
+            "expected=0x%08llX actual=0x%08llX\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<unsigned long long>(test.param_1),
+            static_cast<unsigned long long>(test.param_2),
+            static_cast<unsigned long long>(test.param_3),
+            static_cast<unsigned long long>(test.param_4),
+            static_cast<unsigned long long>(test.expected),
+            static_cast<unsigned long long>(actual));
+    }
+
+    std::printf("FUN_00417660 summary: %zu passed, %zu failed, %zu total\n",
+                passed00417660, failed00417660, total00417660);
+    std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
+                passed + passed00417660, failed + failed00417660,
+                total + total00417660);
+    return (failed == 0 && failed00417660 == 0) ? 0 : 1;
 }
