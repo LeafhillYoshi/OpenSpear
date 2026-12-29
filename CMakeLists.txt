@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(OpenSpear LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Add future reconstructed source files individually to this list.
+set(OPENSPEAR_SOURCES
+    src/main.cpp
+    src/function_0041e980.cpp
+)
+
+add_executable(openspear ${OPENSPEAR_SOURCES})
+
+target_compile_features(openspear PRIVATE cxx_std_17)
+
+target_include_directories(openspear PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
+
+if(MSVC)
+    target_compile_options(openspear PRIVATE /W4)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(openspear PRIVATE -Wall -Wextra -Wpedantic)
+endif()
