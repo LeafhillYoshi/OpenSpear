@@ -21,6 +21,8 @@ extern "C" char *FUN_0041a060(char *param_1, std::int32_t param_2);
 extern "C" int FUN_0041c040(char *param_1, std::int32_t param_2);
 extern "C" int FUN_004174e0(int *param_1);
 extern "C" int FUN_0041a610(short *param_1);
+extern "C" unsigned char *FUN_00424370(unsigned char *param_1,
+                                       unsigned char *param_2);
 
 namespace {
 
@@ -295,6 +297,100 @@ constexpr TerminatedWordTestCase kTests0041a610[] = {
      sizeof(kTest0041a610T09) / sizeof(kTest0041a610T09[0]), 3},
     {"T-10", kTest0041a610T10,
      sizeof(kTest0041a610T10) / sizeof(kTest0041a610T10[0]), 64},
+};
+
+struct ByteTransformTestCase {
+    const char* id;
+    unsigned char initial[12];
+    std::size_t source_offset;
+    std::size_t destination_offset;
+    bool overlapping;
+    unsigned char expected[12];
+};
+
+// Expected results are statically derived from the exported loop and byte
+// operations (GhidraExport/ROGUESPEAR.c lines 14076-14091;
+// GhidraExport/ROGUESPEAR.txt lines 116732-116771; 0x00424370-0x004243cf).
+// T-12 is derived independently from the recurrence:
+//   dst[0] = 0x80
+//   dst[1] = ((0xFF - 1) & 0xFF) ^ 0x80 = 0x7E
+//   dst[2] = ((0x7F - 1) & 0xFF) ^ 0x7E = 0x00
+//   dst[3] = 0x00 from the final terminator write.
+// T-11 includes dst[3] = ((0x64 - 1) & 0xFF) ^ 0x62 = 0x01, followed by the
+// final zero at dst[4].
+constexpr ByteTransformTestCase kTests00424370[] = {
+    {"T-01 Empty",
+     {0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu,
+      0x00u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u}},
+    {"T-02 Single byte",
+     {0x41u, 0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x41u, 0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu,
+      0x41u, 0x00u, 0xC3u, 0xD7u, 0xE1u, 0xF4u}},
+    {"T-03 Two bytes",
+     {0x41u, 0x42u, 0x00u, 0xCCu, 0xCCu, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x41u, 0x42u, 0x00u, 0xCCu, 0xCCu, 0xCCu,
+      0x41u, 0x00u, 0x00u, 0xD7u, 0xE1u, 0xF4u}},
+    {"T-04 Three bytes",
+     {0x41u, 0x42u, 0x43u, 0x00u, 0xCCu, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x41u, 0x42u, 0x43u, 0x00u, 0xCCu, 0xCCu,
+      0x41u, 0x00u, 0x42u, 0x00u, 0xE1u, 0xF4u}},
+    {"T-05 High-byte values",
+     {0x01u, 0xFFu, 0x00u, 0xCCu, 0xCCu, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x01u, 0xFFu, 0x00u, 0xCCu, 0xCCu, 0xCCu,
+      0x01u, 0xFFu, 0x00u, 0xD7u, 0xE1u, 0xF4u}},
+    {"T-06 Byte boundaries",
+     {0x30u, 0x7Fu, 0x80u, 0xFFu, 0x00u, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x30u, 0x7Fu, 0x80u, 0xFFu, 0x00u, 0xCCu,
+      0x30u, 0x4Eu, 0x31u, 0xCFu, 0x00u, 0xF4u}},
+    {"T-07 Longer input",
+     {0x10u, 0x20u, 0x30u, 0x40u, 0x00u, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x10u, 0x20u, 0x30u, 0x40u, 0x00u, 0xCCu,
+      0x10u, 0x0Fu, 0x20u, 0x1Fu, 0x00u, 0xF4u}},
+    {"T-08 Exact alias",
+     {0x01u, 0x02u, 0x03u, 0x00u, 0xCCu, 0xCCu,
+      0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     0, 0, true,
+     {0x01u, 0x00u, 0x03u, 0x00u, 0xCCu, 0xCCu,
+      0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu}},
+    {"T-09 Backward overlap",
+     {0xA5u, 0x41u, 0x42u, 0x43u, 0x00u, 0xCCu,
+      0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     1, 0, true,
+     {0x41u, 0x00u, 0x42u, 0x00u, 0x00u, 0xCCu,
+      0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu}},
+    {"T-10 Destination at source+2",
+     {0x41u, 0x42u, 0x43u, 0x00u, 0xA5u, 0xCCu,
+      0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     0, 2, true,
+     {0x41u, 0x42u, 0x41u, 0x00u, 0x40u, 0x00u,
+      0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu}},
+    {"T-11 Distinct-buffer guard test",
+     {0x61u, 0x62u, 0x63u, 0x64u, 0x00u, 0xD7u,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0x3Cu},
+     0, 6, false,
+     {0x61u, 0x62u, 0x63u, 0x64u, 0x00u, 0xD7u,
+      0x61u, 0x00u, 0x62u, 0x01u, 0x00u, 0x3Cu}},
+    {"T-12 High-bit transformation",
+     {0x80u, 0xFFu, 0x7Fu, 0x00u, 0xCCu, 0xCCu,
+      0xA5u, 0x5Au, 0xC3u, 0xD7u, 0xE1u, 0xF4u},
+     0, 6, false,
+     {0x80u, 0xFFu, 0x7Fu, 0x00u, 0xCCu, 0xCCu,
+      0x80u, 0x7Eu, 0x00u, 0x00u, 0xE1u, 0xF4u}},
 };
 
 }  // namespace
@@ -645,16 +741,76 @@ int main() {
 
     std::printf("FUN_0041a610 summary: %zu passed, %zu failed, %zu total\n",
                 passed0041a610, failed0041a610, total0041a610);
+
+    std::size_t passed00424370 = 0;
+    std::size_t failed00424370 = 0;
+    const std::size_t total00424370 =
+        sizeof(kTests00424370) / sizeof(kTests00424370[0]);
+
+    std::printf("FUN_00424370 tests:\n");
+    for (const ByteTransformTestCase& test : kTests00424370) {
+        unsigned char buffer[12];
+        for (std::size_t i = 0; i < 12; ++i) {
+            buffer[i] = test.initial[i];
+        }
+        unsigned char other_storage[4] = {0xDEu, 0xADu, 0xBEu, 0xEFu};
+        const unsigned char other_saved[4] = {0xDEu, 0xADu, 0xBEu, 0xEFu};
+
+        unsigned char* const destination = &buffer[test.destination_offset];
+        unsigned char* const source = &buffer[test.source_offset];
+        unsigned char* const actual_return = FUN_00424370(destination, source);
+
+        bool bytes_match = true;
+        for (std::size_t i = 0; i < 12; ++i) {
+            bytes_match = bytes_match && buffer[i] == test.expected[i];
+        }
+        bool other_unchanged = true;
+        for (std::size_t i = 0; i < 4; ++i) {
+            other_unchanged =
+                other_unchanged && other_storage[i] == other_saved[i];
+        }
+        const bool return_exact = actual_return == destination;
+        const bool ok = bytes_match && other_unchanged && return_exact;
+        if (ok) {
+            ++passed00424370;
+        } else {
+            ++failed00424370;
+        }
+        std::printf(
+            "%s %s src_off=%zu dst_off=%zu overlapping=%s return_exact=%s "
+            "other_storage=%s buffer=",
+            ok ? "PASS" : "FAIL", test.id, test.source_offset,
+            test.destination_offset, test.overlapping ? "yes" : "no",
+            return_exact ? "yes" : "no",
+            other_unchanged ? "unchanged" : "modified");
+        for (std::size_t i = 0; i < 12; ++i) {
+            std::printf("%02X%s", static_cast<unsigned int>(buffer[i]),
+                        i + 1u < 12u ? "," : "");
+        }
+        std::printf(" expected=");
+        for (std::size_t i = 0; i < 12; ++i) {
+            std::printf("%02X%s", static_cast<unsigned int>(test.expected[i]),
+                        i + 1u < 12u ? "," : "");
+        }
+        std::printf("\n");
+    }
+
+    std::printf("FUN_00424370 summary: %zu passed, %zu failed, %zu total\n",
+                passed00424370, failed00424370, total00424370);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
                 passed + passed00417660 + passed004174f0 + passed0041a060 +
-                    passed0041c040 + passed004174e0 + passed0041a610,
+                    passed0041c040 + passed004174e0 + passed0041a610 +
+                    passed00424370,
                 failed + failed00417660 + failed004174f0 + failed0041a060 +
-                    failed0041c040 + failed004174e0 + failed0041a610,
+                    failed0041c040 + failed004174e0 + failed0041a610 +
+                    failed00424370,
                 total + total00417660 + total004174f0 + total0041a060 +
-                    total0041c040 + total004174e0 + total0041a610);
+                    total0041c040 + total004174e0 + total0041a610 +
+                    total00424370);
     return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
             failed0041a060 == 0 && failed0041c040 == 0 &&
-            failed004174e0 == 0 && failed0041a610 == 0)
+            failed004174e0 == 0 && failed0041a610 == 0 &&
+            failed00424370 == 0)
                ? 0
                : 1;
 }
