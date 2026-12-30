@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 
 extern "C" std::uint32_t FUN_0041e980(std::uint32_t param_1);
 extern "C" std::uint32_t FUN_00417660(std::uint32_t param_1,
@@ -18,6 +19,7 @@ extern "C" std::uint32_t FUN_004174f0(std::uint32_t *param_1,
                                      std::uint32_t param_2);
 extern "C" char *FUN_0041a060(char *param_1, std::int32_t param_2);
 extern "C" int FUN_0041c040(char *param_1, std::int32_t param_2);
+extern "C" int FUN_004174e0(int *param_1);
 
 namespace {
 
@@ -191,6 +193,33 @@ constexpr ScanTestCase kTests0041c040[] = {
      3, 0, 1},
     {"T-14", 5, {0xA5u, 0x61u, 0x62u, 0x00u, 0x5Au, 0xCCu, 0xCCu, 0xCCu},
      5, 1, 2},
+};
+
+struct SumTestCase {
+    const char* id;
+    std::uint32_t a;
+    std::uint32_t b;
+    std::uint32_t expected;
+};
+
+// Expected results are statically derived from the exported 32-bit ADD
+// EAX,EDX instruction (GhidraExport/ROGUESPEAR.txt lines 85510-85514;
+// 0x004174e0-0x004174eb) and the Ghidra C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 4700-4704). A is at param_1[0] and B is
+// at param_1[1].
+constexpr SumTestCase kTests004174e0[] = {
+    {"T-01", 0x00000000u, 0x00000000u, 0x00000000u},
+    {"T-02", 0x00000000u, 0x12345678u, 0x12345678u},
+    {"T-03", 0x12345678u, 0x00000000u, 0x12345678u},
+    {"T-04", 0x00000001u, 0xFFFFFFFFu, 0x00000000u},
+    {"T-05", 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFEu},
+    {"T-06", 0x7FFFFFFFu, 0x00000001u, 0x80000000u},
+    {"T-07", 0x80000000u, 0xFFFFFFFFu, 0x7FFFFFFFu},
+    {"T-08", 0xFFFFFFFFu, 0x00000001u, 0x00000000u},
+    {"T-09", 0x7FFFFFFFu, 0x7FFFFFFFu, 0xFFFFFFFEu},
+    {"T-10", 0x80000000u, 0x80000000u, 0x00000000u},
+    {"T-11", 0x80000000u, 0x7FFFFFFFu, 0xFFFFFFFFu},
+    {"T-12", 0xFFFFFF80u, 0x00000080u, 0x00000000u},
 };
 
 }  // namespace
@@ -422,15 +451,67 @@ int main() {
 
     std::printf("FUN_0041c040 summary: %zu passed, %zu failed, %zu total\n",
                 passed0041c040, failed0041c040, total0041c040);
+
+    std::size_t passed004174e0 = 0;
+    std::size_t failed004174e0 = 0;
+    const std::size_t total004174e0 =
+        sizeof(kTests004174e0) / sizeof(kTests004174e0[0]);
+
+    std::printf("FUN_004174e0 tests:\n");
+    for (const SumTestCase& test : kTests004174e0) {
+        std::uint32_t buffer[6] = {
+            0xA5A5A5A5u, 0xDEADBEEFu, test.a, test.b,
+            0xCAFEBABEu, 0x5A5A5A5Au};
+        const std::uint32_t buffer_saved[6] = {
+            0xA5A5A5A5u, 0xDEADBEEFu, test.a, test.b,
+            0xCAFEBABEu, 0x5A5A5A5Au};
+        std::uint32_t other_storage[2] = {0x11223344u, 0x55667788u};
+        const std::uint32_t other_saved[2] = {0x11223344u, 0x55667788u};
+        const int actual_result =
+            FUN_004174e0(reinterpret_cast<int*>(&buffer[2]));
+        std::uint32_t actual_bits = 0;
+        std::memcpy(&actual_bits, &actual_result, sizeof(actual_bits));
+        bool buffer_unchanged = true;
+        for (std::size_t i = 0; i < 6; ++i) {
+            buffer_unchanged =
+                buffer_unchanged && buffer[i] == buffer_saved[i];
+        }
+        bool other_unchanged = true;
+        for (std::size_t i = 0; i < 2; ++i) {
+            other_unchanged =
+                other_unchanged && other_storage[i] == other_saved[i];
+        }
+        const bool ok = actual_bits == test.expected && buffer_unchanged &&
+                        other_unchanged;
+        if (ok) {
+            ++passed004174e0;
+        } else {
+            ++failed004174e0;
+        }
+        std::printf(
+            "%s %s A=0x%08llX B=0x%08llX expected=0x%08llX "
+            "actual=0x%08llX buffer_unchanged=%s other_storage=%s\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<unsigned long long>(test.a),
+            static_cast<unsigned long long>(test.b),
+            static_cast<unsigned long long>(test.expected),
+            static_cast<unsigned long long>(actual_bits),
+            buffer_unchanged ? "yes" : "no",
+            other_unchanged ? "yes" : "no");
+    }
+
+    std::printf("FUN_004174e0 summary: %zu passed, %zu failed, %zu total\n",
+                passed004174e0, failed004174e0, total004174e0);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
                 passed + passed00417660 + passed004174f0 + passed0041a060 +
-                    passed0041c040,
+                    passed0041c040 + passed004174e0,
                 failed + failed00417660 + failed004174f0 + failed0041a060 +
-                    failed0041c040,
+                    failed0041c040 + failed004174e0,
                 total + total00417660 + total004174f0 + total0041a060 +
-                    total0041c040);
+                    total0041c040 + total004174e0);
     return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
-            failed0041a060 == 0 && failed0041c040 == 0)
+            failed0041a060 == 0 && failed0041c040 == 0 &&
+            failed004174e0 == 0)
                ? 0
                : 1;
 }
