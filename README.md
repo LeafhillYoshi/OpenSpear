@@ -10,11 +10,11 @@ The goal is to understand and reconstruct the original executable's functionalit
 |---|---:|
 | Functions identified in Ghidra export | **374** |
 | Functions with matching C decompilation entries | 354 |
-| Functions implemented | **4** |
+| Functions implemented | **5** |
 | Functions fully verified | **0** |
 | Functions currently in progress | **0** |
 
-*Progress counters are maintained manually. An implementation is not considered verified merely because it compiles or passes tests based on static analysis.*
+*Progress counters are maintained manually. An implementation is not considered verified merely because it compiles or passes tests based on static analysis. To see more information, check Analysis/ and Docs/*
 
 ## Project philosophy
 
@@ -55,17 +55,6 @@ Other tools and technologies:
 - OpenCode
 - Ollama
 - Git
-
-## Current reconstruction progress
-
-| Address | Original symbol | Status |
-|---|---|---|
-| `0x0041e980` | `FUN_0041e980` | Implemented, unverified |
-| `0x00417660` | `FUN_00417660` | Implemented, unverified |
-| `0x004174f0` | `FUN_004174f0` | Implemented, unverified |
-| `0x0041a060` | `FUN_0041a060` | Implemented, unverified |
-
-These functions currently pass their deterministic native test suites. None of them has been verified through runtime differential testing against the original executable.
 
 ## Technical notes
 
