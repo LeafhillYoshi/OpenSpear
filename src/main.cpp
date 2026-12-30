@@ -20,6 +20,7 @@ extern "C" std::uint32_t FUN_004174f0(std::uint32_t *param_1,
 extern "C" char *FUN_0041a060(char *param_1, std::int32_t param_2);
 extern "C" int FUN_0041c040(char *param_1, std::int32_t param_2);
 extern "C" int FUN_004174e0(int *param_1);
+extern "C" int FUN_0041a610(short *param_1);
 
 namespace {
 
@@ -220,6 +221,80 @@ constexpr SumTestCase kTests004174e0[] = {
     {"T-10", 0x80000000u, 0x80000000u, 0x00000000u},
     {"T-11", 0x80000000u, 0x7FFFFFFFu, 0xFFFFFFFFu},
     {"T-12", 0xFFFFFF80u, 0x00000080u, 0x00000000u},
+};
+
+struct TerminatedWordTestCase {
+    const char* id;
+    const std::uint16_t* words;
+    std::size_t word_count;
+    int expected;
+};
+
+constexpr std::uint16_t kTest0041a610T01[] = {0x0000u};
+constexpr std::uint16_t kTest0041a610T02[] = {0x0001u, 0x0000u};
+constexpr std::uint16_t kTest0041a610T03[] = {
+    0x0001u, 0x0002u, 0x0003u, 0x0000u};
+constexpr std::uint16_t kTest0041a610T04[] = {
+    0xFFFFu, 0xFFFEu, 0x8000u, 0x0000u};
+constexpr std::uint16_t kTest0041a610T05[] = {0x8000u, 0x0000u};
+constexpr std::uint16_t kTest0041a610T06[] = {
+    0x7FFFu, 0x8000u, 0xFFFFu, 0x0001u, 0x0000u};
+constexpr std::uint16_t kTest0041a610T07[] = {
+    0x0001u, 0x0002u, 0x0000u, 0x7FFFu, 0x8000u, 0xFFFFu};
+constexpr std::uint16_t kTest0041a610T08[] = {
+    0x0000u, 0x0001u, 0xFFFFu};
+constexpr std::uint16_t kTest0041a610T09[] = {
+    0x0007u, 0x1234u, 0xABCDu, 0x0000u, 0x1111u};
+constexpr std::uint16_t kTest0041a610T10[] = {
+    0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u,
+    0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu,
+    0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u,
+    0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu,
+    0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u,
+    0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu,
+    0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u,
+    0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu,
+    0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u, 0xFFFFu, 0x0001u,
+    0xFFFFu, 0x0000u};
+
+static_assert(sizeof(kTest0041a610T10) /
+                      sizeof(kTest0041a610T10[0]) ==
+                  65,
+              "T-10 must contain 64 nonzero words followed by one zero word.");
+
+constexpr std::size_t k0041a610PrefixWords = 2;
+constexpr std::size_t k0041a610BackingWords = 72;
+static_assert(k0041a610PrefixWords +
+                      sizeof(kTest0041a610T10) /
+                          sizeof(kTest0041a610T10[0]) <=
+                  k0041a610BackingWords,
+              "The shared test backing must hold every word and trailing guard.");
+
+// Expected results are statically derived from the exported 16-bit scan loop
+// and SUB/SAR/DEC return calculation (GhidraExport/ROGUESPEAR.txt lines
+// 95214-95227; 0x0041a610-0x0041a62d) and the Ghidra C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 6230-6242).
+constexpr TerminatedWordTestCase kTests0041a610[] = {
+    {"T-01", kTest0041a610T01,
+     sizeof(kTest0041a610T01) / sizeof(kTest0041a610T01[0]), 0},
+    {"T-02", kTest0041a610T02,
+     sizeof(kTest0041a610T02) / sizeof(kTest0041a610T02[0]), 1},
+    {"T-03", kTest0041a610T03,
+     sizeof(kTest0041a610T03) / sizeof(kTest0041a610T03[0]), 3},
+    {"T-04", kTest0041a610T04,
+     sizeof(kTest0041a610T04) / sizeof(kTest0041a610T04[0]), 3},
+    {"T-05", kTest0041a610T05,
+     sizeof(kTest0041a610T05) / sizeof(kTest0041a610T05[0]), 1},
+    {"T-06", kTest0041a610T06,
+     sizeof(kTest0041a610T06) / sizeof(kTest0041a610T06[0]), 4},
+    {"T-07", kTest0041a610T07,
+     sizeof(kTest0041a610T07) / sizeof(kTest0041a610T07[0]), 2},
+    {"T-08", kTest0041a610T08,
+     sizeof(kTest0041a610T08) / sizeof(kTest0041a610T08[0]), 0},
+    {"T-09", kTest0041a610T09,
+     sizeof(kTest0041a610T09) / sizeof(kTest0041a610T09[0]), 3},
+    {"T-10", kTest0041a610T10,
+     sizeof(kTest0041a610T10) / sizeof(kTest0041a610T10[0]), 64},
 };
 
 }  // namespace
@@ -502,16 +577,84 @@ int main() {
 
     std::printf("FUN_004174e0 summary: %zu passed, %zu failed, %zu total\n",
                 passed004174e0, failed004174e0, total004174e0);
+
+    std::size_t passed0041a610 = 0;
+    std::size_t failed0041a610 = 0;
+    const std::size_t total0041a610 =
+        sizeof(kTests0041a610) / sizeof(kTests0041a610[0]);
+
+    std::printf("FUN_0041a610 tests:\n");
+    for (const TerminatedWordTestCase& test : kTests0041a610) {
+        alignas(short) std::uint16_t backing[k0041a610BackingWords];
+        alignas(short) std::uint16_t saved_backing[k0041a610BackingWords];
+        for (std::size_t i = 0; i < k0041a610BackingWords; ++i) {
+            backing[i] = static_cast<std::uint16_t>(0xA500u + i);
+        }
+        for (std::size_t i = 0; i < test.word_count; ++i) {
+            backing[k0041a610PrefixWords + i] = test.words[i];
+        }
+        for (std::size_t i = 0; i < k0041a610BackingWords; ++i) {
+            saved_backing[i] = backing[i];
+        }
+
+        std::uint16_t other_storage[4] = {
+            0xDEADu, 0xBEEFu, 0xCAFEu, 0xF00Du};
+        const std::uint16_t saved_other_storage[4] = {
+            0xDEADu, 0xBEEFu, 0xCAFEu, 0xF00Du};
+
+        const int actual = FUN_0041a610(reinterpret_cast<short*>(
+            &backing[k0041a610PrefixWords]));
+
+        bool input_unchanged = true;
+        for (std::size_t i = 0; i < test.word_count; ++i) {
+            input_unchanged =
+                input_unchanged &&
+                backing[k0041a610PrefixWords + i] == test.words[i];
+        }
+        bool guards_unchanged = true;
+        for (std::size_t i = 0; i < k0041a610PrefixWords; ++i) {
+            guards_unchanged =
+                guards_unchanged && backing[i] == saved_backing[i];
+        }
+        for (std::size_t i = k0041a610PrefixWords + test.word_count;
+             i < k0041a610BackingWords; ++i) {
+            guards_unchanged =
+                guards_unchanged && backing[i] == saved_backing[i];
+        }
+        bool other_unchanged = true;
+        for (std::size_t i = 0; i < 4; ++i) {
+            other_unchanged =
+                other_unchanged && other_storage[i] == saved_other_storage[i];
+        }
+
+        const bool ok = actual == test.expected && input_unchanged &&
+                        guards_unchanged && other_unchanged;
+        if (ok) {
+            ++passed0041a610;
+        } else {
+            ++failed0041a610;
+        }
+        std::printf(
+            "%s %s words=%zu expected=%d actual=%d input_unchanged=%s "
+            "guards_unchanged=%s other_storage=%s\n",
+            ok ? "PASS" : "FAIL", test.id, test.word_count, test.expected,
+            actual, input_unchanged ? "yes" : "no",
+            guards_unchanged ? "yes" : "no",
+            other_unchanged ? "yes" : "no");
+    }
+
+    std::printf("FUN_0041a610 summary: %zu passed, %zu failed, %zu total\n",
+                passed0041a610, failed0041a610, total0041a610);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
                 passed + passed00417660 + passed004174f0 + passed0041a060 +
-                    passed0041c040 + passed004174e0,
+                    passed0041c040 + passed004174e0 + passed0041a610,
                 failed + failed00417660 + failed004174f0 + failed0041a060 +
-                    failed0041c040 + failed004174e0,
+                    failed0041c040 + failed004174e0 + failed0041a610,
                 total + total00417660 + total004174f0 + total0041a060 +
-                    total0041c040 + total004174e0);
+                    total0041c040 + total004174e0 + total0041a610);
     return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
             failed0041a060 == 0 && failed0041c040 == 0 &&
-            failed004174e0 == 0)
+            failed004174e0 == 0 && failed0041a610 == 0)
                ? 0
                : 1;
 }

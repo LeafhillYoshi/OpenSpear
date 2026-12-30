@@ -1,0 +1,1401 @@
+{
+  "schema_version": "1.0.0",
+  "function_identity": {
+    "address": "0x0041a610",
+    "xml_name": "FUN_0041a610",
+    "c_symbol": "FUN_0041a610",
+    "match_status": "matched",
+    "library_function": false,
+    "status": "OBSERVED",
+    "evidence": [
+      {
+        "source_file": "Analysis/Function_Index.csv",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "record_key": "0x0041a610 (physical CSV line 199)",
+          "field": "Function Address"
+        },
+        "excerpt": "0x0041a610,FUN_0041a610,FUN_0041a610,0041a610,int __cdecl FUN_0041a610(short *param_1),6230,6242,6232,6242,24708,n,matched,1,yes,yes,yes,1,0",
+        "note": "EV-1: canonical identity, signature, C/XML locations, match status, and one stack variable."
+      },
+      {
+        "source_file": "GhidraExport/ROGUESPEAR.xml",
+        "source_kind": "ghidra_xml",
+        "source_location": {
+          "xml_start_line": 24708,
+          "xml_end_line": 24715
+        },
+        "excerpt": "FUNCTION ENTRY_POINT=\"0041a610\" NAME=\"FUN_0041a610\" LIBRARY_FUNCTION=\"n\"; RETURN_TYPE DATATYPE=\"int\" SIZE=\"0x4\"; ADDRESS_RANGE START=\"0041a610\" END=\"0041a62d\"; TYPEINFO_CMT int __cdecl FUN_0041a610(short * param_1)",
+        "note": "EV-2: XML identity, range, signature, and return metadata."
+      },
+      {
+        "source_file": "Ghidra MCP read-only get_functions (ROGUESPEAR.EXE), prior reconnaissance",
+        "source_kind": "other",
+        "source_location": {
+          "address": "0x0041a610",
+          "description": "Existing Ghidra program, prior read-only get_functions(address=0x0041a610)"
+        },
+        "excerpt": "size 30; entry_point/body_start 0041a610; body_end 0041a62d; signature int __cdecl FUN_0041a610(short *param_1); classification leaf; caller_count 1 FUN_004215f0; xref 00421782 UNCONDITIONAL_CALL",
+        "note": "EV-10: independent Ghidra metadata agreement. No Ghidra access occurred during implementation."
+      }
+    ],
+    "notes": "Matched non-library function. No semantic function name or input meaning was invented. Source provenance status is WIP."
+  },
+  "source_provenance": {
+    "primary_source_exports": [
+      {
+        "file": "GhidraExport/ROGUESPEAR.xml",
+        "sha256": "c60cc84f84168cb8f2ec7185139a423232a37a839140add5250a87694828acde",
+        "notes": "EV-9, EV-15: SHA-256 matches Analysis/Reference_Index.md and actual sha256sum."
+      },
+      {
+        "file": "GhidraExport/ROGUESPEAR.c",
+        "sha256": "ea67a01d857e21fcb9ff45e08f91d1a597e28d3f46c726b221f24fd448049040",
+        "notes": "EV-9, EV-15: SHA-256 matches Analysis/Reference_Index.md and actual sha256sum."
+      },
+      {
+        "file": "GhidraExport/ROGUESPEAR.txt",
+        "sha256": "d065ec71a23b1dcf250c617c8931744f04366a1ad1f869c1acf8098df3163276",
+        "notes": "EV-9: SHA-256 computed and recorded; TXT is not listed as a primary dataset source in Reference_Index.md but is an original export inspected read-only."
+      }
+    ],
+    "dataset_references": [
+      {
+        "source_file": "Analysis/Function_Index.csv",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "record_key": "0x0041a610 (physical CSV line 199)",
+          "field": "Function Address"
+        },
+        "excerpt": "matched; C lines 6230-6242; body lines 6232-6242; XML source line 24708; Library Function n; one stack variable; one address range",
+        "note": "EV-1: canonical function metadata."
+      },
+      {
+        "source_file": "Analysis/Function_Address_Ranges.csv",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "record_key": "0x0041a610 range index 1 (physical CSV line 4592)",
+          "range_start": "0x0041a610",
+          "range_end": "0x0041a62d"
+        },
+        "excerpt": "0x0041a610,FUN_0041a610,n,1,0041a610,0041a62d,24710",
+        "note": "EV-3: sole canonical inclusive range."
+      },
+      {
+        "source_file": "Analysis/Function_Index_candidate.csv",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "record_key": "0x0041a610 (physical CSV line 192)",
+          "field": "Parse Status"
+        },
+        "excerpt": "int __cdecl FUN_0041a610(short *param_1); C lines 6230-6242; body 6232-6242; parse status brace-balanced",
+        "note": "EV-6: C extraction record."
+      },
+      {
+        "source_file": "Analysis/Reference_Index.md",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "description": "EV-9: export SHA-256 provenance entries lines 35-37"
+        },
+        "excerpt": "XML, C, and bytes hashes recorded; actual sha256sum values agree.",
+        "note": "Immutable export provenance."
+      }
+    ],
+    "notes": "EV-10: prior Ghidra program ROGUESPEAR.EXE, language x86:LE:32:default, architecture x86, compiler windows, little-endian, 32-bit address size, base 0x00400000. Prior reconnaissance was read-only; no database changes, saves, renames, datatype edits, commits, or additional Ghidra instances were performed. Implementation task performed no Ghidra access."
+  },
+  "entry_point": "0x0041a610",
+  "address_ranges": [
+    {
+      "range_index": 1,
+      "start": "0x0041a610",
+      "end": "0x0041a62d",
+      "xml_source_line": 24710,
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "Analysis/Function_Address_Ranges.csv",
+          "source_kind": "analysis_dataset",
+          "source_location": {
+            "record_key": "0x0041a610 range index 1 (physical CSV line 4592)",
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a62d"
+          },
+          "excerpt": "0x0041a610,FUN_0041a610,n,1,0041a610,0041a62d,24710",
+          "note": "EV-3: canonical inclusive range."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24710,
+            "description": "EV-2: ADDRESS_RANGE line 24710 and CODE_BLOCK line 5439"
+          },
+          "excerpt": "ADDRESS_RANGE START=\"0041a610\" END=\"0041a62d\"; CODE_BLOCK START=\"0041a610\" END=\"0041a62d\"",
+          "note": "XML range and code block agree."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a62d",
+            "description": "EV-5: target listing lines 95214-95227; preceding NOP padding lines 95193-95207; following NOP padding lines 95228-95229; next function line 95240"
+          },
+          "excerpt": "Twelve instructions from 0041a610 through 0041a62d RET; fifteen 0x90 bytes before at 0041a601-0041a60f and two 0x90 bytes after at 0041a62e-0041a62f; FUN_0041a630 at 0041a630.",
+          "note": "Export assembly and boundary agreement."
+        }
+      ],
+      "notes": "Single 30-byte (0x1e) range covering 12 instructions. No overlap or fragmentation. Preceding function FUN_0041a490 ends at 0x0041a600 (GhidraExport/ROGUESPEAR.txt:95192); next function FUN_0041a630 begins at 0x0041a630 (GhidraExport/ROGUESPEAR.xml:24716, GhidraExport/ROGUESPEAR.txt:95240)."
+    }
+  ],
+  "c_signature": {
+    "signature": "int __cdecl FUN_0041a610(short *param_1)",
+    "source_file": "GhidraExport/ROGUESPEAR.c",
+    "c_start_line": 6230,
+    "c_end_line": 6242,
+    "c_body_start_line": 6232,
+    "c_body_end_line": 6242,
+    "xml_source_line": 24708,
+    "parse_status": "brace-balanced",
+    "status": "OBSERVED",
+    "evidence": [
+      {
+        "source_file": "GhidraExport/ROGUESPEAR.c",
+        "source_kind": "ghidra_c",
+        "source_location": {
+          "c_start_line": 6230,
+          "c_end_line": 6242
+        },
+        "excerpt": "int __cdecl FUN_0041a610(short *param_1) { short sVar1; short *psVar2; sVar1 = *param_1; psVar2 = param_1; while (psVar2 = psVar2 + 1, sVar1 != 0) { sVar1 = *psVar2; } return ((int)psVar2 - (int)param_1 >> 1) + -1; }",
+        "note": "EV-4: decompiled signature and body. Machine instruction sequence is authoritative for behaviour."
+      },
+      {
+        "source_file": "GhidraExport/ROGUESPEAR.xml",
+        "source_kind": "ghidra_xml",
+        "source_location": {
+          "xml_start_line": 24711,
+          "xml_end_line": 24715
+        },
+        "excerpt": "TYPEINFO_CMT int __cdecl FUN_0041a610(short * param_1)",
+        "note": "EV-2: XML signature text."
+      },
+      {
+        "source_file": "Analysis/Function_Index_candidate.csv",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "record_key": "0x0041a610 (physical CSV line 192)",
+          "field": "Parse Status"
+        },
+        "excerpt": "brace-balanced; lines 6230-6242; body 6232-6242",
+        "note": "EV-6: C extraction parse status."
+      }
+    ],
+    "notes": "Spacing differs between C and XML signature formatting only; signature semantics agree with Function_Index.csv and prior Ghidra MCP metadata (EV-1, EV-10)."
+  },
+  "parameters": [
+    {
+      "ordinal": 1,
+      "name": "param_1",
+      "data_type": "short *",
+      "data_type_namespace": "/",
+      "storage": "Stack offset 0x4 at entry in original PE32/i386 __cdecl; loaded into ECX by 0x0041a610 MOV ECX,dword ptr [ESP+0x4]",
+      "stack_offset": "0x4",
+      "size": "0x4",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24712,
+            "xml_end_line": 24713
+          },
+          "excerpt": "STACK_FRAME LOCAL_VAR_SIZE=\"0x4\" PARAM_OFFSET=\"0x4\" RETURN_ADDR_SIZE=\"0x0\" BYTES_PURGED=\"0\"; STACK_VAR STACK_PTR_OFFSET=\"0x4\" NAME=\"param_1\" DATATYPE=\"short *\" DATATYPE_NAMESPACE=\"/\" SIZE=\"0x4\"",
+          "note": "EV-2: XML parameter type, size, and stack offset."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a610",
+            "description": "EV-5: exported assembly line 95214"
+          },
+          "excerpt": "0041a610 8b4c2404 MOV ECX,dword ptr [ESP + param_1]",
+          "note": "Loads the 32-bit pointer parameter from stack offset 0x4."
+        },
+        {
+          "source_file": "Ghidra MCP read-only get_functions (ROGUESPEAR.EXE), prior reconnaissance",
+          "source_kind": "other",
+          "source_location": {
+            "address": "0x0041a610"
+          },
+          "excerpt": "parameter param_1 short * Stack[0x4]:4; signature int __cdecl FUN_0041a610(short *param_1)",
+          "note": "EV-10: independent parameter metadata agreement."
+        }
+      ],
+      "notes": "One 4-byte pointer parameter in original PE32/i386 __cdecl. Element width is 16 bits from word-ptr operands and DX tests. Signedness of short is not behaviorally observable because only zero/nonzero is tested. Native x86-64 uses a 64-bit pointer passed in RDI under System V ABI."
+    }
+  ],
+  "return_type": {
+    "data_type": "int",
+    "data_type_namespace": "/",
+    "size": "0x4",
+    "status": "OBSERVED",
+    "evidence": [
+      {
+        "source_file": "GhidraExport/ROGUESPEAR.xml",
+        "source_kind": "ghidra_xml",
+        "source_location": {
+          "xml_start_line": 24709
+        },
+        "excerpt": "RETURN_TYPE DATATYPE=\"int\" DATATYPE_NAMESPACE=\"/\" SIZE=\"0x4\"",
+        "note": "EV-2: exported return type and size."
+      },
+      {
+        "source_file": "GhidraExport/ROGUESPEAR.txt",
+        "source_kind": "ghidra_disassembly",
+        "source_location": {
+          "range_start": "0x0041a610",
+          "range_end": "0x0041a62d",
+          "description": "EV-5: exported assembly lines 95214-95227"
+        },
+        "excerpt": "SUB EAX,ECX; SAR EAX,0x1; DEC EAX; RET",
+        "note": "Return register EAX and 32-bit arithmetic result."
+      },
+      {
+        "source_file": "Ghidra MCP read-only get_functions (ROGUESPEAR.EXE), prior reconnaissance",
+        "source_kind": "other",
+        "source_location": {
+          "address": "0x0041a610"
+        },
+        "excerpt": "return_type int; return_type_resolved true",
+        "note": "EV-10: resolved return type metadata."
+      }
+    ],
+    "notes": "Width and EAX return register are OBSERVED; exported C type is signed int metadata. For a first zero word at zero-based index k in a valid terminated buffer, the machine result is k. The semantic meaning of the count is UNKNOWN."
+  },
+  "observed_behaviour": [
+    {
+      "statement": "At 0x0041a610, MOV ECX,dword ptr [ESP+0x4] reads the 4-byte param_1 pointer from the incoming stack argument into ECX.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a610",
+            "description": "EV-5: exported assembly line 95214"
+          },
+          "excerpt": "0041a610 8b4c2404 MOV ECX,dword ptr [ESP + param_1]",
+          "note": "Parameter load instruction."
+        }
+      ],
+      "notes": "No frame setup, saved registers, or argument validation."
+    },
+    {
+      "statement": "At 0x0041a614, CMP word ptr [ECX],0x0 performs a 16-bit read of the first element at [param_1] and tests the complete 16-bit word for zero.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a614",
+            "description": "EV-5: exported assembly line 95215"
+          },
+          "excerpt": "0041a614 66833900 CMP word ptr [ECX],0x0",
+          "note": "First 16-bit element read and zero test."
+        }
+      ],
+      "notes": "The initial word is read exactly once."
+    },
+    {
+      "statement": "At 0x0041a618, LEA EAX,[ECX+0x2] sets the scanning pointer to param_1+2; at 0x0041a61b, JZ 0x0041a628 skips the loop when the first word is zero.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a618",
+            "description": "EV-5: exported assembly lines 95216-95217"
+          },
+          "excerpt": "0041a618 8d4102 LEA EAX,[ECX + 0x2]; 0041a61b 740b JZ LAB_0041a628",
+          "note": "LEA does not alter flags set by CMP."
+        }
+      ],
+      "notes": "First-element zero path reaches result calculation with EAX=param_1+2."
+    },
+    {
+      "statement": "At 0x0041a61d, MOV DX,word ptr [EAX] reads one 16-bit element; at 0x0041a620, ADD EAX,0x2 advances the pointer; at 0x0041a623, TEST DX,DX tests the already-loaded word; at 0x0041a626, JNZ 0x0041a61d repeats while nonzero.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a61d",
+            "description": "EV-5: exported assembly lines 95219-95222"
+          },
+          "excerpt": "0041a61d 668b10 MOV DX,word ptr [EAX]; 0041a620 83c002 ADD EAX,0x2; 0041a623 6685d2 TEST DX,DX; 0041a626 75f5 JNZ LAB_0041a61d",
+          "note": "Pointer advancement occurs after load and before test/branch."
+        }
+      ],
+      "notes": "This is the sole loop back-edge."
+    },
+    {
+      "statement": "The scan terminates only when the complete 16-bit word is 0x0000. All nonzero bit patterns continue scanning, including 0x7FFF, 0x8000, 0xFFFF, and negative signed short values.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a614",
+            "range_end": "0x0041a626",
+            "description": "EV-5: exported assembly lines 95215-95222"
+          },
+          "excerpt": "CMP word ptr [ECX],0x0; TEST DX,DX; JZ/JNZ based only on zero flag",
+          "note": "No signed or range comparison exists."
+        }
+      ],
+      "notes": "Signedness of the 16-bit element is not behaviorally observable."
+    },
+    {
+      "statement": "At 0x0041a628, SUB EAX,ECX computes the 32-bit byte difference; at 0x0041a62a, SAR EAX,0x1 performs an arithmetic right shift by one; at 0x0041a62c, DEC EAX decrements by one; at 0x0041a62d, RET returns the result in EAX.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a628",
+            "description": "EV-5: exported assembly lines 95224-95227"
+          },
+          "excerpt": "0041a628 2bc1 SUB EAX,ECX; 0041a62a d1f8 SAR EAX,0x1; 0041a62c 48 DEC EAX; 0041a62d c3 RET",
+          "note": "Result calculation and return."
+        }
+      ],
+      "notes": "For element index k of the first zero word, EAX is param_1+2*(k+1) at 0x0041a628, so the normal result is k elements, not k*2 bytes. All arithmetic is 32-bit; for hypothetical k >= 0x3FFFFFFF, bit 31 of the difference is set and SAR produces a negative bit pattern."
+    },
+    {
+      "statement": "Element reads are exactly 2 bytes: [param_1] for element 0, then [param_1 + 2*i] for i=1..k. The terminating zero is read once and no load occurs after it; the function writes no memory.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a62d",
+            "description": "EV-5: complete target listing lines 95214-95227"
+          },
+          "excerpt": "Only word-ptr element loads are CMP word ptr [ECX],0x0 at 0041a614 and MOV DX,word ptr [EAX] at 0041a61d; no store instruction to pointee or global.",
+          "note": "Full instruction sequence shows no writes and no input load after the zero test exits loop."
+        }
+      ],
+      "notes": "Reads total four memory accesses if implicit RET return-address read is counted: 4-byte stack argument, 2-byte element 0, 2-byte elements 1..k, implicit 4-byte return address; no writes."
+    },
+    {
+      "statement": "The function has no calls, no global memory references, no global writes, no stack writes, and no capacity or length argument; it has no null check, bounds check, alignment check, or error-return path.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a62d",
+            "description": "EV-5: complete twelve-instruction body lines 95214-95227"
+          },
+          "excerpt": "Twelve instructions only: MOV, CMP, LEA, JZ, MOV, ADD, TEST, JNZ, SUB, SAR, DEC, RET. No call, no absolute address operand, no store, no validation branch.",
+          "note": "Leaf function with no observed callees or global references."
+        },
+        {
+          "source_file": "Ghidra MCP read-only get_functions (ROGUESPEAR.EXE), prior reconnaissance",
+          "source_kind": "other",
+          "source_location": {
+            "address": "0x0041a610"
+          },
+          "excerpt": "classification leaf; callee_count 0; callees []; refs []; jump_targets []",
+          "note": "EV-10: leaf metadata with no outgoing references."
+        }
+      ],
+      "notes": "Only EAX, ECX, DX (low 16 bits of EDX), and flags are modified."
+    },
+    {
+      "statement": "A null, invalid, or unmapped pointer would fault when dereferenced under the original execution model; an unterminated sequence causes an unbounded scan of successive mapped 16-bit words until a zero is found or a fault occurs.",
+      "status": "INFERRED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a626",
+            "description": "EV-5: exported assembly lines 95214-95222"
+          },
+          "excerpt": "MOV ECX,[ESP+param_1]; CMP word ptr [ECX],0x0; ... MOV DX,word ptr [EAX]; TEST DX,DX; JNZ loop",
+          "note": "No pointer validation or termination bound exists before dereference or around loop."
+        }
+      ],
+      "notes": "Inferred from original x86 memory model; no fault, invalid-pointer, or unterminated case was executed. x86 permits unaligned 16-bit loads, though a load spanning an unmapped page can fault."
+    },
+    {
+      "statement": "The original function uses 32-bit arithmetic: SUB, arithmetic SAR, and DEC. For hypothetical terminator index k >= 0x3FFFFFFF, the high bit of the 32-bit difference is set and SAR produces a negative bit pattern; for ordinary buffers k <= 0x3FFFFFFE the result is k exactly.",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a628",
+            "range_end": "0x0041a62c",
+            "description": "EV-5: exported assembly lines 95224-95226"
+          },
+          "excerpt": "SUB EAX,ECX; SAR EAX,0x1; DEC EAX",
+          "note": "32-bit arithmetic operations."
+        }
+      ],
+      "notes": "Extreme boundary not executed. Native x86-64 pointer arithmetic uses 64-bit pointers and does not reproduce this boundary."
+    }
+  ],
+  "control_flow": {
+    "summary": "Twelve instructions in one contiguous body with one loop and two conditional branches: initial 16-bit zero test at 0x0041a614 and JZ at 0x0041a61b; loop load/advance/test at 0x0041a61d-0x0041a623 and JNZ back-edge at 0x0041a626; result SUB/SAR/DEC and RET at 0x0041a628-0x0041a62d. No calls, exception handlers, indirect jumps, or jump tables.",
+    "status": "OBSERVED",
+    "important_branches": [
+      {
+        "branch_id": "B1",
+        "location": "0x0041a61b",
+        "address": "0x0041a61b",
+        "condition_or_effect": "JZ 0x0041a628: if the first 16-bit word is zero, skip the loop and go to result calculation.",
+        "status": "OBSERVED",
+        "evidence": [
+          {
+            "source_file": "GhidraExport/ROGUESPEAR.txt",
+            "source_kind": "ghidra_disassembly",
+            "source_location": {
+              "address": "0x0041a61b",
+              "description": "EV-5: exported assembly line 95217"
+            },
+            "excerpt": "0041a61b 740b JZ LAB_0041a628",
+            "note": "Branch conditioned on zero flag from CMP word ptr [ECX],0x0."
+          }
+        ],
+        "notes": "Initial-zero path reads only element 0."
+      },
+      {
+        "branch_id": "B2",
+        "location": "0x0041a626",
+        "address": "0x0041a626",
+        "condition_or_effect": "JNZ 0x0041a61d: if the just-loaded 16-bit word is nonzero, repeat the loop; otherwise fall through to 0x0041a628.",
+        "status": "OBSERVED",
+        "evidence": [
+          {
+            "source_file": "GhidraExport/ROGUESPEAR.txt",
+            "source_kind": "ghidra_disassembly",
+            "source_location": {
+              "address": "0x0041a626",
+              "description": "EV-5: exported assembly line 95222"
+            },
+            "excerpt": "0041a626 75f5 JNZ LAB_0041a61d",
+            "note": "Branch conditioned on zero flag from TEST DX,DX."
+          }
+        ],
+        "notes": "Loop terminates when DX is zero; no load follows the zero word."
+      }
+    ],
+    "evidence": [
+      {
+        "source_file": "GhidraExport/ROGUESPEAR.txt",
+        "source_kind": "ghidra_disassembly",
+        "source_location": {
+          "range_start": "0x0041a610",
+          "range_end": "0x0041a62d",
+          "description": "EV-5: complete exported assembly lines 95214-95227"
+        },
+        "excerpt": "MOV ECX,[ESP+0x4]; CMP word ptr [ECX],0; LEA EAX,[ECX+2]; JZ 0041a628; loop MOV DX,word ptr [EAX]; ADD EAX,2; TEST DX,DX; JNZ 0041a61d; SUB EAX,ECX; SAR EAX,1; DEC EAX; RET",
+        "note": "Complete control-flow evidence."
+      },
+      {
+        "source_file": "Ghidra MCP read-only disassemble_function (ROGUESPEAR.EXE), prior reconnaissance",
+        "source_kind": "ghidra_disassembly",
+        "source_location": {
+          "address": "0x0041a610"
+        },
+        "excerpt": "Exactly twelve instructions from 0041a610 through 0041a62d, matching export.",
+        "note": "EV-10: independent disassembly agreement."
+      }
+    ],
+    "notes": "No early RET path, exception handler, or error branch exists. Only normal exit is 0x0041a628-0x0041a62d. Pointer increment in loop occurs after MOV DX,word ptr [EAX] and before TEST DX,DX/JNZ."
+  },
+  "global_data_dependencies": [],
+  "strings_and_constants": [
+    {
+      "kind": "constant",
+      "value": "0x0000",
+      "encoding": "16-bit word zero test",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a614",
+            "range_end": "0x0041a626",
+            "description": "EV-5: exported assembly lines 95215 and 95221-95222"
+          },
+          "excerpt": "CMP word ptr [ECX],0x0; TEST DX,DX",
+          "note": "First zero 16-bit word terminates scan."
+        }
+      ],
+      "notes": "Only 0x0000 terminates; all nonzero 16-bit bit patterns continue."
+    },
+    {
+      "kind": "constant",
+      "value": "0x4",
+      "encoding": "byte offset in [ESP+0x4]",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a610",
+            "description": "EV-5: exported assembly line 95214"
+          },
+          "excerpt": "MOV ECX,dword ptr [ESP + param_1]",
+          "note": "Parameter stack offset is 0x4 per XML STACK_PTR_OFFSET."
+        }
+      ],
+      "notes": "One 4-byte pointer argument in original __cdecl."
+    },
+    {
+      "kind": "constant",
+      "value": "0x2",
+      "encoding": "bytes per 16-bit element",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a618",
+            "range_end": "0x0041a620",
+            "description": "EV-5: exported assembly lines 95216 and 95220"
+          },
+          "excerpt": "LEA EAX,[ECX + 0x2]; ADD EAX,0x2",
+          "note": "Initial pointer is param_1+2, loop adds 2 after each load."
+        }
+      ],
+      "notes": "Increment timing is after load and before zero test."
+    },
+    {
+      "kind": "constant",
+      "value": "0x1",
+      "encoding": "arithmetic right shift count",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a62a",
+            "description": "EV-5: exported assembly line 95225"
+          },
+          "excerpt": "0041a62a d1f8 SAR EAX,0x1",
+          "note": "Divides byte difference by two while preserving bit 31."
+        }
+      ],
+      "notes": "Emulated with unsigned operations and explicit bit-31 preservation in implementation."
+    },
+    {
+      "kind": "constant",
+      "value": "0x1",
+      "encoding": "DEC EAX",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a62c",
+            "description": "EV-5: exported assembly line 95226"
+          },
+          "excerpt": "0041a62c 48 DEC EAX",
+          "note": "Converts shifted byte difference to element count."
+        }
+      ],
+      "notes": "32-bit decrement modulo 2^32."
+    }
+  ],
+  "datatype_dependencies": [
+    {
+      "name": "short *",
+      "namespace": "/",
+      "kind": null,
+      "relationship": "parameter type for param_1; size 0x4 in original 32-bit program; pointee access is 16-bit word ptr; no custom datatype record in DataTypes.csv",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24713
+          },
+          "excerpt": "STACK_VAR STACK_PTR_OFFSET=\"0x4\" NAME=\"param_1\" DATATYPE=\"short *\" DATATYPE_NAMESPACE=\"/\" SIZE=\"0x4\"",
+          "note": "Exported parameter datatype."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a614",
+            "range_end": "0x0041a623",
+            "description": "EV-5: word-ptr element operands and DX/DX test"
+          },
+          "excerpt": "CMP word ptr [ECX],0x0; MOV DX,word ptr [EAX]; TEST DX,DX",
+          "note": "16-bit element width is directly observed."
+        },
+        {
+          "source_file": "Analysis/DataTypes.csv",
+          "source_kind": "analysis_dataset",
+          "source_location": {
+            "record_key": "Name=short *",
+            "field": "Name"
+          },
+          "excerpt": "No custom top-level datatype record; built-in pointer representation.",
+          "note": "No custom datatype dependency evidenced."
+        }
+      ],
+      "notes": "Original PE32 pointer is 32 bits. Signedness of short is metadata; only zero/nonzero is behaviorally tested. Native x86-64 uses a 64-bit pointer; semantic pointee object remains UNKNOWN."
+    },
+    {
+      "name": "int",
+      "namespace": "/",
+      "kind": null,
+      "relationship": "return type; size 0x4; 32-bit EAX result; no custom datatype record in DataTypes.csv",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24709
+          },
+          "excerpt": "RETURN_TYPE DATATYPE=\"int\" DATATYPE_NAMESPACE=\"/\" SIZE=\"0x4\"",
+          "note": "Exported return datatype."
+        },
+        {
+          "source_file": "Analysis/DataTypes.csv",
+          "source_kind": "analysis_dataset",
+          "source_location": {
+            "record_key": "Name=int",
+            "field": "Name"
+          },
+          "excerpt": "No top-level custom datatype record named int.",
+          "note": "Built-in representation; no custom datatype dependency."
+        }
+      ],
+      "notes": "Implementation uses std::uint16_t and std::uint32_t as width-preserving representations, not a claim of stronger semantic types. Semantic meaning remains UNKNOWN."
+    }
+  ],
+  "external_library_references": [],
+  "relationships": [
+    {
+      "relationship_type": "call",
+      "target_function_address": "0x0041a610",
+      "target_symbol_or_name": "FUN_0041a610",
+      "target_address": "0x0041a610",
+      "target_match_status": "matched",
+      "target_range_position": "entry_point",
+      "source_reference_address": "0x00421782",
+      "status": "OBSERVED",
+      "evidence": [
+        {
+          "source_file": "Ghidra MCP read-only get_functions (ROGUESPEAR.EXE), prior reconnaissance",
+          "source_kind": "other",
+          "source_location": {
+            "address": "0x0041a610"
+          },
+          "excerpt": "caller_count 1; callers [FUN_004215f0 at 004215f0]; xref 00421782 UNCONDITIONAL_CALL from FUN_004215f0",
+          "note": "EV-10: direct incoming call xref count 1."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x00421782",
+            "description": "EV-7: caller context lines 110251-110264 and function header lines 110079-110083"
+          },
+          "excerpt": "0042177d MOV EAX,dword ptr [ESP + param_2+0x14]; 00421781 PUSH EAX; 00421782 CALL FUN_0041a610; 00421787 ADD ESP,0x4; 0042178f RET",
+          "note": "One stack argument, direct call, caller cleanup, and direct return of EAX result."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.c",
+          "source_kind": "ghidra_c",
+          "source_location": {
+            "c_start_line": 11833,
+            "c_end_line": 11856
+          },
+          "excerpt": "uint __cdecl FUN_004215f0(LPSTR param_1,LPCWSTR param_2,uint param_3); if (param_1 == (LPSTR)0x0) { if (DAT_00435cb8 == 0) { uVar4 = FUN_0041a610(param_2); return uVar4; } }",
+          "note": "Caller signature and branch passing param_2 unchanged."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 25711,
+            "xml_end_line": 25720
+          },
+          "excerpt": "FUNCTION ENTRY_POINT=\"004215f0\" NAME=\"FUN_004215f0\" ... uint __cdecl FUN_004215f0(LPSTR param_1, LPCWSTR param_2, uint param_3); STACK_VAR param_2 DATATYPE=\"LPCWSTR\" SIZE=\"0x4\" at 0x8",
+          "note": "Caller metadata and LPCWSTR parameter type."
+        }
+      ],
+      "notes": "Direct caller is FUN_004215f0 at 0x004215f0; call site 0x00421782; xref type UNCONDITIONAL_CALL. On the param_1==NULL and DAT_00435cb8==0 branch, param_2 is passed unchanged with no capacity argument and no visible null/termination check on this branch. Caller was inspected only for this call-site context and was not modified or reconstructed. Indirect or dynamically computed callers were not globally searched."
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "source_file": "Analysis/Function_Index.csv",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "record_key": "0x0041a610 (physical CSV line 199)"
+      },
+      "excerpt": "0x0041a610,FUN_0041a610,FUN_0041a610,0041a610,int __cdecl FUN_0041a610(short *param_1),6230,6242,6232,6242,24708,n,matched,1,yes,yes,yes,1,0",
+      "note": "EV-1: identity, signature, C/XML locations, match status, one stack variable."
+    },
+    {
+      "source_file": "GhidraExport/ROGUESPEAR.xml",
+      "source_kind": "ghidra_xml",
+      "source_location": {
+        "xml_start_line": 24708,
+        "xml_end_line": 24715,
+        "description": "EV-2: FUNCTION block lines 24708-24715; CODE_BLOCK line 5439; neighbor CODE_BLOCK lines 5438 and 5440; next FUNCTION line 24716"
+      },
+      "excerpt": "FUNCTION ENTRY_POINT=\"0041a610\" NAME=\"FUN_0041a610\" LIBRARY_FUNCTION=\"n\"; RETURN_TYPE int SIZE=\"0x4\"; ADDRESS_RANGE START=\"0041a610\" END=\"0041a62d\"; TYPEINFO_CMT int __cdecl FUN_0041a610(short * param_1); STACK_FRAME LOCAL_VAR_SIZE=\"0x4\" PARAM_OFFSET=\"0x4\" RETURN_ADDR_SIZE=\"0x0\" BYTES_PURGED=\"0\"; STACK_VAR param_1 short * SIZE=\"0x4\" at 0x4; CODE_BLOCK 0041a610-0041a62d",
+      "note": "Identity, range, signature, ABI metadata, discrepancy."
+    },
+    {
+      "source_file": "Analysis/Function_Address_Ranges.csv",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "record_key": "0x0041a610 range index 1 (physical CSV line 4592)"
+      },
+      "excerpt": "0x0041a610,FUN_0041a610,n,1,0041a610,0041a62d,24710",
+      "note": "EV-3: sole inclusive range 0x0041a610-0x0041a62d."
+    },
+    {
+      "source_file": "GhidraExport/ROGUESPEAR.c",
+      "source_kind": "ghidra_c",
+      "source_location": {
+        "c_start_line": 6230,
+        "c_end_line": 6242
+      },
+      "excerpt": "int __cdecl FUN_0041a610(short *param_1) with scan loop lines 6236-6240 and return expression line 6241",
+      "note": "EV-4: decompiled signature, body, and neighboring boundary."
+    },
+    {
+      "source_file": "GhidraExport/ROGUESPEAR.txt",
+      "source_kind": "ghidra_disassembly",
+      "source_location": {
+        "range_start": "0x0041a610",
+        "range_end": "0x0041a62d",
+        "description": "EV-5: target instructions lines 95214-95227; preceding NOPs 95193-95207; following NOPs 95228-95229; next function line 95240; prior function RET line 95192"
+      },
+      "excerpt": "Twelve instructions 0041a610-0041a62d with raw bytes 8b4c2404, 66833900, 8d4102, 740b, 668b10, 83c002, 6685d2, 75f5, 2bc1, d1f8, 48, c3; NOP boundaries and next FUN_0041a630 at 0041a630.",
+      "note": "Export assembly, bytes, exact instruction order, boundaries."
+    },
+    {
+      "source_file": "Analysis/Function_Index_candidate.csv",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "record_key": "0x0041a610 (physical CSV line 192)"
+      },
+      "excerpt": "FUN_0041a610,0x0041a610,int __cdecl FUN_0041a610(short *param_1),6230,6242,6232,6242,brace-balanced",
+      "note": "EV-6: C parse status and line ranges."
+    },
+    {
+      "source_file": "GhidraExport/ROGUESPEAR.c",
+      "source_kind": "ghidra_c",
+      "source_location": {
+        "c_start_line": 11833,
+        "c_end_line": 11856,
+        "description": "EV-7: caller C lines 11833-11856"
+      },
+      "excerpt": "Caller uint __cdecl FUN_004215f0(LPSTR param_1,LPCWSTR param_2,uint param_3); branch param_1==NULL and DAT_00435cb8==0; call FUN_0041a610(param_2) at line 11855; return uVar4 at line 11856.",
+      "note": "Caller signature, LPCWSTR argument source, call branch, no capacity/null/termination check on branch."
+    },
+    {
+      "source_file": "GhidraExport/ROGUESPEAR.txt",
+      "source_kind": "ghidra_disassembly",
+      "source_location": {
+        "address": "0x00421782",
+        "description": "EV-7: caller header lines 110079-110108 and call site lines 110251-110264"
+      },
+      "excerpt": "CALL FUN_0041a610 at 0x00421782; ADD ESP,0x4 at 0x00421787; RET at 0x0042178f.",
+      "note": "Call site, caller cleanup, direct return of EAX."
+    },
+    {
+      "source_file": "GhidraExport/ROGUESPEAR.xml",
+      "source_kind": "ghidra_xml",
+      "source_location": {
+        "xml_start_line": 25711,
+        "xml_end_line": 25720,
+        "description": "EV-7: caller FUNCTION lines 25711-25720 and CODE_BLOCK line 5565"
+      },
+      "excerpt": "Caller uint __cdecl FUN_004215f0(LPSTR param_1, LPCWSTR param_2, uint param_3); param_2 LPCWSTR at stack offset 0x8; CODE_BLOCK 004215f0-004217d9.",
+      "note": "Caller metadata and LPCWSTR parameter type."
+    },
+    {
+      "source_file": "Analysis/Function_Index.csv",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "record_key": "FUN_004215f0 (physical CSV line 311)"
+      },
+      "excerpt": "0x004215f0,FUN_004215f0,FUN_004215f0,004215f0,uint __cdecl FUN_004215f0(LPSTR param_1,LPCWSTR param_2,uint param_3),11833,11931,11835,11931,25711,n,matched,1,yes,yes,yes,4,0",
+      "note": "EV-8: caller identity, signature, and C/XML locations."
+    },
+    {
+      "source_file": "Analysis/Function_Address_Ranges.csv",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "record_key": "FUN_004215f0 range index 1 (physical CSV line 4717)",
+        "range_start": "0x004215f0",
+        "range_end": "0x004217d9"
+      },
+      "excerpt": "0x004215f0,FUN_004215f0,n,1,004215f0,004217d9,25713",
+      "note": "EV-8: caller range provenance."
+    },
+    {
+      "source_file": "Analysis/Reference_Index.md",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "description": "EV-9: export hash table lines 35-37"
+      },
+      "excerpt": "XML SHA-256 c60cc84f...; C SHA-256 ea67a01d...; bytes SHA-256 416349da...; actual sha256sum agrees; TXT SHA-256 computed as d065ec71a23b1dcf250c617c8931744f04366a1ad1f869c1acf8098df3163276 and is not in the index.",
+      "note": "Export provenance and validation scope."
+    },
+    {
+      "source_file": "Ghidra MCP read-only reconnaissance (prior task, no Ghidra access during implementation)",
+      "source_kind": "other",
+      "source_location": {
+        "address": "0x0041a610",
+        "description": "EV-10: list_open_programs(); get_metadata({}); get_functions({function:\"0x0041a610\", include_disasm:true, fields:\"signature,classification,return_type,entry_point,body_start,body_end,decompiled_code,decompiler_symbols,plate_comment,comments,labels,tags,parameters,locals,callers,call_context,callees,xrefs,disassembly,jump_targets,refs\", program:\"\"}); disassemble_function({address:\"0x0041a610\"}); read_memory({address:\"0x0041a610\", length:30}); get_change_token({}) before/after"
+      },
+      "excerpt": "ROGUESPEAR.EXE, x86:LE:32:default, architecture x86, compiler windows, little-endian, 32-bit address, base 0x00400000; size 30; range 0041a610-0041a62d; signature int __cdecl FUN_0041a610(short *param_1); leaf; param_1 short * Stack[0x4]:4; caller FUN_004215f0 at 004215f0; xref 00421782 UNCONDITIONAL_CALL; 12 instructions; bytes 8b4c2404668339008d4102740b668b1083c0026685d275f52bc1d1f848c3; change token 1798466335390:a808bfae:3 with unsaved_changes:false before and after.",
+      "note": "Independent Ghidra metadata, disassembly, bytes, ABI context, read-only state."
+    },
+    {
+      "source_file": "src/function_0041a610.cpp",
+      "source_kind": "other",
+      "source_location": {
+        "description": "EV-11: lines 1-53; includes 1-3; compile-time checks 5-14; provenance header line 30; signature/pointer view 31-33; initial read 35-36; loop 38-42; SAR/DEC emulation 44-48; bit-preserving result 50-52"
+      },
+      "excerpt": "static_assert CHAR_BIT==8, sizeof(short)==2, sizeof(uint16_t)==2, sizeof(int)==4, sizeof(uint32_t)==4; GHIDRA: 0x0041a610 | FUN_0041a610 | STATUS: WIP; memcpy reads sizeof(element)=2 bytes from byte-addressed pointer; initial read at bytes; loop reads bytes+byte_difference while element!=0; byte_difference starts 2 and increments by 2; unsigned shift/mask SAR emulation; memcpy result bits into int; no null/bounds/capacity checks or writes.",
+      "note": "Implementation, read widths, unsigned arithmetic, provenance, limitations."
+    },
+    {
+      "source_file": "src/main.cpp",
+      "source_kind": "other",
+      "source_location": {
+        "description": "EV-12: declaration line 23; test structures/arrays 226-298; T-01-T-10 arrays 233-258; static assertions 260-271; table 273-298; execution and checks 581-644; summaries/return 646-659"
+      },
+      "excerpt": "extern \"C\" int FUN_0041a610(short *param_1); ten cases with expected 0,1,3,3,1,4,2,0,3,64; 72-word backing with prefix/suffix guards and 4-word other_storage checked unchanged; group summary and overall totals include new tests.",
+      "note": "Test harness, required cases, preservation checks, side-effect checks."
+    },
+    {
+      "source_file": "CMakeLists.txt",
+      "source_kind": "other",
+      "source_location": {
+        "description": "EV-13: C++17 lines 5-7; source list lines 10-19 with new line 18; warning flags lines 29-32"
+      },
+      "excerpt": "CMAKE_CXX_STANDARD 17; src/function_0041a610.cpp added to OPENSPEAR_SOURCES; -Wall -Wextra -Wpedantic.",
+      "note": "Build registration."
+    },
+    {
+      "source_file": "build/openspear and build commands",
+      "source_kind": "other",
+      "source_location": {
+        "description": "EV-14: cmake --build build; ./build/openspear; objdump -d -Mintel --disassemble=FUN_0041a610 build/openspear; nm -g --defined-only build/openspear; c++ --version; file build/openspear"
+      },
+      "excerpt": "Build succeeded with GCC 16.2.1 20261122, C++17, no warnings/errors; FUN_0041a610 summary 10 passed, 0 failed, 10 total; Overall summary 111 passed, 0 failed, 111 total; exit 0; ELF 64-bit x86-64 PIE; native FUN_0041a610 at 0x3a50-0x3aed; input loads 0x3a7d and 0x3a97 movzx eax,WORD PTR [rax]; local reload 0x3aa2 movzx eax,WORD PTR [rbp-0x22]; test ax,ax at 0x3aa6; jne 3a8d at 0x3aa9; no input load after zero; stack frame/canary and __stack_chk_fail branch present; seven FUN symbols present.",
+      "note": "Build, native test, read-extent, and symbol verification."
+    },
+    {
+      "source_file": "existing-files hash comparison and baseline run",
+      "source_kind": "other",
+      "source_location": {
+        "description": "EV-15: sha256sum -c /tmp/opencode/openspear_before_0041a610_hashes.txt; git status; git diff; baseline cmake --build build and ./build/openspear"
+      },
+      "excerpt": "Baseline 101 passed, 0 failed, exit 0; all 18 existing-file hashes OK (six source files, twelve records); export hashes match EV-9; existing test tables/values unchanged; only five authorized project paths changed; no staging or commits.",
+      "note": "Preservation of existing work and scope verification."
+    },
+    {
+      "source_file": "Analysis/Function_Analysis_Record.schema.json",
+      "source_kind": "analysis_dataset",
+      "source_location": {
+        "description": "EV-16: schema version 1.0.0; Python JSON syntax parse and local keyword-subset/cross-field checks"
+      },
+      "excerpt": "JSON syntax valid; local subset/consistency checks passed; jsonschema module unavailable; no compliant Draft 2020-12 validator installed.",
+      "note": "JSON validation level and limitations."
+    }
+  ],
+  "contradictory_evidence": [
+    {
+      "description": "XML STACK_FRAME reports LOCAL_VAR_SIZE=\"0x4\" and RETURN_ADDR_SIZE=\"0x0\", while the twelve-instruction body performs no explicit local stack allocation or local stack access and ends with a plain 4-byte return-address RET (C3). The decompiled C also has no explicit local stack-slot declaration for an output/local variable.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24712,
+            "xml_end_line": 24713
+          },
+          "excerpt": "STACK_FRAME LOCAL_VAR_SIZE=\"0x4\" PARAM_OFFSET=\"0x4\" RETURN_ADDR_SIZE=\"0x0\" BYTES_PURGED=\"0\"; STACK_VAR param_1 short * at 0x4",
+          "note": "CON-1: XML local-size metadata."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a62d",
+            "description": "CON-1: full exported assembly lines 95214-95227"
+          },
+          "excerpt": "No stack allocation or local store; only stack read is MOV ECX,dword ptr [ESP+param_1]; ends with plain c3 RET.",
+          "note": "Instruction evidence contradicts an actual local stack allocation."
+        }
+      ],
+      "impact": "Instruction evidence is authoritative for actual memory access and stack behavior; no local stack allocation or zero-return-address behavior is inferred. The exact reason Ghidra emitted these XML metadata values remains unknown.",
+      "resolution_status": "UNRESOLVED",
+      "notes": "CON-1; metadata discrepancy only."
+    },
+    {
+      "description": "The decompiled C return expression at GhidraExport/ROGUESPEAR.c:6241 uses a signed int right shift on a cast pointer difference, whereas the original machine instruction SAR EAX,1 performs a defined 32-bit arithmetic right shift at the bit level.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.c",
+          "source_kind": "ghidra_c",
+          "source_location": {
+            "c_start_line": 6241
+          },
+          "excerpt": "return ((int)psVar2 - (int)param_1 >> 1) + -1;",
+          "note": "CON-2: decompiled signed shift expression."
+        },
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x0041a62a",
+            "description": "CON-2: exported assembly line 95225"
+          },
+          "excerpt": "0041a62a d1f8 SAR EAX,0x1",
+          "note": "Machine arithmetic right shift operates on 32-bit bits."
+        }
+      ],
+      "impact": "For ordinary valid buffers the results agree; for the theoretical high-bit difference case k >= 0x3FFFFFFF, the implementation emulates SAR EAX,1 with unsigned operations and a bit-preserving copy to avoid C++ signed-shift and signed-conversion issues. Machine semantics remain authoritative.",
+      "resolution_status": "EXPLAINED",
+      "notes": "CON-2 resolved in favor of machine instruction sequence and unsigned bit-level emulation in src/function_0041a610.cpp lines 44-52."
+    }
+  ],
+  "hypotheses": [],
+  "unresolved_questions": [
+    {
+      "question": "What is the semantic purpose or human-readable name of FUN_0041a610?",
+      "status": "UNKNOWN",
+      "missing_information": "Exports provide only the synthetic symbol and observed scan/count behavior; no authoritative semantic name is present.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.c",
+          "source_kind": "ghidra_c",
+          "source_location": {
+            "c_start_line": 6230,
+            "c_end_line": 6242
+          },
+          "excerpt": "Synthetic symbol FUN_0041a610 with scan loop and count expression; no semantic name.",
+          "note": "No semantic naming evidence."
+        }
+      ]
+    },
+    {
+      "question": "What semantic object does param_1 point to, and what is the meaning of the 16-bit sequence elements?",
+      "status": "UNKNOWN",
+      "missing_information": "Only short * and 16-bit zero-tested words are established; caller uses LPCWSTR, but caller use is not proof of target semantic contract and no authoritative type documentation is present.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24713
+          },
+          "excerpt": "param_1 DATATYPE=\"short *\" SIZE=\"0x4\"",
+          "note": "Only pointer type and width established."
+        }
+      ]
+    },
+    {
+      "question": "What is the origin of XML LOCAL_VAR_SIZE=\"0x4\" and RETURN_ADDR_SIZE=\"0x0\" metadata?",
+      "status": "UNKNOWN",
+      "missing_information": "Instruction evidence shows no explicit local stack allocation or local slot and plain RET; exact Ghidra metadata reason was not determined.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.xml",
+          "source_kind": "ghidra_xml",
+          "source_location": {
+            "xml_start_line": 24712
+          },
+          "excerpt": "STACK_FRAME LOCAL_VAR_SIZE=\"0x4\" RETURN_ADDR_SIZE=\"0x0\"",
+          "note": "Metadata discrepancy recorded as CON-1."
+        }
+      ]
+    },
+    {
+      "question": "Are there dynamically computed or indirect callers not reported by static xrefs?",
+      "status": "NOT_INVESTIGATED",
+      "missing_information": "Only one direct Ghidra xref and exported call site were inspected; no global indirect-call analysis was performed.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "address": "0x00421782",
+            "description": "Caller line 110257"
+          },
+          "excerpt": "CALL FUN_0041a610",
+          "note": "Known direct call only."
+        }
+      ]
+    },
+    {
+      "question": "Does the known caller guarantee that param_2 is non-null and null-terminated on the branch that calls FUN_0041a610?",
+      "status": "UNKNOWN",
+      "missing_information": "Visible branch passes LPCWSTR param_2 with no capacity argument and no immediate null or termination check before the call; runtime behavior was not tested.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.c",
+          "source_kind": "ghidra_c",
+          "source_location": {
+            "c_start_line": 11853,
+            "c_end_line": 11856
+          },
+          "excerpt": "if (param_1 == (LPSTR)0x0) { if (DAT_00435cb8 == 0) { uVar4 = FUN_0041a610(param_2); return uVar4; } }",
+          "note": "No explicit null/termination validation on this call branch."
+        }
+      ]
+    },
+    {
+      "question": "What is the exact original fault behavior for null, unaligned, partially mapped, unmapped, or unterminated pointers?",
+      "status": "NOT_INVESTIGATED",
+      "missing_information": "No fault or invalid-pointer execution was performed; x86 memory faults depend on runtime mapping and native C++ cannot reproduce them portably.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a610",
+            "range_end": "0x0041a626",
+            "description": "Export assembly lines 95214-95222"
+          },
+          "excerpt": "No test or validation before MOV ECX,[ESP+0x4] -> CMP word ptr [ECX],0x0 and loop MOV DX,word ptr [EAX].",
+          "note": "No runtime fault evidence."
+        }
+      ]
+    },
+    {
+      "question": "Does the native implementation match the original PE32 executable under runtime differential execution?",
+      "status": "NOT_INVESTIGATED",
+      "missing_information": "No original-executable runtime harness was available; native x86-64 tests and static analysis are not differential execution against the original PE32 binary.",
+      "evidence": [
+        {
+          "source_file": "build/openspear (runtime execution)",
+          "source_kind": "other",
+          "source_location": {
+            "description": "Native deterministic test run"
+          },
+          "excerpt": "FUN_0041a610 summary: 10 passed, 0 failed, 10 total; Overall summary: 111 passed, 0 failed, 111 total; exit status 0",
+          "note": "Native tests only; no PE32 differential run."
+        }
+      ]
+    },
+    {
+      "question": "What is the exact machine result for extreme 32-bit pointer/count arithmetic (k >= 0x3FFFFFFF) and pointer wraparound?",
+      "status": "NOT_INVESTIGATED",
+      "missing_information": "Machine arithmetic was statically analyzed, but this extreme boundary requires out-of-range memory conditions and was not executed; native 64-bit pointers differ.",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a628",
+            "range_end": "0x0041a62c",
+            "description": "Export assembly lines 95224-95226"
+          },
+          "excerpt": "SUB EAX,ECX; SAR EAX,0x1; DEC EAX",
+          "note": "Boundary analyzed statically, not executed."
+        }
+      ]
+    }
+  ],
+  "test_cases": [
+    {
+      "test_id": "T-01",
+      "description": "First/only element zero; per-case 72-word backing with prefix/suffix guards and separate other_storage checked unchanged.",
+      "inputs": "16-bit words: 0000",
+      "expected_behaviour": "Return 0; all input words, guard words, and other storage unchanged.",
+      "actual_result": "actual=0; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "GhidraExport/ROGUESPEAR.txt",
+          "source_kind": "ghidra_disassembly",
+          "source_location": {
+            "range_start": "0x0041a614",
+            "range_end": "0x0041a62c",
+            "description": "EV-5: exported assembly lines 95215-95226"
+          },
+          "excerpt": "CMP word ptr [ECX],0x0; JZ 0041a628; SUB EAX,ECX; SAR EAX,1; DEC EAX",
+          "note": "Expected result statically derived from machine instructions."
+        },
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-01 array line 233, table lines 278-279, harness lines 581-644"
+          },
+          "excerpt": "T-01 {0x0000} expected 0; native run PASS",
+          "note": "EV-12: static expected value and sentinel/guard checks."
+        }
+      ]
+    },
+    {
+      "test_id": "T-02",
+      "description": "One nonzero element followed by zero; preservation checks.",
+      "inputs": "16-bit words: 0001, 0000",
+      "expected_behaviour": "Return 1; all input words, guard words, and other storage unchanged.",
+      "actual_result": "actual=1; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-02 array line 234, table lines 280-281, harness lines 581-644"
+          },
+          "excerpt": "T-02 {0x0001, 0x0000} expected 1; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-03",
+      "description": "Multiple nonzero elements followed by zero; count is elements not bytes.",
+      "inputs": "16-bit words: 0001, 0002, 0003, 0000",
+      "expected_behaviour": "Return 3; all storage unchanged.",
+      "actual_result": "actual=3; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-03 array lines 235-236, table lines 282-283, harness lines 581-644"
+          },
+          "excerpt": "T-03 {0x0001, 0x0002, 0x0003, 0x0000} expected 3; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-04",
+      "description": "Negative/high-bit nonzero patterns followed by zero.",
+      "inputs": "16-bit words: FFFF, FFFE, 8000, 0000",
+      "expected_behaviour": "Return 3; all storage unchanged.",
+      "actual_result": "actual=3; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-04 array lines 237-238, table lines 284-285, harness lines 581-644"
+          },
+          "excerpt": "T-04 {0xFFFF, 0xFFFE, 0x8000, 0x0000} expected 3; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-05",
+      "description": "High-bit/minimum-negative pattern is nonzero and continues scan.",
+      "inputs": "16-bit words: 8000, 0000",
+      "expected_behaviour": "Return 1; all storage unchanged.",
+      "actual_result": "actual=1; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-05 array line 239, table lines 286-287, harness lines 581-644"
+          },
+          "excerpt": "T-05 {0x8000, 0x0000} expected 1; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-06",
+      "description": "Values around 0x7FFF, 0x8000, and 0xFFFF.",
+      "inputs": "16-bit words: 7FFF, 8000, FFFF, 0001, 0000",
+      "expected_behaviour": "Return 4; all storage unchanged.",
+      "actual_result": "actual=4; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-06 array lines 240-241, table lines 288-289, harness lines 581-644"
+          },
+          "excerpt": "T-06 {0x7FFF, 0x8000, 0xFFFF, 0x0001, 0x0000} expected 4; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-07",
+      "description": "Early zero terminator with nonzero guard words following; only words before terminator count.",
+      "inputs": "16-bit words: 0001, 0002, 0000, 7FFF, 8000, FFFF",
+      "expected_behaviour": "Return 2; all input/guard words and other storage unchanged.",
+      "actual_result": "actual=2; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-07 array lines 242-243, table lines 290-291, harness lines 581-644"
+          },
+          "excerpt": "T-07 {0x0001, 0x0002, 0x0000, 0x7FFF, 0x8000, 0xFFFF} expected 2; native run PASS",
+          "note": "EV-12: statically derived expected value and guard preservation."
+        }
+      ]
+    },
+    {
+      "test_id": "T-08",
+      "description": "First element zero with trailing nonzero data; scan must stop immediately.",
+      "inputs": "16-bit words: 0000, 0001, FFFF",
+      "expected_behaviour": "Return 0; trailing words and other storage unchanged.",
+      "actual_result": "actual=0; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-08 array lines 244-245, table lines 292-293, harness lines 581-644"
+          },
+          "excerpt": "T-08 {0x0000, 0x0001, 0xFFFF} expected 0; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-09",
+      "description": "Mixed values, terminator, and trailing guard word; immutability checks.",
+      "inputs": "16-bit words: 0007, 1234, ABCD, 0000, 1111",
+      "expected_behaviour": "Return 3; all storage unchanged.",
+      "actual_result": "actual=3; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-09 array lines 246-247, table lines 294-295, harness lines 581-644"
+          },
+          "excerpt": "T-09 {0x0007, 0x1234, 0xABCD, 0x0000, 0x1111} expected 3; native run PASS",
+          "note": "EV-12: statically derived expected value."
+        }
+      ]
+    },
+    {
+      "test_id": "T-10",
+      "description": "Longer sequence of 32 repetitions of 0001, FFFF followed by zero; element-count verification.",
+      "inputs": "16-bit words: 32 repetitions of (0001, FFFF), then 0000 (65 words total)",
+      "expected_behaviour": "Return 64; all storage unchanged.",
+      "actual_result": "actual=64; input_unchanged=yes; guards_unchanged=yes; other_storage=yes",
+      "result_status": "PASS",
+      "evidence": [
+        {
+          "source_file": "src/main.cpp",
+          "source_kind": "other",
+          "source_location": {
+            "description": "T-10 array lines 248-258, static_assert lines 260-263, table lines 296-297, harness lines 581-644"
+          },
+          "excerpt": "T-10 32 repetitions of 0x0001,0xFFFF plus 0x0000 (65 words) expected 64; native run PASS",
+          "note": "EV-12: statically derived expected value and 64-word element count."
+        }
+      ]
+    }
+  ],
+  "reconstruction_status": {
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "notes": "src/function_0041a610.cpp preserves extern \"C\" int FUN_0041a610(short *param_1), validates CHAR_BIT==8, sizeof(short)==2, sizeof(uint16_t)==2, sizeof(int)==4, and sizeof(uint32_t)==4 at compile time, reads each 16-bit element through std::memcpy from a byte-addressed view into aligned std::uint16_t, stops at the first 0x0000 word, and computes the element count with unsigned 32-bit difference/shift/decrement emulation and bit-preserving copy to int. Provenance header STATUS: WIP. No null/bounds/capacity/alignment checks and no writes. Native CMake C++17 build succeeds; all 10 new tests and all 101 existing tests pass; no original-executable differential testing was performed, so not VERIFIED.",
+    "evidence": [
+      {
+        "source_file": "src/function_0041a610.cpp",
+        "source_kind": "other",
+        "source_location": {
+          "description": "EV-11: lines 1-53; compile-time checks 5-14; provenance line 30; signature and reads 31-42; SAR/DEC emulation and result 44-52"
+        },
+        "excerpt": "GHIDRA: 0x0041a610 | FUN_0041a610 | STATUS: WIP; memcpy 2-byte reads; zero-test loop; unsigned SAR emulation; bit-preserving int copy",
+        "note": "Implementation evidence."
+      },
+      {
+        "source_file": "build/openspear (runtime execution)",
+        "source_kind": "other",
+        "source_location": {
+          "description": "EV-14: ./build/openspear stdout and exit status"
+        },
+        "excerpt": "FUN_0041a610 summary: 10 passed, 0 failed, 10 total; Overall summary: 111 passed, 0 failed, 111 total; exit status 0",
+        "note": "Deterministic native test result."
+      }
+    ]
+  },
+  "validation_status": {
+    "status": "PARTIAL",
+    "method": "Static comparison of exported C, XML, assembly, raw bytes, and prior read-only Ghidra MCP results; native CMake C++17 build and deterministic harness covering 10 new cases plus 101 preserved tests; generated native disassembly inspection for 16-bit read widths, sequential loop, and absence of input read after terminator; JSON syntax and local schema-subset/consistency checks. No original PE32 runtime differential comparison.",
+    "notes": "All 10 FUN_0041a610 cases passed with exact expected returns, unchanged inputs, unchanged prefix/suffix guards, and unchanged separate storage; all 101 existing tests passed (overall 111/111, exit 0). Native ELF 64-bit x86-64 disassembly uses 16-bit movzx input loads at 0x3a7d and 0x3a97, reloads the captured 16-bit local for testing at 0x3aa2, and has no input load after the terminating zero; it adds a System V stack frame, 64-bit pointers, stack canary, and __stack_chk_fail branch not present in the original. Native tests do not establish PE32 ABI or invalid-pointer fault equivalence. No original executable runtime harness exists; function remains IMPLEMENTED_UNVERIFIED and validation remains PARTIAL.",
+    "evidence": [
+      {
+        "source_file": "build/openspear (native objdump disassembly)",
+        "source_kind": "other",
+        "source_location": {
+          "description": "EV-14: objdump -d -Mintel --disassemble=FUN_0041a610 build/openspear; native FUN_0041a610 at 0x3a50-0x3aed"
+        },
+        "excerpt": "0x3a7d movzx eax,WORD PTR [rax] initial read; 0x3a97 movzx eax,WORD PTR [rax] loop read; 0x3aa2 movzx eax,WORD PTR [rbp-0x22] local element reload; 0x3aa6 test ax,ax; 0x3aa9 jne 3a8d; no input load after zero; stack frame/canary present.",
+        "note": "Compiled read pattern and native compiler differences."
+      },
+      {
+        "source_file": "build/openspear (runtime execution)",
+        "source_kind": "other",
+        "source_location": {
+          "description": "EV-14: ./build/openspear stdout and exit status"
+        },
+        "excerpt": "FUN_0041a610 summary: 10 passed, 0 failed, 10 total; Overall summary: 111 passed, 0 failed, 111 total; exit status 0",
+        "note": "Native test evidence only."
+      },
+      {
+        "source_file": "Analysis/Function_Analysis_Record.schema.json",
+        "source_kind": "analysis_dataset",
+        "source_location": {
+          "description": "EV-16: schema version 1.0.0; local validation notes"
+        },
+        "excerpt": "JSON syntax valid; local subset/consistency check passed; no compliant Draft 2020-12 validator installed",
+        "note": "Validation limitation."
+      }
+    ]
+  }
+}

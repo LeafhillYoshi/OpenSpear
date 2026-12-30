@@ -10,7 +10,7 @@ The goal is to understand and reconstruct the original executable's functionalit
 |---|---:|
 | Functions identified in Ghidra export | **374** |
 | Functions with matching C decompilation entries | 354 |
-| Functions implemented | **6** |
+| Functions implemented | **7** |
 | Functions fully verified | **0** |
 | Functions currently in progress | **0** |
 
