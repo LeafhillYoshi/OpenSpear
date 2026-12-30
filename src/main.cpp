@@ -17,6 +17,7 @@ extern "C" std::uint32_t FUN_00417660(std::uint32_t param_1,
 extern "C" std::uint32_t FUN_004174f0(std::uint32_t *param_1,
                                      std::uint32_t param_2);
 extern "C" char *FUN_0041a060(char *param_1, std::int32_t param_2);
+extern "C" int FUN_0041c040(char *param_1, std::int32_t param_2);
 
 namespace {
 
@@ -147,6 +148,49 @@ constexpr TwoByteOutputTestCase kTests0041a060[] = {
     {"T-12", -15, 0x2Fu, 0x2Bu},
     {"T-13", INT32_MIN, 0x64u, 0x28u},
     {"T-14", INT32_MAX, 0xFCu, 0x37u},
+};
+
+struct ScanTestCase {
+    const char* id;
+    std::int32_t param_2;
+    unsigned char buffer[8];
+    std::size_t length;
+    std::size_t start_offset;
+    int expected;
+};
+
+// Expected results are statically derived from the Ghidra C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 7945-7959) and exported assembly
+// (GhidraExport/ROGUESPEAR.txt lines 98601-98628; 0x0041c040-0x0041c06e).
+constexpr ScanTestCase kTests0041c040[] = {
+    {"T-01", 5, {0x61u, 0x62u, 0x63u, 0x00u, 0x58u, 0x59u, 0xCCu, 0xCCu},
+     6, 0, 3},
+    {"T-02", 3, {0x61u, 0x62u, 0x00u, 0x5Au, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     4, 0, 2},
+    {"T-03", 4, {0x61u, 0x62u, 0x63u, 0x64u, 0x00u, 0xCCu, 0xCCu, 0xCCu},
+     5, 0, 4},
+    {"T-04", 4, {0x61u, 0x62u, 0x63u, 0x64u, 0x58u, 0xCCu, 0xCCu, 0xCCu},
+     5, 0, 4},
+    {"T-05", 0, {0x41u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     1, 0, 0},
+    {"T-06", 0, {0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     1, 0, 0},
+    {"T-07", 1, {0x41u, 0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     2, 0, 1},
+    {"T-08", 1, {0x00u, 0x42u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     2, 0, 0},
+    {"T-09", 4, {0x80u, 0xFFu, 0x00u, 0x5Au, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     4, 0, 2},
+    {"T-10", -1, {0x61u, 0x62u, 0x00u, 0x58u, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     4, 0, 2},
+    {"T-11", -15, {0x31u, 0x32u, 0x33u, 0x00u, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     4, 0, 3},
+    {"T-12", INT32_MIN, {0x51u, 0x00u, 0x52u, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     3, 0, 1},
+    {"T-13", INT32_MAX, {0x61u, 0x00u, 0x5Au, 0xCCu, 0xCCu, 0xCCu, 0xCCu, 0xCCu},
+     3, 0, 1},
+    {"T-14", 5, {0xA5u, 0x61u, 0x62u, 0x00u, 0x5Au, 0xCCu, 0xCCu, 0xCCu},
+     5, 1, 2},
 };
 
 }  // namespace
@@ -331,12 +375,62 @@ int main() {
 
     std::printf("FUN_0041a060 summary: %zu passed, %zu failed, %zu total\n",
                 passed0041a060, failed0041a060, total0041a060);
+
+    std::size_t passed0041c040 = 0;
+    std::size_t failed0041c040 = 0;
+    const std::size_t total0041c040 =
+        sizeof(kTests0041c040) / sizeof(kTests0041c040[0]);
+
+    std::printf("FUN_0041c040 tests:\n");
+    for (const ScanTestCase& test : kTests0041c040) {
+        unsigned char backing[8];
+        for (std::size_t i = 0; i < 8; ++i) {
+            backing[i] = test.buffer[i];
+        }
+        const unsigned char saved[8] = {
+            test.buffer[0], test.buffer[1], test.buffer[2], test.buffer[3],
+            test.buffer[4], test.buffer[5], test.buffer[6], test.buffer[7]};
+        unsigned char other_storage[4] = {0xDEu, 0xADu, 0xBEu, 0xEFu};
+        const unsigned char other_saved[4] = {0xDEu, 0xADu, 0xBEu, 0xEFu};
+        const int actual = FUN_0041c040(
+            reinterpret_cast<char*>(&backing[test.start_offset]), test.param_2);
+        bool buffer_unchanged = true;
+        for (std::size_t i = 0; i < 8; ++i) {
+            buffer_unchanged = buffer_unchanged && backing[i] == saved[i];
+        }
+        bool other_unchanged = true;
+        for (std::size_t i = 0; i < 4; ++i) {
+            other_unchanged =
+                other_unchanged && other_storage[i] == other_saved[i];
+        }
+        const bool ok =
+            actual == test.expected && buffer_unchanged && other_unchanged;
+        if (ok) {
+            ++passed0041c040;
+        } else {
+            ++failed0041c040;
+        }
+        std::printf(
+            "%s %s p2=%lld expected=%d actual=%d len=%zu "
+            "buffer_unchanged=%s other_storage=%s\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<long long>(test.param_2),
+            test.expected, actual, test.length,
+            buffer_unchanged ? "yes" : "no",
+            other_unchanged ? "yes" : "no");
+    }
+
+    std::printf("FUN_0041c040 summary: %zu passed, %zu failed, %zu total\n",
+                passed0041c040, failed0041c040, total0041c040);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
-                passed + passed00417660 + passed004174f0 + passed0041a060,
-                failed + failed00417660 + failed004174f0 + failed0041a060,
-                total + total00417660 + total004174f0 + total0041a060);
+                passed + passed00417660 + passed004174f0 + passed0041a060 +
+                    passed0041c040,
+                failed + failed00417660 + failed004174f0 + failed0041a060 +
+                    failed0041c040,
+                total + total00417660 + total004174f0 + total0041a060 +
+                    total0041c040);
     return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
-            failed0041a060 == 0)
+            failed0041a060 == 0 && failed0041c040 == 0)
                ? 0
                : 1;
 }
