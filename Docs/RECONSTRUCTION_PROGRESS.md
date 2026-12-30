@@ -11,3 +11,9 @@
 | `0x0041a610` | `FUN_0041a610` | Implemented, unverified |
 
 These functions currently pass their deterministic native test suites. None of them has been verified through runtime differential testing against the original executable.
+
+| Address | Original symbol | Status |
+|---|---|---|
+| `0x0041cc00` | `FUN_0041cc00` | Not ready |
+
+These functions currently have been reviewed not ready for implementation.
