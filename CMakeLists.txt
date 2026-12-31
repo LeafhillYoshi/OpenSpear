@@ -18,6 +18,8 @@ set(OPENSPEAR_SOURCES
     src/function_0041a610.cpp
     src/function_00424370.cpp
     src/function_00420a20.cpp
+    src/function_00417490.cpp
+    src/function_004173d0.cpp
 )
 
 add_executable(openspear ${OPENSPEAR_SOURCES})

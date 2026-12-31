@@ -11,6 +11,7 @@
 | `0x0041a610` | `FUN_0041a610` | Implemented, unverified |
 | `0x00424370` | `FUN_00424370` | Implemented, unverified |
 | `0x00420a20` | `FUN_00420a20` | Implemented, unverified |
+| `0x00417490` | `FUN_00417490` | Implemented, unverified |
 
 These functions currently pass their deterministic native test suites. None of them has been verified through runtime differential testing against the original executable.
 

@@ -24,6 +24,11 @@ extern "C" int FUN_0041a610(short *param_1);
 extern "C" unsigned char *FUN_00424370(unsigned char *param_1,
                                        unsigned char *param_2);
 extern "C" void FUN_00420a20(char *param_1);
+extern "C" bool FUN_00417490(std::uint32_t *param_1,
+                             std::uint32_t param_2);
+extern "C" void FUN_004173d0(std::uint32_t *param_1,
+                             std::uint32_t param_2,
+                             std::int32_t param_3);
 
 namespace {
 
@@ -466,6 +471,99 @@ constexpr BranchCoverageCase kBranchCoverage00420a20[] = {
     {"00420a3b JNZ", "T-02", "T-02"},
     {"00420a40 JNZ", "T-02", "T-05"},
     {"00420a4f JNZ", "T-06", "T-06"},
+};
+
+struct ComparisonTestCase {
+    const char* id;
+    std::uint32_t pointed_to;
+    std::uint32_t param_2;
+    bool expected;
+};
+
+// Expected results are statically derived from the exported instruction
+// sequence (GhidraExport/ROGUESPEAR.txt lines 85450-85455;
+// 0x00417490-0x0041749e) and C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 4664-4668). Each call receives the address
+// of the middle element of a three-element guarded storage array.
+constexpr ComparisonTestCase kTests00417490[] = {
+    {"T-01", 0x00000000u, 0x00000000u, false},
+    {"T-02", 0x00000000u, 0x00000001u, false},
+    {"T-03", 0x00000001u, 0x00000000u, true},
+    {"T-04", 0x00000001u, 0x00000001u, false},
+    {"T-05", 0x0000000Au, 0x00000005u, true},
+    {"T-06", 0x0000000Au, 0x00000009u, true},
+    {"T-07", 0x0000000Au, 0x0000000Au, false},
+    {"T-08", 0x0000000Au, 0x0000000Bu, false},
+    {"T-09", 0x7FFFFFFFu, 0x7FFFFFFEu, true},
+    {"T-10", 0x7FFFFFFFu, 0x7FFFFFFFu, false},
+    {"T-11", 0x7FFFFFFFu, 0x80000000u, false},
+    {"T-12", 0x80000000u, 0x7FFFFFFFu, true},
+    {"T-13", 0x80000000u, 0x80000000u, false},
+    {"T-14", 0x80000000u, 0x80000001u, false},
+    {"T-15", 0xFFFFFFFEu, 0xFFFFFFFFu, false},
+    {"T-16", 0xFFFFFFFFu, 0xFFFFFFFEu, true},
+    {"T-17", 0xFFFFFFFFu, 0xFFFFFFFFu, false},
+    {"T-18", 0xFFFFFFFFu, 0x00000000u, true},
+    {"T-19", 0x00000000u, 0xFFFFFFFFu, false},
+};
+
+struct TwoDwordUpdateTestCase {
+    const char* id;
+    std::uint32_t initial_first;
+    std::uint32_t initial_second;
+    std::uint32_t param_2;
+    std::int32_t param_3;
+    std::uint32_t expected_first;
+    std::uint32_t expected_second;
+};
+
+// Expected results are statically derived from the exported instruction
+// sequence (GhidraExport/ROGUESPEAR.txt lines 85320-85335;
+// 0x004173d0-0x004173ea) and C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 4599-4607). Each call receives
+// &storage[1] for a four-element guarded array
+// {pre_guard, dword0, dword1, post_guard}.
+constexpr TwoDwordUpdateTestCase kTests004173d0[] = {
+    {"T-01", 0x00000000u, 0x00000000u, 0x00000000u, 0,
+     0x00000000u, 0x00000000u},
+    {"T-02", 0x00000000u, 0x00000001u, 0x00000001u, 0,
+     0x00000000u, 0x00000001u},
+    {"T-03", 0x00000001u, 0x00000000u, 0x00000000u, 0,
+     0x00000000u, 0x00000000u},
+    {"T-04", 0x00000005u, 0x00000007u, 0x00000003u, 2,
+     0x00000003u, 0x00000009u},
+    {"T-05", 0x00000005u, 0x00000007u, 0x00000005u, 2,
+     0x00000005u, 0x00000009u},
+    {"T-06", 0x00000005u, 0x00000007u, 0x00000006u, 2,
+     0x00000005u, 0x00000009u},
+    {"T-07", 0x7FFFFFFFu, 0x00000001u, 0x7FFFFFFEu, 1,
+     0x7FFFFFFEu, 0x00000002u},
+    {"T-08", 0x7FFFFFFFu, 0x00000000u, 0x80000000u, 1,
+     0x7FFFFFFFu, 0x00000001u},
+    {"T-09", 0x80000000u, 0xFFFFFFFEu, 0x7FFFFFFFu, 1,
+     0x7FFFFFFFu, 0xFFFFFFFFu},
+    {"T-10", 0x80000000u, 0x00000000u, 0x80000000u, 0,
+     0x80000000u, 0x00000000u},
+    {"T-11", 0x80000000u, 0x00000000u, 0x00000000u, -1,
+     0x00000000u, 0xFFFFFFFFu},
+    {"T-12", 0xFFFFFFFFu, 0x00000001u, 0xFFFFFFFEu, -1,
+     0xFFFFFFFEu, 0x00000000u},
+    {"T-13", 0xFFFFFFFFu, 0xFFFFFFFFu, 0xFFFFFFFFu, 1,
+     0xFFFFFFFFu, 0x00000000u},
+    {"T-14", 0xFFFFFFFFu, 0xFFFFFFFEu, 0x00000000u, 2,
+     0x00000000u, 0x00000000u},
+    {"T-15", 0xFFFFFFFFu, 0x00000000u, 0x00000000u, 1,
+     0x00000000u, 0x00000001u},
+    {"T-16", 0x00000000u, 0xFFFFFFFFu, 0xFFFFFFFFu, 1,
+     0x00000000u, 0x00000000u},
+    {"T-17", 0xFFFFFFFFu, 0x00000064u, 0x80000000u, -10,
+     0x80000000u, 0x0000005Au},
+    {"T-18", 0x0000000Au, 0xF0000000u, 0x0000000Au, 536870912,
+     0x0000000Au, 0x10000000u},
+    {"T-19", 0x0000000Au, 0x00000005u, 0x00000009u, -1,
+     0x00000009u, 0x00000004u},
+    {"T-20", 0x7FFFFFFEu, 0x00000000u, 0x7FFFFFFFu, (-2147483647 - 1),
+     0x7FFFFFFEu, 0x80000000u},
 };
 
 }  // namespace
@@ -968,20 +1066,109 @@ int main() {
         std::printf("  %s taken=%s not_taken=%s\n", coverage.branch,
                     coverage.taken_id, coverage.not_taken_id);
     }
+
+    std::size_t passed00417490 = 0;
+    std::size_t failed00417490 = 0;
+    const std::size_t total00417490 =
+        sizeof(kTests00417490) / sizeof(kTests00417490[0]);
+
+    std::printf("FUN_00417490 tests:\n");
+    for (const ComparisonTestCase& test : kTests00417490) {
+        std::uint32_t storage[3] = {
+            0xA5A5A5A5u, test.pointed_to, 0x5A5A5A5Au};
+        const std::uint32_t saved_storage[3] = {
+            storage[0], storage[1], storage[2]};
+        const bool actual = FUN_00417490(&storage[1], test.param_2);
+        const bool return_ok = actual == test.expected;
+        const bool pre_guard_unchanged = storage[0] == saved_storage[0];
+        const bool target_unchanged = storage[1] == saved_storage[1];
+        const bool post_guard_unchanged = storage[2] == saved_storage[2];
+        const bool ok = return_ok && pre_guard_unchanged &&
+                        target_unchanged && post_guard_unchanged;
+        if (ok) {
+            ++passed00417490;
+        } else {
+            ++failed00417490;
+        }
+        std::printf(
+            "%s %s *p=0x%08llX p2=0x%08llX expected=%d actual=%d "
+            "pre_guard=%s target=%s post_guard=%s\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<unsigned long long>(test.pointed_to),
+            static_cast<unsigned long long>(test.param_2),
+            test.expected ? 1 : 0, actual ? 1 : 0,
+            pre_guard_unchanged ? "unchanged" : "modified",
+            target_unchanged ? "unchanged" : "modified",
+            post_guard_unchanged ? "unchanged" : "modified");
+    }
+
+    std::printf("FUN_00417490 summary: %zu passed, %zu failed, %zu total\n",
+                passed00417490, failed00417490, total00417490);
+
+    std::size_t passed004173d0 = 0;
+    std::size_t failed004173d0 = 0;
+    const std::size_t total004173d0 =
+        sizeof(kTests004173d0) / sizeof(kTests004173d0[0]);
+
+    std::printf("FUN_004173d0 tests:\n");
+    for (const TwoDwordUpdateTestCase& test : kTests004173d0) {
+        std::uint32_t storage[4] = {
+            0xA5A5A5A5u, test.initial_first, test.initial_second,
+            0x5A5A5A5Au};
+        std::uint32_t unrelated_sentinel = 0x13579BDFu;
+        FUN_004173d0(&storage[1], test.param_2, test.param_3);
+        const bool first_ok = storage[1] == test.expected_first;
+        const bool second_ok = storage[2] == test.expected_second;
+        const bool pre_guard_unchanged = storage[0] == 0xA5A5A5A5u;
+        const bool post_guard_unchanged = storage[3] == 0x5A5A5A5Au;
+        const bool unrelated_unchanged =
+            unrelated_sentinel == 0x13579BDFu;
+        const bool ok = first_ok && second_ok && pre_guard_unchanged &&
+                        post_guard_unchanged && unrelated_unchanged;
+        if (ok) {
+            ++passed004173d0;
+        } else {
+            ++failed004173d0;
+        }
+        std::printf(
+            "%s %s d0=0x%08llX d1=0x%08llX p2=0x%08llX p3_bits=0x%08llX "
+            "expected=(0x%08llX,0x%08llX) actual=(0x%08llX,0x%08llX) "
+            "pre_guard=%s post_guard=%s unrelated_sentinel=%s\n",
+            ok ? "PASS" : "FAIL", test.id,
+            static_cast<unsigned long long>(test.initial_first),
+            static_cast<unsigned long long>(test.initial_second),
+            static_cast<unsigned long long>(test.param_2),
+            static_cast<unsigned long long>(
+                static_cast<std::uint32_t>(test.param_3)),
+            static_cast<unsigned long long>(test.expected_first),
+            static_cast<unsigned long long>(test.expected_second),
+            static_cast<unsigned long long>(storage[1]),
+            static_cast<unsigned long long>(storage[2]),
+            pre_guard_unchanged ? "unchanged" : "modified",
+            post_guard_unchanged ? "unchanged" : "modified",
+            unrelated_unchanged ? "unchanged" : "modified");
+    }
+
+    std::printf("FUN_004173d0 summary: %zu passed, %zu failed, %zu total\n",
+                passed004173d0, failed004173d0, total004173d0);
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
                 passed + passed00417660 + passed004174f0 + passed0041a060 +
                     passed0041c040 + passed004174e0 + passed0041a610 +
-                    passed00424370 + passed00420a20,
+                    passed00424370 + passed00420a20 + passed00417490 +
+                    passed004173d0,
                 failed + failed00417660 + failed004174f0 + failed0041a060 +
                     failed0041c040 + failed004174e0 + failed0041a610 +
-                    failed00424370 + failed00420a20,
+                    failed00424370 + failed00420a20 + failed00417490 +
+                    failed004173d0,
                 total + total00417660 + total004174f0 + total0041a060 +
                     total0041c040 + total004174e0 + total0041a610 +
-                    total00424370 + total00420a20);
+                    total00424370 + total00420a20 + total00417490 +
+                    total004173d0);
     return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
             failed0041a060 == 0 && failed0041c040 == 0 &&
             failed004174e0 == 0 && failed0041a610 == 0 &&
-            failed00424370 == 0 && failed00420a20 == 0)
+            failed00424370 == 0 && failed00420a20 == 0 &&
+            failed00417490 == 0 && failed004173d0 == 0)
                ? 0
                : 1;
 }
