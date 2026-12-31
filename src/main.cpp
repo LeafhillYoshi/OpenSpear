@@ -23,6 +23,7 @@ extern "C" int FUN_004174e0(int *param_1);
 extern "C" int FUN_0041a610(short *param_1);
 extern "C" unsigned char *FUN_00424370(unsigned char *param_1,
                                        unsigned char *param_2);
+extern "C" void FUN_00420a20(char *param_1);
 
 namespace {
 
@@ -391,6 +392,80 @@ constexpr ByteTransformTestCase kTests00424370[] = {
      0, 6, false,
      {0x80u, 0xFFu, 0x7Fu, 0x00u, 0xCCu, 0xCCu,
       0x80u, 0x7Eu, 0x00u, 0x00u, 0xE1u, 0xF4u}},
+};
+
+constexpr std::size_t k00420a20PrefixBytes = 4;
+constexpr std::size_t k00420a20PayloadCapacity = 12;
+constexpr std::size_t k00420a20BackingSize = 24;
+constexpr unsigned char k00420a20GuardBytes[k00420a20BackingSize] = {
+    0xD1u, 0xC2u, 0xB3u, 0xA4u, 0xE5u, 0xF6u, 0x87u, 0x98u,
+    0xA9u, 0xBAu, 0xCBu, 0xDCu, 0xEDu, 0xFEu, 0x0Fu, 0x10u,
+    0x21u, 0x32u, 0x43u, 0x54u, 0x65u, 0x76u, 0x87u, 0x98u};
+
+struct GuardedRewriteTestCase {
+    const char* id;
+    unsigned char input[k00420a20PayloadCapacity];
+    unsigned char expected[k00420a20PayloadCapacity];
+    std::size_t payload_length;
+    std::size_t original_first_nul;
+};
+
+// Expected results are statically derived from the exported instruction
+// sequence (GhidraExport/ROGUESPEAR.txt lines 108374-108410;
+// 0x00420a20-0x00420a52) and C decompilation
+// (GhidraExport/ROGUESPEAR.c lines 11239-11267). Each payload is placed after
+// a four-byte pre-guard and followed by untouched post-guard bytes in a
+// writable 24-byte backing array.
+constexpr GuardedRewriteTestCase kTests00420a20[] = {
+    {"T-01", {0x00u}, {0x00u}, 1, 0},
+    {"T-02", {0x41u, 0x42u, 0x00u}, {0x41u, 0x42u, 0x00u}, 3, 2},
+    {"T-03",
+     {0x2Fu, 0x30u, 0x39u, 0x3Au, 0x3Cu, 0x7Fu,
+      0x80u, 0xFFu, 0x01u, 0x41u, 0x00u},
+     {0x2Fu, 0x00u, 0x09u, 0x3Au, 0x3Cu, 0x7Fu,
+      0x80u, 0xFFu, 0x01u, 0x41u, 0x00u},
+     11, 10},
+    {"T-04",
+     {0x41u, 0x00u, 0x30u, 0x3Bu, 0x42u, 0x00u},
+     {0x41u, 0x00u, 0x30u, 0x3Bu, 0x42u, 0x00u},
+     6, 1},
+    {"T-05",
+     {0x3Bu, 0x3Bu, 0x41u, 0x3Bu, 0x42u, 0x3Bu, 0x3Bu, 0x00u},
+     {0x41u, 0x42u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u},
+     8, 7},
+    {"T-06", {0x3Bu, 0x30u, 0x41u, 0x00u},
+     {0x00u, 0x41u, 0x00u, 0x00u}, 4, 3},
+    {"T-07", {0x41u, 0x3Bu, 0x42u, 0x00u},
+     {0x41u, 0x42u, 0x00u, 0x00u}, 4, 3},
+    {"T-08", {0x30u, 0x39u, 0x00u},
+     {0x00u, 0x09u, 0x00u}, 3, 2},
+    {"T-09", {0x30u, 0x3Bu, 0x41u, 0x00u},
+     {0x00u, 0x41u, 0x00u, 0x00u}, 4, 3},
+    {"T-10", {0x30u, 0x30u, 0x39u, 0x00u},
+     {0x00u, 0x00u, 0x09u, 0x00u}, 4, 3},
+    {"T-11", {0x41u, 0x30u, 0x00u},
+     {0x41u, 0x00u, 0x00u}, 3, 2},
+    {"T-12",
+     {0x2Fu, 0x3Au, 0x3Cu, 0x7Fu, 0x80u, 0xFFu, 0x01u, 0x41u, 0x00u},
+     {0x2Fu, 0x3Au, 0x3Cu, 0x7Fu, 0x80u, 0xFFu, 0x01u, 0x41u, 0x00u},
+     9, 8},
+};
+
+struct BranchCoverageCase {
+    const char* branch;
+    const char* taken_id;
+    const char* not_taken_id;
+};
+
+// Static branch-outcome mapping derived from the test vectors and the
+// exported conditional-branch instructions.
+constexpr BranchCoverageCase kBranchCoverage00420a20[] = {
+    {"00420a28 JZ", "T-01", "T-02"},
+    {"00420a2c JL", "T-03", "T-08"},
+    {"00420a30 JG", "T-03", "T-08"},
+    {"00420a3b JNZ", "T-02", "T-02"},
+    {"00420a40 JNZ", "T-02", "T-05"},
+    {"00420a4f JNZ", "T-06", "T-06"},
 };
 
 }  // namespace
@@ -797,20 +872,116 @@ int main() {
 
     std::printf("FUN_00424370 summary: %zu passed, %zu failed, %zu total\n",
                 passed00424370, failed00424370, total00424370);
+
+    std::size_t passed00420a20 = 0;
+    std::size_t failed00420a20 = 0;
+    const std::size_t total00420a20 =
+        sizeof(kTests00420a20) / sizeof(kTests00420a20[0]);
+
+    std::printf("FUN_00420a20 tests:\n");
+    for (const GuardedRewriteTestCase& test : kTests00420a20) {
+        unsigned char backing[k00420a20BackingSize];
+        unsigned char saved_backing[k00420a20BackingSize];
+        for (std::size_t i = 0; i < k00420a20BackingSize; ++i) {
+            backing[i] = k00420a20GuardBytes[i];
+        }
+        for (std::size_t i = 0; i < test.payload_length; ++i) {
+            backing[k00420a20PrefixBytes + i] = test.input[i];
+        }
+        for (std::size_t i = 0; i < k00420a20BackingSize; ++i) {
+            saved_backing[i] = backing[i];
+        }
+        unsigned char other_storage[4] = {0xDEu, 0xADu, 0xBEu, 0xEFu};
+        const unsigned char other_saved[4] = {0xDEu, 0xADu, 0xBEu, 0xEFu};
+
+        FUN_00420a20(reinterpret_cast<char *>(
+            &backing[k00420a20PrefixBytes]));
+
+        bool payload_match = true;
+        for (std::size_t i = 0; i < test.payload_length; ++i) {
+            payload_match =
+                payload_match &&
+                backing[k00420a20PrefixBytes + i] == test.expected[i];
+        }
+        bool pre_guard_unchanged = true;
+        for (std::size_t i = 0; i < k00420a20PrefixBytes; ++i) {
+            pre_guard_unchanged =
+                pre_guard_unchanged && backing[i] == saved_backing[i];
+        }
+        bool post_guard_unchanged = true;
+        for (std::size_t i = k00420a20PrefixBytes + test.payload_length;
+             i < k00420a20BackingSize; ++i) {
+            post_guard_unchanged =
+                post_guard_unchanged && backing[i] == saved_backing[i];
+        }
+        bool after_first_nul_unchanged = true;
+        for (std::size_t i =
+                 k00420a20PrefixBytes + test.original_first_nul + 1;
+             i < k00420a20BackingSize; ++i) {
+            after_first_nul_unchanged =
+                after_first_nul_unchanged && backing[i] == saved_backing[i];
+        }
+        bool other_unchanged = true;
+        for (std::size_t i = 0; i < 4; ++i) {
+            other_unchanged =
+                other_unchanged && other_storage[i] == other_saved[i];
+        }
+
+        const bool ok = payload_match && pre_guard_unchanged &&
+                        post_guard_unchanged &&
+                        after_first_nul_unchanged && other_unchanged;
+        if (ok) {
+            ++passed00420a20;
+        } else {
+            ++failed00420a20;
+        }
+        std::printf(
+            "%s %s payload_len=%zu first_nul=%zu payload_match=%s "
+            "pre_guard=%s post_guard=%s after_first_nul=%s "
+            "other_storage=%s payload=",
+            ok ? "PASS" : "FAIL", test.id, test.payload_length,
+            test.original_first_nul, payload_match ? "yes" : "no",
+            pre_guard_unchanged ? "unchanged" : "modified",
+            post_guard_unchanged ? "unchanged" : "modified",
+            after_first_nul_unchanged ? "unchanged" : "modified",
+            other_unchanged ? "unchanged" : "modified");
+        for (std::size_t i = 0; i < test.payload_length; ++i) {
+            std::printf(
+                "%02X%s",
+                static_cast<unsigned int>(
+                    backing[k00420a20PrefixBytes + i]),
+                i + 1u < test.payload_length ? "," : "");
+        }
+        std::printf(" expected=");
+        for (std::size_t i = 0; i < test.payload_length; ++i) {
+            std::printf(
+                "%02X%s", static_cast<unsigned int>(test.expected[i]),
+                i + 1u < test.payload_length ? "," : "");
+        }
+        std::printf("\n");
+    }
+
+    std::printf("FUN_00420a20 summary: %zu passed, %zu failed, %zu total\n",
+                passed00420a20, failed00420a20, total00420a20);
+    std::printf("FUN_00420a20 branch coverage evidence:\n");
+    for (const BranchCoverageCase& coverage : kBranchCoverage00420a20) {
+        std::printf("  %s taken=%s not_taken=%s\n", coverage.branch,
+                    coverage.taken_id, coverage.not_taken_id);
+    }
     std::printf("Overall summary: %zu passed, %zu failed, %zu total\n",
                 passed + passed00417660 + passed004174f0 + passed0041a060 +
                     passed0041c040 + passed004174e0 + passed0041a610 +
-                    passed00424370,
+                    passed00424370 + passed00420a20,
                 failed + failed00417660 + failed004174f0 + failed0041a060 +
                     failed0041c040 + failed004174e0 + failed0041a610 +
-                    failed00424370,
+                    failed00424370 + failed00420a20,
                 total + total00417660 + total004174f0 + total0041a060 +
                     total0041c040 + total004174e0 + total0041a610 +
-                    total00424370);
+                    total00424370 + total00420a20);
     return (failed == 0 && failed00417660 == 0 && failed004174f0 == 0 &&
             failed0041a060 == 0 && failed0041c040 == 0 &&
             failed004174e0 == 0 && failed0041a610 == 0 &&
-            failed00424370 == 0)
+            failed00424370 == 0 && failed00420a20 == 0)
                ? 0
                : 1;
 }
